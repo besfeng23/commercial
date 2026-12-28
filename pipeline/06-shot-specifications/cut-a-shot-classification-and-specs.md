@@ -122,21 +122,22 @@
 - **Composition:** Medium close-up inside the dark utilitarian Toyota Hilux cabin (`16:9`). Albert sits comfortably in the driver's seat gripping the Hilux steering wheel, looking ahead down the misty pine trail with rain streaking the windshield and side glass and active wipers.
 - **Lighting and atmosphere:** Soft, natural slate-blue overcast rain light wrapping across Albert's face from the windshield and side window, subtle warm dashboard glow, rain-beaded side glass, misty pine trees passing outside at moderate overland speed.
 - **Vehicle/character continuity requirements:**
-  - **Albert likeness:** Must match the owner's primary candid outdoor selfie and `beat5b-hammock.mp4` (`full_hammock_v1_3p5s.jpg`)—recognizable facial structure, natural skin texture, short salt-and-pepper/dark hair greying slightly at temples, relaxed authentic demeanor. No de-aging, plastic skin, or generic actor substitution.
-  - **Wardrobe continuity with Beat `3B` (`beat5b-hammock.mp4`):** Tan/ochre quarter-zip pullover sweater with dark patterned neck gaiter around collar so cabin-to-hammock wardrobe continuity is seamless.
-  - **Watch & gesture discipline:** Do NOT invent watches on wrists (`beat5b-hammock.mp4` shows bare right wrist), and do NOT force exaggerated grins, thumbs-up, sipping, or theatrical head-bobbing—only calm, attentive steering and at most a subtle, natural relaxed half-smile.
-  - **Cabin continuity:** Utilitarian Toyota Hilux steering wheel and rugged dashboard (strictly no Porsche/Lamborghini sports seats or supercar gauges; confirm LHD/RHD steering orientation matches target territory—LHD matches the supercar cabin clips in repo).
-- **Reference images required:**
-  - **Owner's primary candid outdoor selfie of Albert** (staged locally in `pipeline/02-approved-references/`, uncommitted).
-  - **Frame `full_hammock_v1_3p5s.jpg`** from `beat5b-hammock.mp4` (for exact tan quarter-zip + patterned neck gaiter wardrobe continuity).
+  - **Albert likeness (joint `1857.jpg` + `1862.jpg` standard):** Must consider both `1857.jpg` (Primary) and `1862.jpg` (Secondary) together—preserving Albert's exact craniofacial proportions, warm medium-tan complexion, natural skin texture/smile lines, and short dark hair with silver-grey flecking at temples and sideburns. Strictly no facial beautification, airbrushing, age shifting, jaw/nose reshaping, or generic actor substitution.
+  - **Commercial wardrobe authority (`beat5b-hammock.mp4`):** Tan/ochre quarter-zip pullover sweater with grey-and-black patterned neck gaiter around collar (matching `beat5b-hammock.mp4` and `1857.jpg`). **Strictly exclude `1862.jpg`'s orange zip jacket.**
+  - **Watch & gesture discipline:** Bare wrists (**no wristwatch** on either wrist, matching `beat5b-hammock.mp4`), and no forced exaggerated grins, thumbs-up, sipping, or theatrical head-bobbing—only calm, attentive steering.
+  - **Cabin continuity:** Utilitarian dark Toyota Hilux steering wheel and rugged dashboard (strictly no Porsche/Lamborghini sports seats or supercar gauges).
+- **Reference images required (All Staged & SHA-Verified):**
+  - **`pipeline/02-approved-references/1857.jpg`** — **PRIMARY ALBERT IDENTITY REFERENCE** (`sha256: fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f`, local gitignored).
+  - **`pipeline/02-approved-references/1862.jpg`** — **SECONDARY ALBERT IDENTITY REFERENCE** (`sha256: f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec`, local gitignored; facial/expression anchor only — exclude orange jacket).
+  - **Wardrobe frame from `beat5b-hammock.mp4`** (`sha256: 2268b711af6c0dd217989725cd0775ecf933677723a09f15ca3c615ac6787097` / `full_hammock_v1_3p5s.jpg`).
 - **Generation prompt:**
-  > **Flow Mode:** `Ingredients to Video` (Ingredients: Albert primary candid outdoor photo + wardrobe reference from `beat5b-hammock.mp4`) | **Model:** `Veo 3.1`  
-  > *"Interior medium close-up from the passenger A-pillar inside a rugged dark Toyota Hilux 4x4 pickup cabin driving calmly along a wet, bumpy pine-mountain trail in steady rain. The exact middle-aged Southeast Asian man from the reference photo—natural skin texture, short dark hair with subtle grey at the temples, wearing a tan quarter-zip pullover and a dark patterned neck gaiter, no watch—steers smoothly and attentively with relaxed hands on the Toyota steering wheel. Gentle cab motion over wet gravel, windshield wipers sweeping rain, misty slate-blue pine trees passing outside at a comfortable overland pace. Calm, authentic, unposed enjoyment with a subtle natural expression—no exaggerated grin, no hand gestures, photorealistic 24fps cinema lens."*
+  > **Flow Mode:** `Ingredients to Video` (Ingredients: `1857.jpg` + `1862.jpg` + wardrobe frame from `beat5b-hammock.mp4`) | **Model:** `Veo 3.1`  
+  > *"Interior medium close-up from the passenger A-pillar inside a rugged dark Toyota Hilux 4x4 pickup cabin driving calmly along a wet, bumpy pine-mountain trail in steady rain. The exact mature Southeast Asian man shown in the primary and secondary facial reference photos—preserving his exact craniofacial proportions, warm medium-tan complexion, natural skin texture and eye smile lines, and short dark hair with subtle silver-grey at the temples, with no facial beautification or age change—wears the tan/ochre quarter-zip long-sleeve pullover and grey-and-black patterned neck gaiter from the wardrobe reference (no orange jacket, no wristwatch). He steers smoothly and attentively with relaxed 5-finger hands on the rugged dark Toyota steering wheel. Gentle cab motion over wet gravel, windshield wipers sweeping rain, misty slate-blue pine trees passing outside at a comfortable overland pace. Calm, authentic, unposed enjoyment—no exaggerated grin, no forced hand gestures, photorealistic 24fps cinema lens."*
 - **Expected aspect ratio:** `16:9` (`1920×1080` after Flow 1080p upscale).
 - **Acceptance criteria:**
-  1. Unmistakable facial likeness continuity with owner's primary Albert selfie and `beat5b-hammock.mp4` across all 120 frames (zero mid-clip face morphing).
-  2. Wardrobe matches Beat `3B` (tan/ochre quarter-zip + dark patterned neck gaiter); coherent 5-finger hands on steering wheel; no invented wristwatch.
-  3. Cabin reads as a rugged Toyota Hilux interior moving at moderate off-road speed in rain.
+  1. Passes all 7 checks in [`albert-continuity-register.md`](../02-approved-references/albert-continuity-register.md) against `1857.jpg` + `1862.jpg` across all 120 frames (zero mid-clip face morphing, beautification, or age shift).
+  2. Wardrobe matches `beat5b-hammock.mp4` (tan/ochre quarter-zip + grey/black patterned neck gaiter; zero orange jacket bleed from `1862.jpg`); coherent 5-finger hands on steering wheel; no wristwatch.
+  3. Cabin reads as a rugged dark Toyota Hilux interior moving at moderate off-road speed in rain.
 
 ---
 

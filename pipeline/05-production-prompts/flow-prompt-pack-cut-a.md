@@ -9,7 +9,7 @@
 ## Pre-Flight Reference Checklist (Before Any Generation)
 
 1. Verify exact **`2455.png`** is staged locally at `pipeline/02-approved-references/2455.png` (do NOT substitute `2456.png` or `beat3-rear.mp4`).
-2. For Beat `2C-cab`, verify owner's **primary candid outdoor selfie of Albert** is staged locally at `pipeline/02-approved-references/` alongside `full_hammock_v1_3p5s.jpg` (wardrobe anchor from `beat5b-hammock.mp4`).
+2. For Beat `2C-cab`, verify staged local references **`1857.jpg`** (Primary) and **`1862.jpg`** (Secondary, excluding orange jacket) in `pipeline/02-approved-references/` alongside `beat5b-hammock.mp4` (`full_hammock_v1_3p5s.jpg`) for commercial wardrobe continuity.
 3. Confirm **`Beat 0 v13`** is NEVER entered into Flow — it is **LOCKED**.
 
 ---
@@ -65,12 +65,13 @@
 ### Run 5 — Beat `2C-cab` Albert Hilux Cabin Shortcut (`CUTA-2C-CAB-ALBERT`)
 - **Mode:** `Ingredients to Video`
 - **Model:** `Veo 3.1` | **Aspect Ratio:** `16:9` | **Cut A Duration Needed:** `5.0000s` (`120 frames`)
-- **Ingredients to Upload:**
-  1. Owner's primary candid outdoor selfie of Albert (local uncommitted file)
-  2. `full_hammock_v1_3p5s.jpg` (wardrobe anchor from `beat5b-hammock.mp4`: tan/ochre quarter-zip pullover + dark patterned neck gaiter)
+- **Ingredients to Upload (Staged & SHA-Verified in `pipeline/02-approved-references/`):**
+  1. `1857.jpg` — **PRIMARY ALBERT IDENTITY REFERENCE** (`sha256: fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f`)
+  2. `1862.jpg` — **SECONDARY ALBERT IDENTITY REFERENCE** (`sha256: f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec` — facial/expression cross-reference only; **do NOT adopt its orange jacket**)
+  3. Wardrobe frame from `beat5b-hammock.mp4` (`full_hammock_v1_3p5s.jpg` — authoritative commercial wardrobe: tan/ochre quarter-zip pullover + grey/black patterned neck gaiter, bare wrists)
 - **Prompt:**
   ```text
-  Interior medium close-up from the passenger A-pillar inside a rugged dark Toyota Hilux 4x4 pickup cabin driving calmly along a wet, bumpy pine-mountain trail in steady rain. The exact middle-aged Southeast Asian man from the reference photo—natural skin texture, short dark hair with subtle grey at the temples, wearing a tan quarter-zip pullover and a dark patterned neck gaiter, no watch—steers smoothly and attentively with relaxed hands on the Toyota steering wheel. Gentle cab motion over wet gravel, windshield wipers sweeping rain, misty slate-blue pine trees passing outside at a comfortable overland pace. Calm, authentic, unposed enjoyment with a subtle natural expression—no exaggerated grin, no hand gestures, photorealistic 24fps cinema lens.
+  Interior medium close-up from the passenger A-pillar inside a rugged dark Toyota Hilux 4x4 pickup cabin driving calmly along a wet, bumpy pine-mountain trail in steady rain. The exact mature Southeast Asian man shown in the primary and secondary facial reference photos—preserving his exact craniofacial proportions, warm medium-tan complexion, natural skin texture and eye smile lines, and short dark hair with subtle silver-grey at the temples, with no facial beautification or age change—wears the tan/ochre quarter-zip long-sleeve pullover and grey-and-black patterned neck gaiter from the wardrobe reference (no orange jacket, no wristwatch). He steers smoothly and attentively with relaxed 5-finger hands on the rugged dark Toyota steering wheel. Gentle cab motion over wet gravel, windshield wipers sweeping rain, misty slate-blue pine trees passing outside at a comfortable overland pace. Calm, authentic, unposed enjoyment—no exaggerated grin, no forced hand gestures, photorealistic 24fps cinema lens.
   ```
 
 ---

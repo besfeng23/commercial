@@ -8,7 +8,7 @@
 
 ## 1. Repository Baseline Correction (`26` Media Files vs Prior `25`-File Audit)
 
-The PR #1 documentation (`production/asset-manifest.md`) audited commit `a2f3643` (`13 JPG` + `12 MP4` = `25` files). Subsequent commit `1f2c379` on `main` added **`beat4-pour (2).mp4`** (`5,443,027 bytes`, Git blob `a2007cb7217e8f6196452e90f0a4f2bb1d525eb9`), bringing the true `main` media baseline to **26 files (13 JPGs, 13 MP4s, 0 standalone audio files)** across **22 distinct Git blobs** (`10` unique JPG blobs + `12` unique MP4 blobs).
+The PR #1 documentation (`production/asset-manifest.md`) audited commit `a2f3643` (`13 JPG` + `12 MP4` = `25` files). Subsequent commit `1f2c379` on `main` added **`beat4-pour (2).mp4`** (`5,443,027 bytes`, Git blob `a2007cb721666d2b7dda1bfe77f75d9117e88445`), bringing the true `main` media baseline to **26 files (13 JPGs, 13 MP4s, 0 standalone audio files)** across **22 distinct Git blobs** (`10` unique JPG blobs + `12` unique MP4 blobs).
 
 ---
 
