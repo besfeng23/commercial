@@ -1,0 +1,613 @@
+[
+  {
+    "filename": "1798467116826.jpg",
+    "relative_path": "1798467116826.jpg",
+    "size_bytes": 686501,
+    "sha256": "1395d251acbc0b8403cd23d697fc7eac84028a57f1de65e62cfc310adf71ec7d",
+    "git_blob_sha": "19b5264940ae712990a6fe327b5113df132026e1",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467132590.jpg",
+    "relative_path": "1798467132590.jpg",
+    "size_bytes": 686501,
+    "sha256": "1395d251acbc0b8403cd23d697fc7eac84028a57f1de65e62cfc310adf71ec7d",
+    "git_blob_sha": "19b5264940ae712990a6fe327b5113df132026e1",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467263955.jpg",
+    "relative_path": "1798467263955.jpg",
+    "size_bytes": 778508,
+    "sha256": "f1d059a14099d55cd74d55659039ccade9ac86972180d1cc12467ca9bbe9cc18",
+    "git_blob_sha": "5db2fcb39356de8b649930ae5f08c19a76504ab3",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467270725.jpg",
+    "relative_path": "1798467270725.jpg",
+    "size_bytes": 835353,
+    "sha256": "f587bf5cb3aa0929b25f9ebcaa11b0e6e54c03fe44146726c1a554891a20acfd",
+    "git_blob_sha": "abaded2763243efb19faf2d4e0b08107a582c320",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467276312.jpg",
+    "relative_path": "1798467276312.jpg",
+    "size_bytes": 686501,
+    "sha256": "1395d251acbc0b8403cd23d697fc7eac84028a57f1de65e62cfc310adf71ec7d",
+    "git_blob_sha": "19b5264940ae712990a6fe327b5113df132026e1",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467283885.jpg",
+    "relative_path": "1798467283885.jpg",
+    "size_bytes": 759364,
+    "sha256": "eecc3913ef3c2fbc412b7583c384aca16373abfb1f6e377efd752f7ddf38e03b",
+    "git_blob_sha": "b9c2e4c60527753b5789b078ead0058635fc3429",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467288884.jpg",
+    "relative_path": "1798467288884.jpg",
+    "size_bytes": 859259,
+    "sha256": "bf2a8f2ed095001f7b2c331fee40c8cd4bc1f1bbe6616526d725498aff61735a",
+    "git_blob_sha": "34a6671d749122cc83d1ff9e53861435844f1da3",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467305316.jpg",
+    "relative_path": "1798467305316.jpg",
+    "size_bytes": 623363,
+    "sha256": "fdcb258c4e2567aaa6e6187efe775cea5ea4a41a2a5256952d0b2c41ff57b5af",
+    "git_blob_sha": "bbdd1f1a65b9449aeb6fe35e0e77ad55fcb3fa5a",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467312544.jpg",
+    "relative_path": "1798467312544.jpg",
+    "size_bytes": 767422,
+    "sha256": "1718344c24a965768d1142520937adbffe9a0cd41ce071cada0c6145fa088aea",
+    "git_blob_sha": "3dd3d93f9ea95d257634c9b05c74eafa167ba0cb",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467316716.jpg",
+    "relative_path": "1798467316716.jpg",
+    "size_bytes": 767422,
+    "sha256": "1718344c24a965768d1142520937adbffe9a0cd41ce071cada0c6145fa088aea",
+    "git_blob_sha": "3dd3d93f9ea95d257634c9b05c74eafa167ba0cb",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467325794.jpg",
+    "relative_path": "1798467325794.jpg",
+    "size_bytes": 632665,
+    "sha256": "a2c24a2efe7220ad2d7ef28189540f9a24fa2830be72b3fa1ac095978a064076",
+    "git_blob_sha": "66cbf56698509f9ddbefaad638947005f6fbd765",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467330433.jpg",
+    "relative_path": "1798467330433.jpg",
+    "size_bytes": 813069,
+    "sha256": "c867cb9b469395ed9bf448e5169b7c465e8bbed8bf173c1b3726a2a8a222fa6f",
+    "git_blob_sha": "f2c2c7de4b9eacb0e587931b183952dfad4535f5",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "1798467338662.jpg",
+    "relative_path": "1798467338662.jpg",
+    "size_bytes": 481282,
+    "sha256": "3039c705a8ba316fee2eb82f3c853f3e8302e69a0ed918744b72b39d8dc390dc",
+    "git_blob_sha": "b7099420f2c6ae89fdb7923a1afc193e6cb20f1a",
+    "format_name": "image2",
+    "duration_sec": 0.04,
+    "video": {
+      "codec": "mjpeg",
+      "profile": "Baseline",
+      "width": 2720,
+      "height": 1530,
+      "pix_fmt": "yuvj420p",
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    }
+  },
+  {
+    "filename": "7Cs6X.mp4",
+    "relative_path": "7Cs6X.mp4",
+    "size_bytes": 1554686,
+    "sha256": "90b70a177bc1cf4661f1dcf3e00e226125914286d9f8a28fec1c459877a58b0f",
+    "git_blob_sha": "4e4d2d17afcd5a2641a3b9c3e8bb110457a611c8",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 752,
+      "height": 416,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-20.0 dB",
+      "max_volume": "-7.0 dB",
+      "integrated_loudness": "-18.5 LUFS",
+      "true_peak": "-7.0 dBFS"
+    }
+  },
+  {
+    "filename": "9Tv0D.mp4",
+    "relative_path": "9Tv0D.mp4",
+    "size_bytes": 1681947,
+    "sha256": "7fec4873876595ca5b53a936b4e649ac80b39d5e70e50af7473922103cedc1c0",
+    "git_blob_sha": "4f41a9496eb0f2e6b82502e2fbe5bcfc0701b724",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 752,
+      "height": 416,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-20.5 dB",
+      "max_volume": "-8.1 dB",
+      "integrated_loudness": "-19.5 LUFS",
+      "true_peak": "-8.1 dBFS"
+    }
+  },
+  {
+    "filename": "Uo0vI.mp4",
+    "relative_path": "Uo0vI.mp4",
+    "size_bytes": 1030385,
+    "sha256": "06878b9ed499f2a0effde4118648f91b52c2b8aa03d6adc4903e3759f28a891a",
+    "git_blob_sha": "b787c2b6419208c07561660d66b2e223f250a4a2",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 5.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 736,
+      "height": 416,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 121
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 32000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-13.7 dB",
+      "max_volume": "0.0 dB",
+      "integrated_loudness": "-12.6 LUFS",
+      "true_peak": "3.5 dBFS"
+    }
+  },
+  {
+    "filename": "beat3-rear.mp4",
+    "relative_path": "beat3-rear.mp4",
+    "size_bytes": 2798285,
+    "sha256": "3735288af143181b509da482da65187916b3897157ee9c015ca7bab5fe3a21cd",
+    "git_blob_sha": "479399b78025a8c96f2d0295b3a2119819934a7b",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.042,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 704,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 32000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-22.4 dB",
+      "max_volume": "-3.4 dB",
+      "integrated_loudness": "-19.2 LUFS",
+      "true_peak": "-3.4 dBFS"
+    }
+  },
+  {
+    "filename": "beat4-pour (2).mp4",
+    "relative_path": "beat4-pour (2).mp4",
+    "size_bytes": 5443027,
+    "sha256": "f39aed9f893387dd4bff952302528175db915fd6b85d81822d5243419000ab0e",
+    "git_blob_sha": "a2007cb721666d2b7dda1bfe77f75d9117e88445",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 10.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 241
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-44.8 dB",
+      "max_volume": "-25.4 dB",
+      "integrated_loudness": "-45.1 LUFS",
+      "true_peak": "-25.4 dBFS"
+    }
+  },
+  {
+    "filename": "beat5b-hammock-v2.mp4",
+    "relative_path": "beat5b-hammock-v2.mp4",
+    "size_bytes": 1380213,
+    "sha256": "731c8306a61046744acb4acd3561a2c172c0169b6ef664845515bb424240c3ab",
+    "git_blob_sha": "9d25bb7ba46b2871d469900f732d3f96079bf414",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 4.125,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 704,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 99
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 32000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-44.2 dB",
+      "max_volume": "-7.2 dB",
+      "integrated_loudness": "-39.4 LUFS",
+      "true_peak": "-7.2 dBFS"
+    }
+  },
+  {
+    "filename": "beat5b-hammock-v3.mp4",
+    "relative_path": "beat5b-hammock-v3.mp4",
+    "size_bytes": 716742,
+    "sha256": "dc7b712c9b74ec2eade0473b7ca8e764eb9f3abb827f3a3f91100e8d7dc287ff",
+    "git_blob_sha": "e86e1f730fbfc310196519e3da43536c4c098403",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 2.583333,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 704,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 62
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 32000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-42.8 dB",
+      "max_volume": "-9.3 dB",
+      "integrated_loudness": "-36.7 LUFS",
+      "true_peak": "-9.3 dBFS"
+    }
+  },
+  {
+    "filename": "beat5b-hammock.mp4",
+    "relative_path": "beat5b-hammock.mp4",
+    "size_bytes": 3625431,
+    "sha256": "2268b711af6c0dd217989725cd0775ecf933677723a09f15ca3c615ac6787097",
+    "git_blob_sha": "65b46265cc1aa64fbb2e1422a87107a3d20c86f0",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-48.0 dB",
+      "max_volume": "-28.7 dB",
+      "integrated_loudness": "-44.5 LUFS",
+      "true_peak": "-28.3 dBFS"
+    }
+  },
+  {
+    "filename": "huracan-cockpit (1).mp4",
+    "relative_path": "huracan-cockpit (1).mp4",
+    "size_bytes": 3783901,
+    "sha256": "792cc596a2387e262a451d0d42fd3bf8ce90e749f294ece71fc887924cb04943",
+    "git_blob_sha": "ddac2ba42ce78805d65a8654e37fd80600203402",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-21.3 dB",
+      "max_volume": "-8.2 dB",
+      "integrated_loudness": "-19.8 LUFS",
+      "true_peak": "-8.2 dBFS"
+    }
+  },
+  {
+    "filename": "huracan-cockpit.mp4",
+    "relative_path": "huracan-cockpit.mp4",
+    "size_bytes": 3783901,
+    "sha256": "792cc596a2387e262a451d0d42fd3bf8ce90e749f294ece71fc887924cb04943",
+    "git_blob_sha": "ddac2ba42ce78805d65a8654e37fd80600203402",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-21.3 dB",
+      "max_volume": "-8.2 dB",
+      "integrated_loudness": "-19.8 LUFS",
+      "true_peak": "-8.2 dBFS"
+    }
+  },
+  {
+    "filename": "m9p72.mp4",
+    "relative_path": "m9p72.mp4",
+    "size_bytes": 2571883,
+    "sha256": "d0b65b84cd1be54e4f75e57d6fa18254e21d8e547b0d3930600cf1ba2a5b7df5",
+    "git_blob_sha": "c60f01de3dcbfb129afe70482ff343efee7077c8",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 15.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 736,
+      "height": 416,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 361
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 32000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-11.9 dB",
+      "max_volume": "-0.0 dB",
+      "integrated_loudness": "-10.2 LUFS",
+      "true_peak": "0.2 dBFS"
+    }
+  },
+  {
+    "filename": "oZPcu.mp4",
+    "relative_path": "oZPcu.mp4",
+    "size_bytes": 1499457,
+    "sha256": "5c851fd5b15566285c4acf91aae2a77602466439b0e98b64508c174a21abca08",
+    "git_blob_sha": "99b86e1ddaeedc0ff907a202f3daea4ce9d81991",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 6.041667,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 752,
+      "height": 416,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 145
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-15.8 dB",
+      "max_volume": "-3.9 dB",
+      "integrated_loudness": "-13.9 LUFS",
+      "true_peak": "-3.9 dBFS"
+    }
+  },
+  {
+    "filename": "rear-lock.mp4",
+    "relative_path": "rear-lock.mp4",
+    "size_bytes": 6626344,
+    "sha256": "66767f9b63dc70890b9fb0207625564f01b795465e5e8b5eb339658b9b436a3b",
+    "git_blob_sha": "f121eeb0ad75ff510bad540a63afbf917b86ceec",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 10.042,
+    "video": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1280,
+      "height": 704,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "exact_frames": 241
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 32000,
+      "channels": 2,
+      "channel_layout": "stereo",
+      "mean_volume": "-17.5 dB",
+      "max_volume": "-0.6 dB",
+      "integrated_loudness": "-15.8 LUFS",
+      "true_peak": "-0.6 dBFS"
+    }
+  }
+]

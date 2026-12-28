@@ -1,0 +1,28 @@
+# Production Pipeline Binary Media & Personal Reference Guardrails
+# Rule: Do not commit large binary media or personal reference photographs without explicit owner authorization.
+# Existing tracked root-level baseline media files remain tracked and untouched.
+
+pipeline/**/*.mp4
+pipeline/**/*.mov
+pipeline/**/*.mkv
+pipeline/**/*.webm
+pipeline/**/*.avi
+pipeline/**/*.wav
+pipeline/**/*.mp3
+pipeline/**/*.aac
+pipeline/**/*.m4a
+pipeline/**/*.flac
+pipeline/**/*.ogg
+pipeline/**/*.jpg
+pipeline/**/*.jpeg
+pipeline/**/*.png
+pipeline/**/*.webp
+pipeline/**/*.exr
+pipeline/**/*.tiff
+pipeline/**/*.tif
+
+# Temporary / OS artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

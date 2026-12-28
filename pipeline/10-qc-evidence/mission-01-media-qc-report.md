@@ -1,0 +1,56 @@
+# Euroblend Commercial — Mission 01 Reconnaissance & Full Media QC Report
+
+**Branch:** `production/mission-01-reconnaissance` (branched from `main` @ `d5e818f4485f71d78bdb7927f33f382f0e083035`, PR #1 merge)  
+**Audit Date:** `2026-12-28`  
+**Original Media Integrity:** All 26 baseline root media files (`13 JPG` + `13 MP4`) verified untouched (`0` bytes altered, `0` files renamed or deleted).
+
+---
+
+## 1. Repository Baseline Correction (`26` Media Files vs Prior `25`-File Audit)
+
+The PR #1 documentation (`production/asset-manifest.md`) audited commit `a2f3643` (`13 JPG` + `12 MP4` = `25` files). Subsequent commit `1f2c379` on `main` added **`beat4-pour (2).mp4`** (`5,443,027 bytes`, Git blob `a2007cb7217e8f6196452e90f0a4f2bb1d525eb9`), bringing the true `main` media baseline to **26 files (13 JPGs, 13 MP4s, 0 standalone audio files)** across **22 distinct Git blobs** (`10` unique JPG blobs + `12` unique MP4 blobs).
+
+---
+
+## 2. Complete Video Metadata & Playback QC Table (All 13 MP4s Visually Inspected)
+
+Every MP4 was decoded via FFmpeg/FFprobe (`v6.1.1`), measured for exact read frame count and EBU R128 loudness, rendered to a 12-tile timecode-burned contact sheet, and visually inspected at full frame resolution.
+
+| File | Bytes | Git Blob (`10c`) | Resolution & Aspect | FPS (`r`/`avg`) | Frames / Exact Dur | Audio (`AAC` + `LUFS` / `dBTP`) | Visual Identification & Continuity Verdict |
+|---|---:|---|---|---|---:|---|---|
+| `7Cs6X.mp4` | `1,554,686` | `4e4d2d17af` | `752×416` (`1.808:1`) | `24/1` | `145f` / `6.0417s` | `48kHz` 2ch (`-18.5 LUFS` / `-7.0 dBTP`) | **Previously unidentified #1:** LHD Porsche cockpit OTS (right-rear camera). **Miami Blue** left side mirror, Porsche wheel crest, classic 5-amber-dial gauges, active wipers on misty pass, older male driver in black cap/glasses w/ single watch on left wrist. **No Huracán visible ahead; sub-HD `752×416`.** *Disposition: Conditional Category B fallback for Beat `2A` (`f24–f119`).* |
+| `9Tv0D.mp4` | `1,681,947` | `4f41a9496e` | `752×416` (`1.808:1`) | `24/1` | `145f` / `6.0417s` | `48kHz` 2ch (`-19.5 LUFS` / `-8.1 dBTP`) | **Previously unidentified #2:** Porsche cockpit take w/ Miami Blue mirror, **watches on BOTH left and right wrists (`00.5–03.0s`)**, and **two internal jump cuts** (`03.5s` side profile; `04.5s` windshield-in front portrait of older driver in Nike-swoosh cap). *Disposition: **REJECTED** (double-watch hallucination + internal jump cuts + low-res).* |
+| `oZPcu.mp4` | `1,499,457` | `99b86e1dda` | `752×416` (`1.808:1`) | `24/1` | `145f` / `6.0417s` | `48kHz` 2ch (`-13.9 LUFS` / `-3.9 dBTP`) | **Previously unidentified #3:** Close LHD Porsche 992 cockpit OTS (modern 992 tach/wheel + Sport Chrono clock, single left-wrist watch, active wipers), **but** displays a **red hood/cowl paint line under the center wiper** (contradicts Miami Blue 992), no Huracán ahead, sub-HD `752×416`. *Disposition: **REJECTED / ARCHIVED ALTERNATE** (hood color mismatch).* |
+| `Uo0vI.mp4` | `1,030,385` | `b787c2b641` | `736×416` (`1.769:1`) | `24/1` | `121f` / `5.0417s` | `32kHz` 2ch (`-12.6 LUFS` / **`+3.5 dBTP`**) | **Previously unidentified #4:** Low-res precursor to `rear-lock.mp4` on the same banked wet right-hand mountain bend w/ chevron signs (`>>>`). White Huracán LEFT, Miami Blue Porsche (`EVE`) RIGHT. Clipped audio (`+3.5 dBTP`) and `736×416` sub-HD resolution. *Disposition: **SUPERSEDED ALTERNATE** (superseded by `rear-lock.mp4`).* |
+| `m9p72.mp4` | `2,571,883` | `c60f01de3d` | `736×416` (`1.769:1`) | `24/1` | `361f` / `15.0417s` | `32kHz` 2ch (`-10.2 LUFS` / **`+0.2 dBTP`**) | **Previously unidentified #5:** `15.04s` high-to-low ridge pursuit on treeless wet moorland (Porsche LEFT, Huracán RIGHT `00.0–08.8s`, sweeping down behind Huracán `10.0–15.0s`). **Critical defect:** White Huracán displays a **white rear license plate throughout, resolving to garbled `EIVE` at `12.5–15.0s`** (violating `continuity-bible.md` blank-mount rule), plus `736×416` sub-HD resolution and clipped `+0.2 dBTP` audio. **Not verified as locked `Beat 0 v13`.** *Disposition: **REJECTED FOR MASTER** (Huracán plate defect + unverified vs `v13`).* |
+| `rear-lock.mp4` | `6,626,344` | `f121eeb0ad` | `1280×704` (`1.818:1`) | `24/1` | `241f` / `10.0420s` | `32kHz` 2ch (`-15.8 LUFS` / `-0.6 dBTP`) | **Beat `1 v10` Hero Source:** Low rear banked wet-tarmac pursuit into chevron curve (`>>>`). Crisp `EVE` plate on Miami Blue 992, clean **blank matte-black rear mount** on white Huracán Performante, slate-blue storm dusk, restrained ruby reflections. **Geography note:** Huracán is LEFT and Porsche `EVE` is RIGHT across all `10.04s` (opposite of the 13 still JPGs). *Disposition: **SELECTED CATEGORY B (`Beat 1`, `f48–f162` = `02.000–06.792s`, `115f`)** pending editorial confirmation of LEFT/RIGHT cut transition.* |
+| `huracan-cockpit.mp4` | `3,783,901` | `ddac2ba42c` | `1280×720` (`16:9`) | `24/1` | `145f` / `6.0417s` | `48kHz` 2ch (`-19.8 LUFS` / `-8.2 dBTP`) | **Beat `2B v3` Hero Source:** Passenger-side profile inside white Huracán Performante (white side mirror, Lamborghini steering/seat bull crests, hex vents, toggle switches). Younger male rival driver in black jacket (distinct from Albert, bare wrists, no cap/glasses), pine pass in rain, wipers active `04.2–05.7s`. *Disposition: **SELECTED CATEGORY B (`Beat 2B`, `f60–f136` = `02.500–05.708s`, `77f`)**.* |
+| `huracan-cockpit (1).mp4` | `3,783,901` | `ddac2ba42c` | `1280×720` (`16:9`) | `24/1` | `145f` / `6.0417s` | `48kHz` 2ch (`-19.8 LUFS` / `-8.2 dBTP`) | Byte-identical duplicate of `huracan-cockpit.mp4` (`sha256: 792cc596a2...`). Preserved untouched per governance policy. |
+| `beat3-rear.mp4` | `2,798,285` | `479399b780` | `1280×704` (`1.818:1`) | `24/1` | `145f` / `6.0420s` | `32kHz` 2ch (`-19.2 LUFS` / `-3.4 dBTP`) | Three-vehicle wet-summit rear lineup push-in (Miami Blue 992 `EVE` LEFT, white Huracán blank mount CENTER, dark pickup RIGHT). **Critical defect:** Full-resolution inspection (`full_beat3_rear_2s.jpg`) proves the right-hand rig is a **Ford F-150 Raptor** (rectangular C-clamp Ford LED taillights, wide Raptor fenders, standard hard canopy, **no Toyota Hilux body, no pop-up camper, no topo wrap**)—explicitly prohibited by `continuity-bible.md`. *Disposition: **REJECTED FOR CONTINUITY** (triggers Category C `CUTA-3A-SUMMIT`).* |
+| `beat5b-hammock.mp4` | `3,625,431` | `65b46265cc` | `1280×720` (`16:9`) | `24/1` | `145f` / `6.0417s` | `48kHz` 2ch (`-44.5 LUFS` / `-28.3 dBTP`) | **Beat `3B v3` Recommended Master (Hammock v1):** Exact `16:9`. Albert reclines in tan spreader-bar hammock under dark awning w/ warm lantern, misty pines/river in rain behind, wearing tan/ochre quarter-zip pullover & dark patterned neck gaiter, holding **canonical speckled stoneware mug** w/ subtle royal-purple ube steam. Calm gaze (`00.0–02.0s`) → natural relaxed closed-mouth smile (`02.0–05.0s`, `f0–f119`). **Accidental lip-pucker/sip anticipation starts at `f124` (`05.167s`).** Note `AM4X4` decal on dark pickup rear door behind him. *Disposition: **SELECTED CATEGORY B (`f0–f119` = `00.000–05.000s`, `90.91%` optical-flow retime → `132f` / `5.500s`)**.* |
+| `beat5b-hammock-v2.mp4` | `1,380,213` | `9d25bb7ba4` | `1280×704` (`1.818:1`) | `24/1` | `99f` / `4.1250s` | `32kHz` 2ch (`-39.4 LUFS` / `-7.2 dBTP`) | **Hammock v2:** Same staging and speckled mug, but `1.375s` shorter than `5.500s` target, non-16:9 `1280×704`, and from `02.06s–03.78s` Albert lifts the mug high into an overly posed commercial "cheers/toast" grin. *Disposition: **ALTERNATE — DO NOT SELECT**.* |
+| `beat5b-hammock-v3.mp4` | `716,742` | `e86e1f730f` | `1280×704` (`1.818:1`) | `24/1` | `62f` / `2.5833s` | `32kHz` 2ch (`-36.7 LUFS` / `-9.3 dBTP`) | **Hammock v3:** Only `2.583s` (`62f`, `< 47%` of required duration), non-16:9 `1280×704`, and **mug is solid purple** rather than the speckled stoneware mug in `beat4-pour (2).mp4`. *Disposition: **REJECTED ALTERNATE**.* |
+| `beat4-pour (2).mp4` | `5,443,027` | `a2007cb721` | `1280×720` (`16:9`) | `24/1` | `241f` / `10.0417s` | `48kHz` 2ch (`-45.1 LUFS` / `-25.4 dBTP`) | **Dual Hero Source (`Beat 4A` + `Beat 4B`):** `f0–f174` (`00.000–07.250s`) is a clean close-up pour of rich **royal-purple hot ube** with rising steam into the **canonical speckled stoneware mug** under the rainy camp shelter (`Beat 4A` prime window: **`f60–f169` = `02.500–07.083s`, `110f`**). `f176–f209` (`07.333–08.708s`) is a baked-in cross-dissolve. **`f210–f240` (`08.750–10.042s`, `31f`)** is a **100% ghost-free, crisp end card** (`EURO BLEND` + purple/gold swirl emblem / `The art of ube.` / `drinkeuroblend.com` on wet dark slate), extendable to `72f` (`3.000s`) for `Beat 4B`. *Disposition: **SELECTED CATEGORY B FOR BOTH `4A` AND `4B`**.* |
+
+---
+
+## 3. Still-Image Continuity & Duplicate Summary (All 13 JPGs Visually Verified)
+
+- **Format:** All 13 JPGs are `2720×1530` (`16:9`), `yuvj420p`.
+- **Byte-identical duplicate groups (preserved untouched):**
+  1. Blob `19b5264940` (`sha256: 1395d251ac`): `1798467116826.jpg`, `1798467132590.jpg`, `1798467276312.jpg` (`3` paths).
+  2. Blob `3dd3d93f9e` (`sha256: 1718344c24`): `1798467312544.jpg`, `1798467316716.jpg` (`2` paths) — **Note:** Porsche plate is blank white (missing `EVE`) in this pair; do not use as a rear-plate reference!
+- **Near-identical re-compressed pair (distinct blobs):** `1798467325794.jpg` (`632,665 B`, blob `66cbf56698`) and `1798467338662.jpg` (`481,282 B`, blob `b7099420f2`) show the same low symmetrical rear two-car lineup (`EVE` legible LEFT, Huracán blank mount RIGHT). Prefer higher-bitrate `1798467325794.jpg` as a reference anchor.
+- **Missing Hilux in Stills:** Zero of the 13 JPGs show the Toyota Hilux; all 13 show Porsche LEFT and Huracán RIGHT.
+
+---
+
+## 4. Google Flow Capability & Access Verification Summary
+
+- **Landing & Redirect:** `https://labs.google/fx/tools/flow` opened (`HTTP 200`) and resolved to **`https://flow.google.com/about`** (*"Google Flow - AI Creative Studio for Video, Images & Custom Tools"*).
+- **Remote Browser Auth Boundary:** Clicking **"Create with Google Flow"** routes to `https://accounts.google.com`. Because Antigravity's remote cloud VM browser sandbox runs unauthenticated without interactive user login takeover, live workspace credit balances and download clicks inside the authenticated editor cannot be executed inside the remote VM browser—they require either **Antigravity Desktop (local session)** or direct user execution in a signed-in desktop browser using [`pipeline/05-production-prompts/`](../05-production-prompts/).
+- **Verified Google AI Pro Flow Entitlements & Modes (from `https://flow.google.com/about`):**
+  - **Google AI Pro Credits:** `50 daily Google Flow credits + 1,000 monthly credits` (plus optional credit top-ups).
+  - **Video Models:** `Veo 3.1`, `Veo 3.1 Lite`, `Gemini Omni 1.2 Flash` (`11–15s` unlocked on Plus/Pro/Ultra).
+  - **Image Models:** `Nano Banana 3`, `Nano Banana Pro`, `Nano Banana 2.1`, `2K` image upscaling, `720p & 1080p` video upscaling.
+  - **Supported Generation Modes:** `Text to Video`, `Frames to Video` (first/last-frame & image-to-video anchoring), `Ingredients to Video` (multi-image character/vehicle/environment consistency), `Video Extension (with Ingredients)`, `Video-to-video editing`, `Scenebuilder`, and `Storyboard Studio`.
