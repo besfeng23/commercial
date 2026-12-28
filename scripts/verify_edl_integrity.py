@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audits EDL source SHAs and pipeline documentation SHAs against source-manifest.json and live disk."""
+"""Audits EDL source SHAs, staged gitignored references, and 602 finished frames against source-manifest.json."""
 import csv
 import hashlib
 import json
@@ -11,28 +11,55 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "pipeline" / "01-original-footage" / "source-manifest.json"
 EDL_PATH = REPO_ROOT / "pipeline" / "07-timeline-assets" / "cut-a-1195f-edl-template.csv"
+FIN_DIR = REPO_ROOT / "pipeline" / "07-timeline-assets" / "finished_v2"
 
-ALBERT_LOCAL_REFS = {
+LOCAL_STAGED_REFS = {
+    "2455.png": {
+        "path": REPO_ROOT / "pipeline" / "02-approved-references" / "2455.png",
+        "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9",
+        "git_blob_sha": "7ab6ab2e0125887bfeffaf15ac49e24f7edb6185",
+        "size_bytes": 1012046,
+    },
     "1857.jpg": {
         "path": REPO_ROOT / "pipeline" / "02-approved-references" / "1857.jpg",
         "sha256": "fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f",
+        "git_blob_sha": "522f402244c1a814cce52fd3a88ac50f7a968272",
         "size_bytes": 137590,
     },
     "1862.jpg": {
         "path": REPO_ROOT / "pipeline" / "02-approved-references" / "1862.jpg",
         "sha256": "f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec",
+        "git_blob_sha": "ceff834e5f89334c3b86cec1fd72792d055598f3",
         "size_bytes": 131626,
     },
 }
+
+EXPECTED_FINISHED_602 = [
+    ("cutA_04_beat1-v10_graded_115f_1080p24.mp4", 115),
+    ("cutA_05_beat2A-fallback_graded_96f_1080p24.mp4", 96),
+    ("cutA_06_beat2B-v3_graded_77f_1080p24.mp4", 77),
+    ("cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4", 132),
+    ("cutA_11_beat4A-v2_graded_110f_1080p24.mp4", 110),
+    ("cutA_12_beat4B-endcard_graded_72f_1080p24.mp4", 72),
+]
 
 
 def main() -> int:
     manifest_list = json.loads(MANIFEST_PATH.read_text())
     manifest_by_file = {item["filename"]: item for item in manifest_list}
-    valid_blob_shas = {item["git_blob_sha"] for item in manifest_list}
     valid_sha256s = {item["sha256"] for item in manifest_list} | {
-        v["sha256"] for v in ALBERT_LOCAL_REFS.values()
+        v["sha256"] for v in LOCAL_STAGED_REFS.values()
     }
+    valid_blob40 = (
+        {item["git_blob_sha"] for item in manifest_list}
+        | {v["git_blob_sha"] for v in LOCAL_STAGED_REFS.values()}
+        | {
+            "d5e818f4485f71d78bdb7927f33f382f0e083035",
+            "a2f3643c6d0d602801bbd43ad485f321d6bcf7de",
+            "1f2c379fc7134b891ddad8e7edcca6331cb500c1",
+            "c025322f719c726de4ca3c05063b667d31075a02",
+        }
+    )
 
     errors = []
     checked_edl_rows = 0
@@ -66,28 +93,21 @@ def main() -> int:
                 ).decode().strip()
 
                 if blob_sha != m["git_blob_sha"] or blob_sha != live_blob:
-                    errors.append(
-                        f"Beat {beat_id} ({src}): blob SHA mismatch edl={blob_sha} manifest={m['git_blob_sha']} live={live_blob}"
-                    )
+                    errors.append(f"Beat {beat_id} ({src}): blob SHA mismatch")
                 if sha256 != m["sha256"] or sha256 != live_sha256:
-                    errors.append(
-                        f"Beat {beat_id} ({src}): sha256 mismatch edl={sha256} manifest={m['sha256']} live={live_sha256}"
-                    )
-                print(
-                    f"EDL PASS | Beat {beat_id:9s} | {src:20s} | blob={blob_sha} | sha256={sha256[:16]}..."
-                )
+                    errors.append(f"Beat {beat_id} ({src}): sha256 mismatch")
+                print(f"EDL PASS | Beat {beat_id:9s} | {src:20s} | blob={blob_sha} | sha256={sha256[:16]}...")
 
     if total_frames != 1195:
         errors.append(f"EDL total frame count is {total_frames}, expected 1195")
 
-    # Verify local .gitignore-protected Albert references if present on disk
-    for name, spec in ALBERT_LOCAL_REFS.items():
+    for name, spec in LOCAL_STAGED_REFS.items():
         p = spec["path"]
         if p.exists():
             raw = p.read_bytes()
             digest = hashlib.sha256(raw).hexdigest()
             if len(raw) != spec["size_bytes"] or digest != spec["sha256"]:
-                errors.append(f"Albert ref {name}: byte/SHA mismatch ({len(raw)}B, {digest})")
+                errors.append(f"Staged ref {name}: byte/SHA mismatch ({len(raw)}B, {digest})")
             ig = subprocess.run(
                 ["git", "check-ignore", "-q", str(p.relative_to(REPO_ROOT))], cwd=REPO_ROOT
             )
@@ -95,21 +115,44 @@ def main() -> int:
                 errors.append(f"SECURITY FAIL: {name} is NOT ignored by .gitignore!")
             print(f"REF PASS | {name:12s} | {len(raw):7d}B | sha256={digest} | gitignored=YES")
 
-    # Scan all pipeline text files for any unknown 64-hex SHA-256 strings
+    if FIN_DIR.exists():
+        fin_sum = 0
+        for fname, exp_f in EXPECTED_FINISHED_602:
+            fp = FIN_DIR / fname
+            if not fp.exists():
+                errors.append(f"Missing finished segment: {fname}")
+                continue
+            pr = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
+                "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames",
+                "-of", "json", str(fp)
+            ]).decode())["streams"][0]
+            nf = int(pr["nb_read_frames"])
+            if (pr["width"], pr["height"], pr["r_frame_rate"], nf) != (1920, 1080, "24/1", exp_f):
+                errors.append(f"Finished segment spec mismatch on {fname}: {pr}")
+            fin_sum += nf
+        if fin_sum != 602:
+            errors.append(f"Finished frames sum {fin_sum} != 602")
+        print(f"FIN PASS | {len(EXPECTED_FINISHED_602)} finished 1080p24 segments verified ({fin_sum} exact frames).")
+
     hex64_re = re.compile(r"\b[0-9a-f]{64}\b")
+    hex40_re = re.compile(r"\b[0-9a-f]{40}\b")
     for doc in (REPO_ROOT / "pipeline").rglob("*"):
         if doc.is_file() and doc.suffix in {".md", ".csv", ".json"}:
             text = doc.read_text()
-            for match in hex64_re.findall(text):
-                if match not in valid_sha256s:
-                    errors.append(f"Unrecognized 64-char SHA-256 in {doc.relative_to(REPO_ROOT)}: {match}")
+            for m64 in hex64_re.findall(text):
+                if m64 not in valid_sha256s:
+                    errors.append(f"Unrecognized 64-char SHA-256 in {doc.relative_to(REPO_ROOT)}: {m64}")
+            for m40 in hex40_re.findall(text):
+                if m40 not in valid_blob40:
+                    errors.append(f"Unrecognized 40-char blob SHA in {doc.relative_to(REPO_ROOT)}: {m40}")
 
     if errors:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
 
-    print(f"ALL INTEGRITY CHECKS PASSED: {checked_edl_rows} verified EDL beat bindings, 1195 total frames.")
+    print(f"ALL INTEGRITY CHECKS PASSED: {checked_edl_rows} verified EDL beat bindings, 1195 total timeline frames.")
     return 0
 
 

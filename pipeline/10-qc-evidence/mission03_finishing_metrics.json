@@ -1,0 +1,128 @@
+{
+  "total_verified_frames": 602,
+  "total_verified_duration_sec": 25.083333,
+  "2455_grade_checked_stats": {
+    "YAVG": 57.71,
+    "YMIN": 16.0,
+    "YMAX": 234.0,
+    "UAVG": 135.86,
+    "VAVG": 123.08,
+    "SATAVG": 14.71
+  },
+  "segments": [
+    {
+      "beat": "1_v10",
+      "file": "cutA_04_beat1-v10_graded_115f_1080p24.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "exact_frames": 115,
+      "signalstats": {
+        "YAVG": 58.63,
+        "YMIN": 1.83,
+        "YMAX": 208.13,
+        "UAVG": 139.06,
+        "VAVG": 119.49,
+        "SATAVG": 14.61
+      },
+      "guide_wav": "guide_1_v10_48k24b.wav",
+      "guide_lufs": "-18.3 LUFS",
+      "guide_true_peak": "-4.7 dBFS"
+    },
+    {
+      "beat": "2A_v2_fallback",
+      "file": "cutA_05_beat2A-fallback_graded_96f_1080p24.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "exact_frames": 96,
+      "signalstats": {
+        "YAVG": 58.29,
+        "YMIN": 0.0,
+        "YMAX": 225.67,
+        "UAVG": 132.7,
+        "VAVG": 122.63,
+        "SATAVG": 9.64
+      },
+      "guide_wav": "guide_2A_v2_fallback_48k24b.wav",
+      "guide_lufs": "-18.5 LUFS",
+      "guide_true_peak": "-8.7 dBFS"
+    },
+    {
+      "beat": "2B_v3",
+      "file": "cutA_06_beat2B-v3_graded_77f_1080p24.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "exact_frames": 77,
+      "signalstats": {
+        "YAVG": 57.14,
+        "YMIN": 0.27,
+        "YMAX": 250.23,
+        "UAVG": 130.4,
+        "VAVG": 125.03,
+        "SATAVG": 5.35
+      },
+      "guide_wav": "guide_2B_v3_48k24b.wav",
+      "guide_lufs": "-20.2 LUFS",
+      "guide_true_peak": "-11.2 dBFS"
+    },
+    {
+      "beat": "3B_v3_cleaned",
+      "file": "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "exact_frames": 132,
+      "signalstats": {
+        "YAVG": 56.38,
+        "YMIN": 9.73,
+        "YMAX": 241.2,
+        "UAVG": 126.71,
+        "VAVG": 128.21,
+        "SATAVG": 8.29
+      },
+      "guide_wav": "guide_3B_v3_cleaned_48k24b.wav",
+      "guide_lufs": "-44.5 LUFS",
+      "guide_true_peak": "-28.3 dBFS"
+    },
+    {
+      "beat": "4A_v2",
+      "file": "cutA_11_beat4A-v2_graded_110f_1080p24.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "exact_frames": 110,
+      "signalstats": {
+        "YAVG": 60.6,
+        "YMIN": 3.63,
+        "YMAX": 239.27,
+        "UAVG": 126.68,
+        "VAVG": 127.34,
+        "SATAVG": 6.78
+      },
+      "guide_wav": "guide_4A_v2_48k24b.wav",
+      "guide_lufs": "-47.9 LUFS",
+      "guide_true_peak": "-33.2 dBFS"
+    },
+    {
+      "beat": "4B_endcard",
+      "file": "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "exact_frames": 72,
+      "signalstats": {
+        "YAVG": 46.49,
+        "YMIN": 0.0,
+        "YMAX": 255.0,
+        "UAVG": 127.34,
+        "VAVG": 129.06,
+        "SATAVG": 1.42
+      },
+      "guide_wav": "guide_4B_endcard_48k24b.wav",
+      "guide_lufs": "-41.8 LUFS",
+      "guide_true_peak": "-25.4 dBFS"
+    }
+  ]
+}
