@@ -50,6 +50,12 @@ LOCAL_STAGED_ASSETS = {
         "git_blob_sha": "21b1563768f326e0496770ed8f570eed52f9f259",
         "size_bytes": 12866233,
     },
+    "pipeline/03-ai-generated-footage/2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4": {
+        "path": REPO_ROOT / "pipeline" / "03-ai-generated-footage" / "2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4",
+        "sha256": "1b78094ab252e85c2d7ff5aee309feadb66c7afa767a19ef1c6ab5d1aa672f94",
+        "git_blob_sha": "48c07b192d6a936ccf30c3abfaae2284eb169ed8",
+        "size_bytes": 11679959,
+    },
 }
 
 EXPECTED_FINISHED_674 = [
@@ -57,6 +63,7 @@ EXPECTED_FINISHED_674 = [
     ("cutA_04_beat1-v10_graded_115f_1080p24.mp4", 115),
     ("cutA_05_beat2A-fallback_graded_96f_1080p24.mp4", 96),
     ("cutA_06_beat2B-v3_graded_77f_1080p24.mp4", 77),
+    ("cutA_07_beat2C-ext_graded_77f_1080p24.mp4", 77),
     ("cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4", 132),
     ("cutA_11_beat4A-v2_graded_110f_1080p24.mp4", 110),
     ("cutA_12_beat4B-endcard_graded_72f_1080p24.mp4", 72),
@@ -156,9 +163,9 @@ def main() -> int:
             if (pr["width"], pr["height"], pr["r_frame_rate"], nf) != (1920, 1080, "24/1", exp_f):
                 errors.append(f"Finished segment spec mismatch on {fname}: {pr}")
             fin_sum += nf
-        if fin_sum != 674:
-            errors.append(f"Finished frames sum {fin_sum} != 674")
-        print(f"FIN PASS | {len(EXPECTED_FINISHED_674)} finished 1080p24 segments verified ({fin_sum} exact frames = 56.4% of Cut A).")
+        if fin_sum != 751:
+            errors.append(f"Finished frames sum {fin_sum} != 751")
+        print(f"FIN PASS | {len(EXPECTED_FINISHED_674)} finished 1080p24 segments verified ({fin_sum} exact frames = 62.8% of Cut A).")
 
     hex64_re = re.compile(r"\b[0-9a-f]{64}\b")
     hex40_re = re.compile(r"\b[0-9a-f]{40}\b")

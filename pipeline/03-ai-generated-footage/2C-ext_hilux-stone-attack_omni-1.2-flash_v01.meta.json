@@ -1,0 +1,71 @@
+{
+  "production_id": "CUTA-2C-EXT-STONE",
+  "beat": "2C-ext_v2",
+  "timeline_frames": "552-628 (77 frames = 3.2083s @ 24fps)",
+  "test_version": "v01",
+  "filename": "2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4",
+  "size_bytes": 11679959,
+  "video_sha256": "1b78094ab252e85c2d7ff5aee309feadb66c7afa767a19ef1c6ab5d1aa672f94",
+  "git_blob_sha_unfiltered": "48c07b192d6a936ccf30c3abfaae2284eb169ed8",
+  "generated_at_utc": "2026-12-29T08:06:14Z",
+  "model": "Omni 1.2 Flash",
+  "workflow": "Video -> Ingredients",
+  "configured_aspect_ratio": "16:9",
+  "configured_outputs": 1,
+  "actual_credit_cost": "24",
+  "remaining_credit_balance": "780",
+  "export_resolution": "1920x1080",
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "r_frame_rate": "24/1",
+  "avg_frame_rate": "24/1",
+  "duration_sec": 8.0,
+  "exact_frame_count": 192,
+  "has_audio_stream": true,
+  "source_references": [
+    {
+      "filename": "2456.png",
+      "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9"
+    },
+    {
+      "filename": "1798467263955.jpg",
+      "sha256": "f1d059a14099d55cd74d55659039ccade9ac86972180d1cc12467ca9bbe9cc18"
+    }
+  ],
+  "signal_telemetry": {
+    "YAVG_mean": 75.94,
+    "YMIN_lowest": 0.0,
+    "YMAX_highest": 255.0,
+    "UAVG_mean": 131.07,
+    "VAVG_mean": 122.75,
+    "SATAVG_mean": 6.48,
+    "YDIF_mean": 9.13,
+    "YDIF_max_spike": 12.24,
+    "potential_jump_cut_frames": [],
+    "TOUT_outlier_max": 0.0023,
+    "delta_vs_storm_benchmark": {
+      "dYAVG": 18.8,
+      "dUAVG": -5.43,
+      "dVAVG": 2.25
+    }
+  },
+  "contact_sheet": "pipeline/04-contact-sheets/cs_2C-ext_hilux-stone-attack_omni-1.2-flash_v01_4x4.jpg",
+  "extracted_frames_dir": "pipeline/10-qc-evidence/extracted-frames/run02_2C_ext_v01",
+  "qc_verdict": "CONDITIONAL_PASS",
+  "selected_cut_window": {
+    "source_frame_in": 88,
+    "source_frame_out": 164,
+    "source_tc_in": "00:00:03.667",
+    "source_tc_out": "00:00:06.833",
+    "exact_frames": 77,
+    "conformed_output": "pipeline/07-timeline-assets/finished_v2/cutA_07_beat2C-ext_graded_77f_1080p24.mp4",
+    "graded_signalstats": {
+      "YAVG": 55.49,
+      "YMIN": 3.97,
+      "YMAX": 238.13,
+      "UAVG": 133.06,
+      "VAVG": 120.79,
+      "SATAVG": 9.11
+    }
+  }
+}
