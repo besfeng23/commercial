@@ -40,7 +40,7 @@ def main() -> int:
     parser.add_argument("--model", type=str, default="Omni 1.2 Flash", help="Actual Flow model used")
     parser.add_argument("--ref1-name", type=str, default="2456.png", help="Ingredient 1 filename attached in Flow")
     parser.add_argument("--credit-cost", type=str, default="24", help="Displayed Flow credit cost")
-    parser.add_argument("--remaining-credits", type=str, default="942", help="Remaining Flow credit balance")
+    parser.add_argument("--remaining-credits", type=str, default="780", help="Remaining Flow credit balance")
     parser.add_argument("--generated-at", type=str, default="", help="Actual generation UTC timestamp")
     args = parser.parse_args()
 
