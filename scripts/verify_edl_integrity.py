@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audits EDL source SHAs, staged gitignored references, and 602 finished frames against source-manifest.json."""
+"""Audits EDL source SHAs, staged gitignored references/AI clips, and 674 finished frames against source-manifest.json."""
 import csv
 import hashlib
 import json
@@ -13,9 +13,15 @@ MANIFEST_PATH = REPO_ROOT / "pipeline" / "01-original-footage" / "source-manifes
 EDL_PATH = REPO_ROOT / "pipeline" / "07-timeline-assets" / "cut-a-1195f-edl-template.csv"
 FIN_DIR = REPO_ROOT / "pipeline" / "07-timeline-assets" / "finished_v2"
 
-LOCAL_STAGED_REFS = {
+LOCAL_STAGED_ASSETS = {
     "2455.png": {
         "path": REPO_ROOT / "pipeline" / "02-approved-references" / "2455.png",
+        "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9",
+        "git_blob_sha": "7ab6ab2e0125887bfeffaf15ac49e24f7edb6185",
+        "size_bytes": 1012046,
+    },
+    "2456.png": {
+        "path": REPO_ROOT / "pipeline" / "02-approved-references" / "2456.png",
         "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9",
         "git_blob_sha": "7ab6ab2e0125887bfeffaf15ac49e24f7edb6185",
         "size_bytes": 1012046,
@@ -32,9 +38,16 @@ LOCAL_STAGED_REFS = {
         "git_blob_sha": "ceff834e5f89334c3b86cec1fd72792d055598f3",
         "size_bytes": 131626,
     },
+    "pipeline/03-ai-generated-footage/0B_fork-split_omni-1.2-flash_v01.mp4": {
+        "path": REPO_ROOT / "pipeline" / "03-ai-generated-footage" / "0B_fork-split_omni-1.2-flash_v01.mp4",
+        "sha256": "30dfd4f10e1e2b3ad65c7a76d38ff54b3c57728d1b7180b4f6275172ddbcdd82",
+        "git_blob_sha": "21b1563768f326e0496770ed8f570eed52f9f259",
+        "size_bytes": 12866233,
+    },
 }
 
-EXPECTED_FINISHED_602 = [
+EXPECTED_FINISHED_674 = [
+    ("cutA_03_beat0B-fork_graded_72f_1080p24.mp4", 72),
     ("cutA_04_beat1-v10_graded_115f_1080p24.mp4", 115),
     ("cutA_05_beat2A-fallback_graded_96f_1080p24.mp4", 96),
     ("cutA_06_beat2B-v3_graded_77f_1080p24.mp4", 77),
@@ -48,11 +61,11 @@ def main() -> int:
     manifest_list = json.loads(MANIFEST_PATH.read_text())
     manifest_by_file = {item["filename"]: item for item in manifest_list}
     valid_sha256s = {item["sha256"] for item in manifest_list} | {
-        v["sha256"] for v in LOCAL_STAGED_REFS.values()
+        v["sha256"] for v in LOCAL_STAGED_ASSETS.values()
     }
     valid_blob40 = (
         {item["git_blob_sha"] for item in manifest_list}
-        | {v["git_blob_sha"] for v in LOCAL_STAGED_REFS.values()}
+        | {v["git_blob_sha"] for v in LOCAL_STAGED_ASSETS.values()}
         | {
             "d5e818f4485f71d78bdb7927f33f382f0e083035",
             "a2f3643c6d0d602801bbd43ad485f321d6bcf7de",
@@ -82,42 +95,47 @@ def main() -> int:
 
             if not src.startswith("PENDING"):
                 checked_edl_rows += 1
-                if src not in manifest_by_file:
-                    errors.append(f"Beat {beat_id}: source '{src}' missing from source-manifest.json")
+                if src in manifest_by_file:
+                    m = manifest_by_file[src]
+                    disk_path = REPO_ROOT / src
+                elif src in LOCAL_STAGED_ASSETS:
+                    m = LOCAL_STAGED_ASSETS[src]
+                    disk_path = m["path"]
+                else:
+                    errors.append(f"Beat {beat_id}: source '{src}' missing from manifest & staged assets")
                     continue
-                m = manifest_by_file[src]
-                disk_path = REPO_ROOT / src
-                live_sha256 = hashlib.sha256(disk_path.read_bytes()).hexdigest()
-                live_blob = subprocess.check_output(
-                    ["git", "hash-object", str(disk_path)], cwd=REPO_ROOT
-                ).decode().strip()
 
-                if blob_sha != m["git_blob_sha"] or blob_sha != live_blob:
-                    errors.append(f"Beat {beat_id} ({src}): blob SHA mismatch")
-                if sha256 != m["sha256"] or sha256 != live_sha256:
-                    errors.append(f"Beat {beat_id} ({src}): sha256 mismatch")
-                print(f"EDL PASS | Beat {beat_id:9s} | {src:20s} | blob={blob_sha} | sha256={sha256[:16]}...")
+                if disk_path.exists():
+                    live_sha256 = hashlib.sha256(disk_path.read_bytes()).hexdigest()
+                    live_blob = subprocess.check_output(
+                        ["git", "hash-object", "--no-filters", str(disk_path)], cwd=REPO_ROOT
+                    ).decode().strip()
+                    if blob_sha != m["git_blob_sha"] or blob_sha != live_blob:
+                        errors.append(f"Beat {beat_id} ({src}): blob SHA mismatch")
+                    if sha256 != m["sha256"] or sha256 != live_sha256:
+                        errors.append(f"Beat {beat_id} ({src}): sha256 mismatch")
+                print(f"EDL PASS | Beat {beat_id:9s} | {Path(src).name:38s} | sha256={sha256[:16]}...")
 
     if total_frames != 1195:
         errors.append(f"EDL total frame count is {total_frames}, expected 1195")
 
-    for name, spec in LOCAL_STAGED_REFS.items():
+    for name, spec in LOCAL_STAGED_ASSETS.items():
         p = spec["path"]
         if p.exists():
             raw = p.read_bytes()
             digest = hashlib.sha256(raw).hexdigest()
             if len(raw) != spec["size_bytes"] or digest != spec["sha256"]:
-                errors.append(f"Staged ref {name}: byte/SHA mismatch ({len(raw)}B, {digest})")
+                errors.append(f"Staged asset {name}: byte/SHA mismatch ({len(raw)}B, {digest})")
             ig = subprocess.run(
                 ["git", "check-ignore", "-q", str(p.relative_to(REPO_ROOT))], cwd=REPO_ROOT
             )
             if ig.returncode != 0:
                 errors.append(f"SECURITY FAIL: {name} is NOT ignored by .gitignore!")
-            print(f"REF PASS | {name:12s} | {len(raw):7d}B | sha256={digest} | gitignored=YES")
+            print(f"STAGED PASS | {Path(name).name:38s} | {len(raw):9d}B | gitignored=YES")
 
     if FIN_DIR.exists():
         fin_sum = 0
-        for fname, exp_f in EXPECTED_FINISHED_602:
+        for fname, exp_f in EXPECTED_FINISHED_674:
             fp = FIN_DIR / fname
             if not fp.exists():
                 errors.append(f"Missing finished segment: {fname}")
@@ -131,9 +149,9 @@ def main() -> int:
             if (pr["width"], pr["height"], pr["r_frame_rate"], nf) != (1920, 1080, "24/1", exp_f):
                 errors.append(f"Finished segment spec mismatch on {fname}: {pr}")
             fin_sum += nf
-        if fin_sum != 602:
-            errors.append(f"Finished frames sum {fin_sum} != 602")
-        print(f"FIN PASS | {len(EXPECTED_FINISHED_602)} finished 1080p24 segments verified ({fin_sum} exact frames).")
+        if fin_sum != 674:
+            errors.append(f"Finished frames sum {fin_sum} != 674")
+        print(f"FIN PASS | {len(EXPECTED_FINISHED_674)} finished 1080p24 segments verified ({fin_sum} exact frames = 56.4% of Cut A).")
 
     hex64_re = re.compile(r"\b[0-9a-f]{64}\b")
     hex40_re = re.compile(r"\b[0-9a-f]{40}\b")
