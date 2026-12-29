@@ -51,7 +51,14 @@
   },
   "contact_sheet": "pipeline/04-contact-sheets/cs_0B_fork-split_omni-1.2-flash_v01_4x4.jpg",
   "extracted_frames_dir": "pipeline/10-qc-evidence/extracted-frames/test01_0B_fork_v01",
-  "qc_verdict": "CONDITIONAL_PASS",
+  "qc_verdict": "APPROVED_AND_LOCKED_MASTER",
+  "director_signoff": {
+    "approved_at_utc": "2026-12-29T04:29:00Z",
+    "status": "LOCKED",
+    "condition_a_upper_switchback_ribbon": "ACCEPTED — reads naturally as distant winding mountain pass across 3.0s cut and reinforces highway vs shortcut contrast",
+    "condition_b_supercar_lane_swap_into_beat1": "ACCEPTED — treated as off-screen overtake across cut f263->f264 with downshift/pass sound bridge; rear-lock.mp4 strictly NOT flipped to preserve unmirrored EVE plate",
+    "canonical_rival_supercar_confirmed": "Gloss white Lamborghini Huracan Performante (blank matte-black rear plate mount)"
+  },
   "selected_cut_window": {
     "source_frame_in": 72,
     "source_frame_out": 143,

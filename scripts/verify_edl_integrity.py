@@ -26,6 +26,12 @@ LOCAL_STAGED_ASSETS = {
         "git_blob_sha": "7ab6ab2e0125887bfeffaf15ac49e24f7edb6185",
         "size_bytes": 1012046,
     },
+    "2456_highres_c2f0bb6.png": {
+        "path": REPO_ROOT / "pipeline" / "02-approved-references" / "2456_highres_c2f0bb6.png",
+        "sha256": "d288a93b39ad35443cdd132f74217af930e53d6511151ef882a6a8c84bc7f8c4",
+        "git_blob_sha": "b2a68a22db6789923e83632ed9e1fa78a555c6b4",
+        "size_bytes": 2688569,
+    },
     "1857.jpg": {
         "path": REPO_ROOT / "pipeline" / "02-approved-references" / "1857.jpg",
         "sha256": "fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f",
@@ -67,6 +73,7 @@ def main() -> int:
         {item["git_blob_sha"] for item in manifest_list}
         | {v["git_blob_sha"] for v in LOCAL_STAGED_ASSETS.values()}
         | {
+            "c2f0bb6faa7adc488ebcee2800faf486f30342a5",
             "d5e818f4485f71d78bdb7927f33f382f0e083035",
             "a2f3643c6d0d602801bbd43ad485f321d6bcf7de",
             "1f2c379fc7134b891ddad8e7edcca6331cb500c1",
