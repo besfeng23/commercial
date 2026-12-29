@@ -1,0 +1,71 @@
+{
+  "production_id": "CUTA-0B-FORK",
+  "beat": "0B",
+  "timeline_frames": "192-263 (72 frames = 3.0000s @ 24fps)",
+  "test_version": "v01",
+  "filename": "0B_fork-split_omni-1.2-flash_v01.mp4",
+  "size_bytes": 12866233,
+  "video_sha256": "30dfd4f10e1e2b3ad65c7a76d38ff54b3c57728d1b7180b4f6275172ddbcdd82",
+  "git_blob_sha_unfiltered": "21b1563768f326e0496770ed8f570eed52f9f259",
+  "generated_at_utc": "2026-12-29T00:57:00Z",
+  "model": "Omni 1.2 Flash",
+  "workflow": "Video -> Ingredients",
+  "configured_aspect_ratio": "16:9",
+  "configured_outputs": 1,
+  "actual_credit_cost": "24",
+  "remaining_credit_balance": "966",
+  "export_resolution": "1920x1080",
+  "codec": "h264",
+  "pix_fmt": "yuv420p",
+  "r_frame_rate": "24/1",
+  "avg_frame_rate": "24/1",
+  "duration_sec": 8.0,
+  "exact_frame_count": 192,
+  "has_audio_stream": true,
+  "source_references": [
+    {
+      "filename": "2456.png",
+      "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9"
+    },
+    {
+      "filename": "1798467263955.jpg",
+      "sha256": "f1d059a14099d55cd74d55659039ccade9ac86972180d1cc12467ca9bbe9cc18"
+    }
+  ],
+  "signal_telemetry": {
+    "YAVG_mean": 68.14,
+    "YMIN_lowest": 0.0,
+    "YMAX_highest": 254.0,
+    "UAVG_mean": 132.48,
+    "VAVG_mean": 123.45,
+    "SATAVG_mean": 6.94,
+    "YDIF_mean": 4.78,
+    "YDIF_max_spike": 7.17,
+    "potential_jump_cut_frames": [],
+    "TOUT_outlier_max": 0.0034,
+    "delta_vs_beat1_benchmark": {
+      "dYAVG": 9.51,
+      "dUAVG": -6.58,
+      "dVAVG": 3.96
+    }
+  },
+  "contact_sheet": "pipeline/04-contact-sheets/cs_0B_fork-split_omni-1.2-flash_v01_4x4.jpg",
+  "extracted_frames_dir": "pipeline/10-qc-evidence/extracted-frames/test01_0B_fork_v01",
+  "qc_verdict": "CONDITIONAL_PASS",
+  "selected_cut_window": {
+    "source_frame_in": 72,
+    "source_frame_out": 143,
+    "source_tc_in": "00:00:03.000",
+    "source_tc_out": "00:00:05.958",
+    "exact_frames": 72,
+    "conformed_output": "pipeline/07-timeline-assets/finished_v2/cutA_03_beat0B-fork_graded_72f_1080p24.mp4",
+    "graded_signalstats": {
+      "YAVG": 56.77,
+      "YMIN": 2.62,
+      "YMAX": 236.75,
+      "UAVG": 135.94,
+      "VAVG": 120.75,
+      "SATAVG": 11.07
+    }
+  }
+}
