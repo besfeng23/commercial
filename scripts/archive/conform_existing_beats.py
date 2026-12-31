@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# ARCHIVED 2026-12-31: superseded by scripts/finish_and_validate_602f.py (graded output in
+# pipeline/07-timeline-assets/finished_v2/). This script wrote ungraded duplicates to
+# pipeline/07-timeline-assets/ and retimed Beat 3B with minterpolate mi_mode=blend, which
+# ghosts moving rain and faces. Kept for history only; do not run for production.
+# See scripts/README.md.
 """Conforms verified Category B existing clips to 1920x1080, 24/1 fps exact frame counts.
 
 Preserves all root-level original media untouched and writes conformed intermediate
@@ -8,7 +13,7 @@ import json
 import subprocess
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]  # scripts/archive/ -> repo root
 OUT_DIR = REPO_ROOT / "pipeline" / "07-timeline-assets"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -89,4 +94,21 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import argparse
+    import sys
+    parser = argparse.ArgumentParser(
+        description="ARCHIVED duplicate conform script. Superseded by scripts/finish_and_validate_602f.py."
+    )
+    parser.add_argument(
+        "--run-archived", action="store_true",
+        help="Run the archived script anyway (historical comparison only; uses frame blending on Beat 3B)",
+    )
+    ns = parser.parse_args()
+    if not ns.run_archived:
+        print(
+            "ARCHIVED: scripts/archive/conform_existing_beats.py is kept for history only. "
+            "Use scripts/finish_and_validate_602f.py instead. Pass --run-archived to run it anyway.",
+            file=sys.stderr,
+        )
+        sys.exit(2)
     main()

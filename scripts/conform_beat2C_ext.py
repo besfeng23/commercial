@@ -7,6 +7,8 @@ Preserves original downloaded Flow MP4 untouched byte-for-byte.
 """
 import argparse
 import json
+import shutil
+import sys
 import subprocess
 from pathlib import Path
 
@@ -15,7 +17,6 @@ SRC_MP4 = REPO / "pipeline" / "03-ai-generated-footage" / "2C-ext_hilux-stone-at
 FIN_DIR = REPO / "pipeline" / "07-timeline-assets" / "finished_v2"
 STEM_DIR = REPO / "pipeline" / "08-audio" / "stems_48k24b"
 META_PATH = REPO / "pipeline" / "03-ai-generated-footage" / "2C-ext_hilux-stone-attack_omni-1.2-flash_v01.meta.json"
-ART_QC = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e0f47509-8a80-443c-bde6-480cdee81db0/media_qc")
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 if not Path(FONT).exists():
@@ -101,4 +102,18 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        main()  # argparse prints help and exits before any file access
+    missing = [t for t in ("ffmpeg", "ffprobe") if shutil.which(t) is None]
+    if missing:
+        print(f"BLOCKED: required tool(s) not found on PATH: {', '.join(missing)}", file=sys.stderr)
+        sys.exit(2)
+    if not SRC_MP4.is_file():
+        print(
+            f"BLOCKED: generated clip not found: {SRC_MP4.relative_to(REPO)}\n"
+            "It is gitignored and must be restored from external storage "
+            "(see CHIEF_OF_STAFF.md section 3, storage registry).",
+            file=sys.stderr,
+        )
+        sys.exit(2)
     main()

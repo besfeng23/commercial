@@ -1,45 +1,66 @@
-# Shot Readiness Matrix & Remaining Blockers (Mission 05 Update)
+# Shot Readiness Matrix & Remaining Blockers (synced after Mission 05)
 
-**Updated:** `2026-12-29` (after Director lock of **Beat `0B`** [`674 / 1,195` frames = `56.4%` conformed], read-only visual intake verification of `origin/main` commit `c2f0bb6faa7adc488ebcee2800faf486f30342a5`, and active single-run authorization for **Beat `2C-ext`** on `Omni 1.2 Flash`)
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md) wins on authority, gates and rules. This file is the current per-beat status for Cut A.
+
+**Current conform status (commit `9779033`):** **751 / 1,195 frames = 62.8%** conformed = 602 (Mission 03: 1 v10, 2A, 2B, 3B, 4A, 4B) + 72 (Beat 0B) + 77 (Beat 2C-ext). The earlier figure **674 / 1,195 = 56.4%** was the state after Beat 0B was locked and before Beat 2C-ext was conformed; it is superseded.
+
+**Broadcast-usable conformed frames:** **655 / 1,195 = 54.8%**. The 96 frames of Beat 2A come from `7Cs6X.mp4` (752×416) upscaled 2.6×, which fails the resolution floor in `CHIEF_OF_STAFF.md` §6.4. Beat 2A is dropped from the plan until a true 1080p shot exists. Beat 4B (72 f) is conformed but is a frozen 720p AI-rendered card and must be rebuilt as a logo composite over a moving plate; Beat 3B (132 f) was retimed with frame blending and needs re-conform with motion-compensated interpolation.
 
 ---
 
 ## 1. External Reference & `c2f0bb6` Intake Verification Summary
 
-| External Master | Mission 05 Status | Verified SHA-256 / Intake Path | Impact on Shot Groups |
+| External Master | Status | Verified SHA-256 / Intake Path | Impact on Shot Groups |
 |---|---|---|---|
-| **Albert Primary & Secondary Photos (`1857.jpg`, `1862.jpg`)** | **`STAGED & VERIFIED` (Mission 02)** | `fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f` / `f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec` (`pipeline/02-approved-references/`, gitignored) | Ready for `Beat 2C-cab` (`120f`). |
-| **High-Res 3-Vehicle Staging Master (`2456_highres_c2f0bb6.png`)** | **`VERIFIED PASS` (Mission 05 — `c2f0bb6` Intake)** | `d288a93b39ad35443cdd132f74217af930e53d6511151ef882a6a8c84bc7f8c4` (blob `b2a68a22db6789923e83632ed9e1fa78a555c6b4`, `2,688,569 B`, `1672×941` PNG, gitignored) | **Unblocks Beat `0A`'s high-res source gate** (`2.65×` pixel upgrade over `1024×576` `2456.png`; zero UI chrome; `EVE` LEFT, white Huracán blank mount CENTER, topo-Hilux camper RIGHT). |
-| **Flow Library 3-Vehicle Reference (`2456.png` / `2455.png`)** | **`PROVEN & STAGED` (Mission 03/04B)** | `75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9` (blob `7ab6ab2e0125887bfeffaf15ac49e24f7edb6185`, `1,012,046 B`, `1024×576` PNG, gitignored) | Already uploaded in Google Flow Project Library; locked triple-vehicle & topo-Hilux continuity in **Beat `0B`**. Ready immediately for **Beat `2C-ext`**. |
-| **`c2f0bb6` Video (`grok_video_2026-12-24-22-53-22.mp4`)** | **`HARD REJECT — WRONG FILE`** | Visually inspected & purged from local staging (`10,580,269 B`, `1088×800`, `361f` / `15.042s`) | **NOT Beat `0 v13`!** Visual QC caught an unrelated indoor `1.36:1` video of two men operating banknote-counting machines. Purged from local disk; **Beat `0 v13` (`108f`) remains hard-blocked** awaiting the true locked aerial wet-canyon chase MP4. |
+| **Albert Primary & Secondary Photos (`1857.jpg`, `1862.jpg`)** | **`STAGED & VERIFIED` (Mission 02)** | `fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f` / `f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec` (`pipeline/02-approved-references/`, gitignored) | Needed for `Beat 2C-cab` (`120f`). Gate 1 applies. `1862.jpg` is stored rotated 90° CCW; orient before upload. |
+| **High-Res 3-Vehicle Staging Master (`2456_highres_c2f0bb6.png`)** | **`VERIFIED PASS` — official plate for new generation** | `d288a93b39ad35443cdd132f74217af930e53d6511151ef882a6a8c84bc7f8c4` (blob `b2a68a22db6789923e83632ed9e1fa78a555c6b4`, `2,688,569 B`, `1672×941` PNG, gitignored) | Higher-resolution copy of the approved composition (`EVE` LEFT, white Huracán blank mount CENTER, topo-Hilux camper RIGHT). |
+| **Flow Library 3-Vehicle Reference (`2456.png` = `2455.png`)** | **`PROVEN & STAGED`** | `75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9` (blob `7ab6ab2e0125887bfeffaf15ac49e24f7edb6185`, `1,012,046 B`, `1024×576` PNG, gitignored) | Same bytes under both names. Lower-resolution fallback only. |
+| **`c2f0bb6` Video (`grok_video_2026-12-24-22-53-22.mp4`)** | **`HARD REJECT — WRONG FILE`** | Visually inspected (`10,580,269 B`, `1088×800`, `361f` / `15.042s`) | Not Beat `0 v13`. Beat `0 v13` (`108f`) remains hard-blocked awaiting the true locked aerial wet-canyon chase MP4. |
+
+All staged references and generated clips are gitignored. Their external storage location is not yet recorded (`CHIEF_OF_STAFF.md` §3).
 
 ---
 
-## 2. Complete Cut A Shot Readiness Matrix (`1,195 Frames` = `49.7917s` @ `24fps` · `751f / 62.8%` Conformed)
+## 2. Complete Cut A Shot Readiness Matrix (`1,195 Frames` = `49.7917s` @ `24fps` · `751f / 62.8%` conformed · `655f / 54.8%` broadcast-usable)
 
 | Beat | Timeline (`24fps`) | Frames | Category | Reference / Source Assets | Picture / Finishing State | Current Gate Status |
 |---|---|---:|---|---|---|---|
-| **`0A`** | `f0–f83` (`00.000–03.500s`) | `84f` | **C (Flow)** | **`VERIFIED HIGH-RES`** (`2456_highres_c2f0bb6.png`, `1672×941`) | High-res source gate cleared | **`QUEUED AFTER 3A & 2C-CAB`** (per Director priority: run highest-risk vehicle motion beats first) |
-| **`0 v13`** | `f84–f191` (`03.500–08.000s`) | `108f` | **A (Locked)** | **`MISSING TRUE MASTER MP4`** (`c2f0bb6` `grok_video` rejected on visual QC) | Regeneration strictly prohibited | **`HARD-BLOCKED ON TRUE V13 INGEST`** (upload true aerial wet-canyon chase MP4 to Google Drive or workspace) |
-| **`0B`** *(Test 01)* | `f192–f263` (`08.000–11.000s`) | `72f` | **C (Flow — Locked)** | **`0B_fork-split_omni-1.2-flash_v01.mp4`** (`f72–f143`) | **`LOCKED MASTER v2`** (`1920×1080` `24fps`, `YAVG=56.77`, `48kHz/24b` WAV guide + overtake sound bridge spotted) | **`APPROVED & LOCKED MASTER`** (Director accepted Conditions A & B; `rear-lock.mp4` kept unflipped) |
-| **`1 v10`** | `f264–f378` (`11.000–15.792s`) | `115f` | **B (Finished)** | **`VERIFIED`** (`rear-lock.mp4` `f48–f162`) | **`FINISHED v2`** (`1920×1080` `24fps`, `YAVG=58.63`, unflipped `EVE` plate, `48kHz/24b` WAV guide) | **`PICTURE & GUIDE READY`** (Condition B overtake sound bridge spotted across `f263→f264`) |
-| **`2A v2`** | `f379–f474` (`15.792–19.792s`) | `96f` | **B Fallback** | **`VERIFIED`** (`7Cs6X.mp4` `f24–f119`) | **`FINISHED v2`** (`1920×1080` `24fps`, `YAVG=58.29`, `48kHz/24b` WAV guide) | **`PICTURE & GUIDE READY`** (zero-credit master ready) |
-| **`2B v3`** | `f475–f551` (`19.792–23.000s`) | `77f` | **B (Finished)** | **`VERIFIED`** (`huracan-cockpit.mp4` `f60–f136`) | **`FINISHED v2`** (`1920×1080` `24fps`, `YAVG=57.14`, `48kHz/24b` WAV guide) | **`PICTURE & GUIDE READY`** |
-| **`2C-ext`** | `f552–f628` (`23.000–26.208s`) | `77f` | **C (Flow — Conformed)** | **`2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4`** (`f88–f164`) | **`FINISHED v2`** (`1920×1080` `24fps`, `YAVG=55.49`, rock crawl + wiper sweep + `5.0–5.5s` puddle splash + `48kHz/24b` WAV guide) | **`CONDITIONAL PASS — CONFORMED (751f / 62.8%)`** (awaiting Director lock sign-off on Conditions A & B) |
-| **`2C-cab`** | `f629–f748` (`26.208–31.208s`) | `120f` | **C (Flow)** | **`COMPLETE`** (`1857.jpg` + `1862.jpg` + `beat5b-hammock.mp4` wardrobe) | Prompt & 7-point facial rubric ready | **`QUEUED AFTER 3A`** (audio gated on *"Bato sa Buhangin"* Master + Sync clearance) |
-| **`3A v1`** | `f749–f880` (`31.208–36.708s`) | `132f` | **C (Flow — Active Next)** | **`COMPLETE`** (`2456.png` + `1798467263955.jpg` in Flow Library; replaces F-150 `beat3-rear.mp4`) | Mission 06 `Omni 1.2 Flash` single-take summit spec ready | **`AUTHORIZED ACTIVE RUN`** (`x1` `Omni 1.2 Flash`, `24 credits` + `0`-credit `1080p` upscale; `780 → 756` credits) |
-| **`3B v3`** | `f881–f1012` (`36.708–42.208s`) | `132f` | **B (Finished)** | **`VERIFIED`** (`beat5b-hammock.mp4` `f0–f119`) | **`FINISHED v2`** (`1920×1080` `24fps`, `YAVG=56.38`, tracked `AM4X4` paint-out w/ rain preserved) | **`PICTURE & FOLEY READY`** (subject to final director normal-speed playback QC) |
-| **`4A v2`** | `f1013–f1122` (`42.208–46.792s`) | `110f` | **B (Finished)** | **`VERIFIED`** (`beat4-pour (2).mp4` `f60–f169`) | **`FINISHED v2`** (`1920×1080` `24fps`, royal-purple ube hue `YAVG=60.60`) | **`PICTURE & FOLEY READY`** |
-| **`4B`** | `f1123–f1194` (`46.792–49.792s`) | `72f` | **B (Finished)** | **`VERIFIED`** (`beat4-pour (2).mp4` `f210–f240`) | **`FINISHED v2`** (`1920×1080` `24fps`, SMPTE `80%` title-safe & `360px` mobile legibility verified) | **`PICTURE & MIX READY`** |
+| **`0A`** | `f0–f83` (`00.000–03.500s`) | `84f` | **C (Flow)** | `2456_highres_c2f0bb6.png` (`1672×941`) | High-res source gate cleared | **`QUEUED`** — Gate 2 still first; model per Mark's lock |
+| **`0 v13`** | `f84–f191` (`03.500–08.000s`) | `108f` | **A (Locked)** | **`MISSING TRUE MASTER MP4`** | Regeneration prohibited | **`HARD-BLOCKED ON TRUE V13 INGEST`** |
+| **`0B`** | `f192–f263` (`08.000–11.000s`) | `72f` | **C (Flow)** | `0B_fork-split_omni-1.2-flash_v01.mp4` (`f72–f143`) | Conformed `1920×1080` `24fps` | **`LOCKED`** (Conditions A & B approved) |
+| **`1 v10`** | `f264–f378` (`11.000–15.792s`) | `115f` | **B (Edit)** | `rear-lock.mp4` `f48–f162` | Conformed `1920×1080` `24fps` | **`CONFORMED`** (Condition B bridge from 0B) |
+| **`2A v2`** | `f379–f474` (`15.792–19.792s`) | `96f` | **C (Replacement required)** | ~~`7Cs6X.mp4` `f24–f119`~~ dropped (752×416) | Existing conform is a 2.6× upscale | **`FAIL — NEEDS TRUE 1080p BEAT 2A`** |
+| **`2B v3`** | `f475–f551` (`19.792–23.000s`) | `77f` | **B (Edit)** | `huracan-cockpit.mp4` `f60–f136` | Conformed `1920×1080` `24fps` (from 1280×720) | **`CONFORMED`** — check upscale softness |
+| **`2C-ext`** | `f552–f628` (`23.000–26.208s`) | `77f` | **C (Flow)** | `2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4` (`f88–f164`) | Conformed `1920×1080` `24fps` | **`CONDITIONAL PASS — CONFORMED`**, awaiting director sign-off |
+| **`2C-cab`** | `f629–f748` (`26.208–31.208s`) | `120f` | **C (Flow)** | `1857.jpg` + `1862.jpg` + `beat5b-hammock.mp4` wardrobe | Not generated | **`QUEUED`** — Gate 1 + Gate 2; music rights gate for diegetic cue |
+| **`3A v1`** | `f749–f880` (`31.208–36.708s`) | `132f` | **C (Flow)** | `2456_highres_c2f0bb6.png` + `1798467263955.jpg` | Not generated | **`NEXT GENERATION`** after model lock; payoff turn PROPOSED in creative brief |
+| **`3B v3`** | `f881–f1012` (`36.708–42.208s`) | `132f` | **B (Edit)** | `beat5b-hammock.mp4` `f0–f119` | Conformed, but retimed with `minterpolate mi_mode=blend`; decal removed with PIL smear | **`RE-CONFORM REQUIRED`** (motion-compensated interpolation); chronology reorder PROPOSED |
+| **`4A v2`** | `f1013–f1122` (`42.208–46.792s`) | `110f` | **B (Edit)** | `beat4-pour (2).mp4` `f60–f169` | Conformed `1920×1080` `24fps` | **`CONFORMED`** — move before 3B if chronology fix approved |
+| **`4B`** | `f1123–f1194` (`46.792–49.792s`) | `72f` | **B (Edit)** | `beat4-pour (2).mp4` `f210–f240` | 720p AI-rendered card, clone-padded to 72 f (frozen) | **`REBUILD REQUIRED`** — official logo composite over moving rain plate |
 
 ---
 
-## 3. Exact Remaining Blockers Before Full `1,195`-Frame Cut A Lock
+## 3. Remaining Blockers Before Cut A Can Be Assembled for Review
 
-1. **True Locked `Beat 0 v13` Aerial Wet-Canyon Master MP4 (`108 frames`, `f84–f191`):** The MP4 uploaded in `origin/main` `c2f0bb6` (`grok_video_2026-12-24-22-53-22.mp4`) was visually identified as an unrelated indoor banknote-counting clip and rejected. Supply the actual locked two-supercar wet-canyon aerial chase MP4 (via Google Drive shared with `markjohnsonbanatao888@gmail.com` or direct workspace upload).
-2. **Sequential `Omni 1.2 Flash` Runs (`413 frames` across `4` shots = `96 credits` at `x1` out of `966` remaining credits before Jan 1):**
-   - **Active Now:** `Beat 2C-ext` (`77f`, `24 credits`)
-   - **Next on `2C-ext` Pass:** `Beat 3A` (`132f`, `24 credits`)
-   - **Third:** `Beat 2C-cab` (`120f`, `24 credits`)
-   - **Fourth:** `Beat 0A` (`84f`, `24 credits`, using verified `1672×941` `2456_highres_c2f0bb6.png`)
-3. **Commercial Music Synchronization & Master Clearance (Audio Gate for Beat `2C-cab`):** Retain cleared/commissioned radio cue placeholder until both Master Recording and Composition Synchronization licenses are documented for *"Bato sa Buhangin"*.
+1. **True locked `Beat 0 v13` aerial wet-canyon master MP4 (`108 frames`, `f84–f191`).** Do not substitute `m9p72.mp4`; do not regenerate.
+2. **True 1080p Beat 2A** to replace the dropped `7Cs6X.mp4` upscale.
+3. **Generation model lock** (Veo 3.1 rule vs Omni 1.2 Flash actually used) — decision for Mark.
+4. **Gate 2 stills** for every shot still to be generated (`0A`, `2A`, `2C-cab`, `3A`), on one contact sheet, approved before animation.
+5. **Re-conform Beat 3B** and **rebuild Beat 4B**.
+6. **Storage location** for gitignored media recorded in `CHIEF_OF_STAFF.md` §3.
+7. **Music rights** for "Bato sa Buhangin" (master + sync), with a cleared fallback (`pipeline/08-audio/audio-production-brief.md`).
+8. **4-stem mix** and delivery loudness per channel.
+
+Generation order is set by `CHIEF_OF_STAFF.md` and the creative brief once approved. Earlier sequencing notes that named Omni 1.2 Flash as the authorized model are superseded by the model decision.
+
+---
+
+## 4. Credit ledger — open discrepancy
+
+| Point | Recorded balance / cost | Source |
+|---|---|---|
+| After Beat 0B run | `966` remaining; cost `24` | `pipeline/03-ai-generated-footage/0B_fork-split_omni-1.2-flash_v01.meta.json` |
+| Beat 2C-ext planned | `966 → 942` expected after a `24`-credit run | `pipeline/05-production-prompts/mission-05-beat-2C-ext-hilux-stone.md` (historical) |
+| After Beat 2C-ext run | `780` remaining; cost `24` | `pipeline/03-ai-generated-footage/2C-ext_hilux-stone-attack_omni-1.2-flash_v01.meta.json` |
+
+`942 − 780 = 162` credits are unaccounted for between the two recorded balances. **OPEN discrepancy.** No explanation is recorded in the repository; do not invent one. Ask Mark, or check the Flow account activity, and record the finding in `production/edit-decision-log.md`.

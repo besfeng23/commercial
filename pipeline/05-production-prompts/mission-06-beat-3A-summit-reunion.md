@@ -1,3 +1,5 @@
+> **HISTORICAL LOG — DO NOT GENERATE FROM THIS FILE.** Superseded by the master prompt bible [`flow-prompt-pack-cut-a.md`](flow-prompt-pack-cut-a.md). Kept only as a record of the prompt and settings used or planned at the time. Source of truth: [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md).
+
 # Mission 06 (Queued Next on `2C-ext` QC Pass) — Beat `3A` (`CUTA-3A-SUMMIT v01`)
 
 **Production ID:** `CUTA-3A-SUMMIT`  

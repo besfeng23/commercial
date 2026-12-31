@@ -1,5 +1,7 @@
 # 08 — Audio Stems, Measured Source Loudness & Music Rights Gate
 
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md). Loudness targets and the music-rights gate are governed by [`audio-production-brief.md`](audio-production-brief.md). The −15.0 to −14.5 LUFS target below is superseded by two profiles: Broadcast TV −24.0 LKFS ±1.0 / ≤ −2.0 dBTP, and Digital/Web −14.0 LUFS / ≤ −1.0 dBTP. All embedded MP4 audio listed below is raw AI/scratch audio and is muted on import.
+
 **Standalone Audio Files in Baseline Repository:** `0` (no `.wav`, `.mp3`, `.flac`, or `.m4a` stems are committed in `main`).  
 **Embedded MP4 Audio Streams:** All 13 baseline `.mp4` files carry stereo AAC audio streams (`48000 Hz` or `32000 Hz`), measured via FFmpeg `volumedetect` and `ebur128=peak=true` during Mission 01:
 

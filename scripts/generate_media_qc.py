@@ -5,6 +5,7 @@ Generates SHA-256 + Git blob SHA inventory, video/audio stream metadata,
 EBU R128 integrated loudness (LUFS) & peak metrics, 4x3 timecode-burned
 contact sheets, and 5-point representative frames without modifying source media.
 """
+import argparse
 import hashlib
 import json
 import os
@@ -144,7 +145,14 @@ def probe_media(target_dir: Path) -> list[dict]:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else REPO_ROOT
+    import argparse
+    parser = argparse.ArgumentParser(description="Generate media QC inventory, contact sheets and representative frames.")
+    parser.add_argument("target_dir", nargs="?", default=None, help="Directory of media to inspect (default: repository root; writes source-manifest.json)")
+    ns = parser.parse_args()
+    target = Path(ns.target_dir).resolve() if ns.target_dir else REPO_ROOT
+    if not target.is_dir():
+        print(f"BLOCKED: target directory not found: {target}", file=sys.stderr)
+        sys.exit(2)
     data = probe_media(target)
     if target == REPO_ROOT:
         MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)

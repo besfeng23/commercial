@@ -1,5 +1,7 @@
 # Commercial Continuity Bible
 
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity. Status synced on branch `chore/gemini-audit-broadcast-readiness`.
+
 **Status:** Working production constraint register  
 **Source of truth:** Owner-approved decisions stated in the production conversation and recorded in the approval register. This document does not supersede later explicit owner approvals.
 
@@ -38,14 +40,14 @@ For two-car moving road shots, the Porsche and Huracán are the paired lead vehi
 ## Albert character continuity
 
 - Albert is the recognizable real person shown in the owner's candid outdoor selfie near the overlanding setup. That image is the primary identity anchor for any future Albert-led generation.
-- The supplied social-media advertisement screenshot is secondary presentation context only; it includes platform UI and a highly produced advertising image. Do not copy its UI, brand, typography, retouching or facial alterations.
+- The secondary identity reference is `1862.jpg`, a candid outdoor photograph (stored rotated 90° counter-clockwise; orient before upload). Use it for facial cross-angle only; its bright orange jacket is not the commercial wardrobe. This replaces the earlier description of a social-media advertisement screenshot.
 - Preserve Albert's recognizable facial structure, complexion, age presentation, hair and natural smile. Do not de-age, beautify, reshape or replace him with a generic lookalike.
 - Actual selected footage takes precedence over generated interpretations for expression, wardrobe, posture, watch, driving position and gestures.
 - Keep wardrobe consistent within continuous scenes. Do not impose a wardrobe based solely on a still reference if actual footage shows otherwise.
 - Preserve a watch only where verified source footage shows it; do not invent or move it between wrists.
 - Do not manufacture a nod, smile, sip or hand gesture. Retain only what is present in the selected take or explicitly directed and approved.
 - Albert's role is the Hilux driver / overlanding protagonist. Do not assign him to Porsche or Huracán cockpit scenes without source evidence.
-- The supplied reference photographs have not been committed to this repository; do not redistribute them without a separate asset-inclusion decision.
+- The reference photographs `1857.jpg` and `1862.jpg` are staged locally in `pipeline/02-approved-references/` and excluded from git; do not redistribute them without a separate asset-inclusion decision. Gate 1 (`CHIEF_OF_STAFF.md` §6.1) applies.
 
 See [Albert character continuity](albert-character-continuity.md) for the full identity hierarchy and performance checklist.
 
@@ -63,11 +65,31 @@ Cut A places the 0A staging hold before the existing v13 aerial chase, then proc
 - Do not perform a full re-roll.
 - Do not treat an alternate generated grade as an automatic replacement.
 - Veo image-to-video is intended to create the roll-off / initial acceleration after the staging hold.
-- A later planning note referenced 2456.png; that filename is unverified and is not an approved replacement.
-- The exact 2455.png file is not in the audited repository baseline; this is a documented external approval, not proof of repository inclusion.
+- Filename note resolved: the Flow-library `2456.png` is byte-identical to `2455.png` (SHA-256 `75a311b4…`, 1024×576). The official plate for new generation is the higher-resolution `2456_highres_c2f0bb6.png` (SHA-256 `d288a93b…`, 1672×941), the same approved composition.
+- The plate files are staged locally and gitignored, not committed. Their external storage location is not yet recorded (`CHIEF_OF_STAFF.md` §3).
 
 ### Beat 3A staging
 The owner identified Beat 0A / 3A staging as the intended use after a light local grade check. Confirm exact edit placement against the timeline before relabeling or moving any source assets.
+
+## Screen-geography bridge: Condition B (0B → 1 v10)
+
+- In Beat 0B (locked, source f72–f143) the Porsche `EVE` is on the **LEFT** and the white Huracán is on the **RIGHT**, matching the three-vehicle plate.
+- In `rear-lock.mp4` (Beat 1 v10) the Huracán is on the **LEFT** and the Porsche `EVE` is on the **RIGHT**.
+- **Approved resolution (Condition B, recorded in `pipeline/03-ai-generated-footage/0B_fork-split_omni-1.2-flash_v01.meta.json`):** treat the change as an off-screen overtake across the cut f263→f264, bridged by a downshift/pass sound cue (SND-03/SND-04 in the sound cue sheet). `rear-lock.mp4` is **not** flipped, because mirroring would reverse the `EVE` plate.
+- This is the only approved exception to the rule against swapping Porsche/Huracán left-right positions. Any other swap needs an explicit shot reason approved by Mark.
+
+## Rival-driver continuity (Beats 2A and 2B)
+
+Neither supercar driver is Albert. Keep each rival driver consistent within the cut.
+
+| Beat | Source | Driver as inspected (Mission 01) | Lock |
+|---|---|---|---|
+| 2A Porsche cockpit | `7Cs6X.mp4` (752×416, dropped from the plan) | Older man in a black cap and glasses, single watch on the left wrist | Superseded when the true 1080p Beat 2A is made. The new 2A driver is shown from behind, anonymous, unless Mark approves a driver reference. If the face is visible, it must match whatever driver Mark approves. |
+| 2B Huracán cockpit | `huracan-cockpit.mp4` | Younger man in a black jacket, bare wrists, no cap or glasses | Keep this driver. Do not add a cap, glasses or watch. |
+
+- The two rival drivers are different people; do not blend them.
+- Do not assign Albert's likeness to either supercar.
+- `9Tv0D.mp4` (watches on both wrists, jump cuts) and `oZPcu.mp4` (red hood line) stay rejected.
 
 ## Rejected / prohibited continuity drift
 

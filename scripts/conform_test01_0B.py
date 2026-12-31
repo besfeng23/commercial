@@ -7,7 +7,11 @@ Selected broadcast window: source frames 72..143 (03.000s to 05.958s = 72 exact 
 - Applies non-destructive storm colorist grade match (YAVG ~58.2, UAVG ~136.5) locking seamlessly into Beat 1 v10.
 Preserves original downloaded Flow MP4 untouched byte-for-byte.
 """
+import argparse
 import json
+import os
+import shutil
+import sys
 import subprocess
 from pathlib import Path
 
@@ -16,14 +20,18 @@ SRC_MP4 = REPO / "pipeline" / "03-ai-generated-footage" / "0B_fork-split_omni-1.
 FIN_DIR = REPO / "pipeline" / "07-timeline-assets" / "finished_v2"
 STEM_DIR = REPO / "pipeline" / "08-audio" / "stems_48k24b"
 META_PATH = REPO / "pipeline" / "03-ai-generated-footage" / "0B_fork-split_omni-1.2-flash_v01.meta.json"
-ART_QC = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e0f47509-8a80-443c-bde6-480cdee81db0/media_qc")
+# Optional extra copy of QC proof images. Repo-relative by default; override with
+# --artifact-dir or the EUROBLEND_QC_ARTIFACT_DIR environment variable.
+DEFAULT_ART_QC = REPO / "pipeline" / "10-qc-evidence" / "extracted-frames" / "test01_0B_fork_v01" / "proof_copies"
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 if not Path(FONT).exists():
     FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
 
-def main() -> None:
+def main(artifact_dir: Path | None = None) -> None:
+    ART_QC = artifact_dir or DEFAULT_ART_QC
+    ART_QC.mkdir(parents=True, exist_ok=True)
     FIN_DIR.mkdir(parents=True, exist_ok=True)
     STEM_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -116,5 +124,31 @@ def main() -> None:
         ], check=True, capture_output=True)
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Conform Controlled Test 01 (Beat 0B) source frames 72..143 to a 72-frame 1080p24 segment."
+    )
+    parser.add_argument(
+        "--artifact-dir", type=Path, default=None,
+        help="Optional directory for QC proof images (default: $EUROBLEND_QC_ARTIFACT_DIR, else "
+             "pipeline/10-qc-evidence/extracted-frames/test01_0B_fork_v01/proof_copies)",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+    missing = [t for t in ("ffmpeg", "ffprobe") if shutil.which(t) is None]
+    if missing:
+        print(f"BLOCKED: required tool(s) not found on PATH: {', '.join(missing)}", file=sys.stderr)
+        sys.exit(2)
+    if not SRC_MP4.is_file():
+        print(
+            f"BLOCKED: generated clip not found: {SRC_MP4.relative_to(REPO)}\n"
+            "It is gitignored and must be restored from external storage "
+            "(see CHIEF_OF_STAFF.md section 3, storage registry).",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    env_dir = os.environ.get("EUROBLEND_QC_ARTIFACT_DIR")
+    main(args.artifact_dir or (Path(env_dir) if env_dir else None))
