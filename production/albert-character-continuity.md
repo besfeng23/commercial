@@ -1,6 +1,8 @@
 # Albert — Character and Performance Continuity
 
-**Status:** Character direction approved; reference assets not yet committed  
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity. Status synced on branch `chore/gemini-audit-broadcast-readiness`.
+
+**Status:** Character direction approved; reference assets `1857.jpg` and `1862.jpg` staged locally and gitignored (not committed)  
 **Use:** All Albert-led Hilux, shortcut, summit and lifestyle scenes in Euroblend Cut A.
 
 ## 1. Character principle
@@ -11,11 +13,13 @@ The performance should feel candid, relaxed and self-assured. The audience shoul
 
 ## 2. Reference hierarchy
 
-1. **Primary identity anchor:** The candid outdoor selfie supplied by the owner in the production conversation, showing Albert near an overlanding vehicle and campsite equipment. Use this as the primary likeness reference for any future approved image/video generation.
-2. **Secondary context reference:** The supplied social-media skincare advertisement screenshot. It can inform broad age/presentation context only; it contains social UI and a heavily produced advertising image. Do not copy its interface, brand, typography, retouching or facial alterations into the Euroblend commercial.
+1. **Primary identity anchor:** `1857.jpg`, the candid outdoor photograph supplied by the owner, showing Albert near an overlanding vehicle and campsite equipment (SHA-256 `fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f`, 1024×576), staged at `pipeline/02-approved-references/1857.jpg`. Use it together with `1862.jpg`.
+2. **Secondary identity reference:** `1862.jpg`, a candid outdoor photograph (SHA-256 `f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec`, 1024×576), staged at `pipeline/02-approved-references/1862.jpg`. It gives a cross-angle view of facial proportions, cheek/jaw contour, brow and temple-grey distribution. Its bright orange jacket, red camp chair and dog are not commercial wardrobe or props. The raw pixels are stored rotated 90° counter-clockwise; run the orientation check in the master prompt bible before upload. This replaces the earlier description of a social-media advertisement screenshot.
 3. **Actual production footage:** Once inspected, real footage of Albert takes precedence over generated interpretations for expression, wardrobe, posture, watch, driving position and gestures.
 
-The reference photographs have not been committed to this repository. Do not upload or redistribute them as repository assets without a separate explicit asset-inclusion decision.
+The reference photographs are not committed to this repository (gitignored). Do not commit or redistribute them without a separate explicit asset-inclusion decision. Their external storage location is not yet recorded (`CHIEF_OF_STAFF.md` §3). Both are 1024×576; higher-resolution candid photos are preferred if Mark supplies them.
+
+**Gate 1 (mandatory):** never generate Albert from text alone; without verified reference photos on disk and attached, fail closed. Lock one exact outfit, hair and facial hair across all shots (wardrobe authority `beat5b-hammock.mp4`: tan/ochre quarter-zip, grey/black patterned neck gaiter, bare wrists). Never put Albert's real name in a generator prompt. Never use a single low-res or retouched crop as the face anchor. A face check never passes on a text-only audit; Mark confirms a side-by-side comparison.
 
 ## 3. Appearance and identity constraints
 
@@ -23,7 +27,7 @@ The reference photographs have not been committed to this repository. Do not upl
 - Do not beautify, de-age, age-shift, slim, reshape or otherwise transform his face.
 - Do not replace him with a generic lookalike or blend facial details from unrelated people.
 - Keep skin texture and natural proportions believable; avoid plastic skin, excessive sharpening and artificial facial symmetry.
-- Keep wardrobe consistent within a continuous scene. The outdoor reference's tan/ochre top and patterned neck gaiter are contextual reference details, not an automatic wardrobe mandate; use the actual selected footage as the wardrobe authority.
+- Keep wardrobe consistent across all shots. The locked commercial wardrobe is the tan/ochre quarter-zip pullover and grey/black patterned neck gaiter from `beat5b-hammock.mp4`, with bare wrists.
 - Preserve a watch only where the verified source footage shows it. Do not invent, move or swap a watch between wrists.
 - Do not invent hand gestures, sipping, nodding or smiling. Retain only gestures actually present in the selected take or explicitly directed and approved.
 

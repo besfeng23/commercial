@@ -1,7 +1,9 @@
 # Euroblend Automotive Lifestyle Commercial — Cut A
 
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity.
+
 **Status:** Creative direction approved; edit not locked  
-**Target runtime:** approximately 49.8 seconds  
+**Target runtime:** approximately 49.8 seconds (working assembly length; proposed delivery cuts are in [`creative-brief-and-audience.md`](creative-brief-and-audience.md))  
 **Master format:** 1920×1080, 16:9, 24fps  
 **Project:** Euroblend — The art of ube  
 **Repository:** `besfeng23/commercial`
@@ -64,9 +66,9 @@ If the edit timeline or a prior signed-off export establishes that v13 must rema
 ## 4. Launch-line source control
 
 - The documented conditional-pass / near-lock reference is **2455.png**.
-- A later planning note mentioned **2456.png**. That filename is unverified and is not an approved replacement.
+- A later planning note mentioned **2456.png**. Resolved: the Flow-library `2456.png` is byte-identical to `2455.png` (SHA-256 `75a311b4…`, 1024×576). The official plate for new generation is `2456_highres_c2f0bb6.png` (1672×941).
 - Use 2455.png as the continuity reference unless the owner explicitly approves a different exact file.
-- The exact 2455.png binary was not present in the audited repository baseline. Do not fabricate a repository path or substitute a visually similar frame.
+- The plate files are staged locally and gitignored, not committed. Do not fabricate a repository path or substitute a visually similar frame.
 - No full reroll. Only a light local grade check is authorized by the recorded verdict.
 
 ## 5. Narrative and performance direction

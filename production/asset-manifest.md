@@ -1,16 +1,20 @@
 # Asset Manifest
 
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity. Status synced on branch `chore/gemini-audit-broadcast-readiness`.
+
 **Repository:** `besfeng23/commercial`  
 **Audited commit:** `a2f3643c6d0d602801bbd43ad485f321d6bcf7de`  
 **Audit branch:** `chore/production-archive-audit`  
 **Scope:** Inventory and visual inspection of every committed JPG; inventory and blob-identity checks for every MP4. No media files are modified, renamed, transcoded, or deleted by this audit.
+
+**Correction (Mission 01, `pipeline/10-qc-evidence/mission-01-media-qc-report.md`):** commit `1f2c379` added `beat4-pour (2).mp4`, so the baseline is **13 JPG + 13 MP4 = 26 files**. All 13 MP4s were decoded, measured and visually inspected. The 12-MP4 / not-decoded statements below describe only the earlier `a2f3643` audit.
 
 ## Inventory summary
 
 | Type | Files | Distinct Git blob SHAs | Review status |
 |---|---:|---:|---|
 | JPG | 13 | 10 | All 13 fetched and visually inspected |
-| MP4 | 12 | 11 | All 12 fetched for identity/size metadata; frame-by-frame playback review remains outstanding |
+| MP4 | 12 at `a2f3643`; **13** after `1f2c379` | 11 at `a2f3643`; **12** after `1f2c379` | All 13 decoded and visually inspected in Mission 01 |
 | Total | 25 | — | Source assets preserved |
 
 A matching blob SHA means Git stores identical file content at those paths. Similar-looking frames are not automatically considered duplicates unless their blob SHAs match.
@@ -43,7 +47,7 @@ A matching blob SHA means Git stores identical file content at those paths. Simi
 
 ## Video clips
 
-All paths below were fetched through the GitHub file provider. Blob identity and approximate base64 payload length were recorded. The videos were **not** decoded or watched frame-by-frame in this audit; duration, frame rate, codec, audio, visual content, and continuity therefore remain unverified.
+All paths below were fetched through the GitHub file provider. Blob identity and approximate base64 payload length were recorded. At the time of this audit the videos were **not** decoded or watched frame-by-frame. Mission 01 later decoded and inspected all 13 MP4s; see the per-clip verdicts in `pipeline/10-qc-evidence/mission-01-media-qc-report.md` §2.
 
 | Path | Blob SHA | Base64 payload characters (approx.) |
 |---|---|---:|
@@ -73,4 +77,6 @@ All paths below were fetched through the GitHub file provider. Blob identity and
 2. Generate contact sheets and review opening, middle, and closing frames for every clip.
 3. Review each clip for vehicle identity, lane position, plate legibility, rain/grade continuity, camera direction, and cut compatibility.
 4. Confirm the intended Beat 5B master and document the decision; retain all alternates.
-5. Add the approved 2455 launch-line plate only after its exact source file is supplied or committed. It is not present in the audited 25-file commit inventory.
+5. ~~Add the approved 2455 launch-line plate only after its exact source file is supplied or committed.~~ Done in Mission 03/05 as gitignored local files: `2455.png` (= Flow-library `2456.png`, SHA-256 `75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9`, 1024×576) and the higher-resolution `2456_highres_c2f0bb6.png` (SHA-256 `d288a93b39ad35443cdd132f74217af930e53d6511151ef882a6a8c84bc7f8c4`, 1672×941), which is the official plate for new generation.
+6. Albert references `1857.jpg` (primary) and `1862.jpg` (secondary) are staged locally and gitignored; see `pipeline/02-approved-references/albert-continuity-register.md`.
+7. Media under `pipeline/` is gitignored and its external storage location is not yet recorded (`CHIEF_OF_STAFF.md` §3).

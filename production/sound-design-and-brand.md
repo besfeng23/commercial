@@ -1,5 +1,7 @@
 # Cut A — Sound Design, Music Rights and Brand Finish
 
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity.
+
 **Status:** Creative direction approved; rights and final mix unverified.
 
 ## 1. Sound narrative
