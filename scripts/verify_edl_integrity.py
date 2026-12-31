@@ -266,6 +266,35 @@ def audit_master_prompts(repo_root: Path, errors_acc: list[str]) -> None:
             errors_acc.append(f"master-prompts-cut-a.md prompt #{idx} contains banned negative word '{m_neg.group(0)}'")
 
 
+def audit_asset_locations(repo_root: Path, valid_sha256s: set[str], errors_acc: list[str]) -> int:
+    loc_path = repo_root / "pipeline" / "ASSET_LOCATIONS.md"
+    if not loc_path.is_file():
+        return 0
+    row_re = re.compile(
+        r"^\|\s*`(pipeline/[^`]+)`\s*\|\s*`?([\d,]+)`?\s*\|\s*`([0-9a-f]{64})`\s*\|\s*`([A-Za-z0-9_-]{15,})`\s*\|",
+        re.MULTILINE,
+    )
+    count = 0
+    for m in row_re.finditer(loc_path.read_text()):
+        rel_p, size_str, sha_hex, _drive_id = m.group(1), m.group(2), m.group(3), m.group(4)
+        exp_size = int(size_str.replace(",", ""))
+        valid_sha256s.add(sha_hex)
+        count += 1
+        disk_p = repo_root / rel_p
+        if disk_p.is_file():
+            raw = disk_p.read_bytes()
+            live_sha = hashlib.sha256(raw).hexdigest()
+            if len(raw) != exp_size or live_sha != sha_hex:
+                errors_acc.append(
+                    f"ASSET_LOCATIONS.md mismatch on {rel_p}: disk=({len(raw)}B, {live_sha}) vs manifest=({exp_size}B, {sha_hex})"
+                )
+    if count == 0:
+        errors_acc.append("pipeline/ASSET_LOCATIONS.md exists but contained 0 parseable manifest rows")
+    else:
+        print(f"VAULT MANIFEST PASS | pipeline/ASSET_LOCATIONS.md registers {count} private Drive assets.")
+    return count
+
+
 def main() -> int:
     args = parse_args()
     repo_root = args.repo_root.resolve()
@@ -292,6 +321,8 @@ def main() -> int:
 
     errors: list[str] = []
     warnings: list[str] = []
+
+    audit_asset_locations(repo_root, valid_sha256s, errors)
 
     edl_specs = [
         (repo_root / "pipeline" / "07-timeline-assets" / "cut-a-1195f-edl-template.csv", 1195, None),
