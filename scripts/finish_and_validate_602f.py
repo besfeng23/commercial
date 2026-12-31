@@ -11,8 +11,12 @@
 
 Never modifies any original source media or staged raw reference files.
 """
+import argparse
 import json
+import os
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 from PIL import Image, ImageFilter
 
@@ -20,10 +24,10 @@ REPO = Path(__file__).resolve().parent.parent
 FIN_DIR = REPO / "pipeline" / "07-timeline-assets" / "finished_v2"
 STEM_DIR = REPO / "pipeline" / "08-audio" / "stems_48k24b"
 QC_DIR = REPO / "pipeline" / "10-qc-evidence" / "extracted-frames" / "mission03_finishing"
-ART_QC = Path("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e0f47509-8a80-443c-bde6-480cdee81db0/media_qc")
-
-for d in (FIN_DIR, STEM_DIR, QC_DIR, ART_QC):
-    d.mkdir(parents=True, exist_ok=True)
+# Optional extra copy of QC proof images. Repo-relative by default; override with
+# --artifact-dir or the EUROBLEND_QC_ARTIFACT_DIR environment variable.
+DEFAULT_ART_QC = QC_DIR / "proof_copies"
+ART_QC = DEFAULT_ART_QC
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 if not Path(FONT).exists():
@@ -139,7 +143,7 @@ def run_am4x4_paintout_prototype() -> Path:
         "-vf", (
             "tpad=stop_mode=clone:stop_duration=0.2,"
             "setpts=1.10*(PTS-STARTPTS),"
-            "minterpolate=fps=24:mi_mode=blend,"
+            "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
             "eq=brightness=0.02:contrast=1.03:saturation=1.02,"
             "scale=1920:1080:flags=lanczos,"
             "trim=start_frame=0:end_frame=132,setpts=PTS-STARTPTS"
@@ -229,8 +233,18 @@ def main() -> None:
             "src": REPO / "beat4-pour (2).mp4",
             "out": FIN_DIR / "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
             "frames": 72,
-            "vf": "trim=start_frame=210:end_frame=241,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2.0,fps=24,trim=start_frame=0:end_frame=72,setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,unsharp=5:5:0.5:5:5:0.0",
-            "audio_ss": "00:00:07.000",
+            # NOTE: tpad=stop_mode=clone does not extend a trimmed stream on FFmpeg 7.1 (output stayed 31f).
+            # Hold the last clean frame (source f240) by splitting it, looping it 41 times and concatenating.
+            # This is still a frozen card; the real fix (official logo composite over a moving rain plate)
+            # is a production task listed in scripts/README.md and CHIEF_OF_STAFF.md backlog.
+            "vf": (
+                "trim=start_frame=210:end_frame=241,setpts=PTS-STARTPTS,split[a][b];"
+                "[b]trim=start_frame=30:end_frame=31,setpts=PTS-STARTPTS,loop=loop=40:size=1:start=0,setpts=N/(24*TB)[h];"
+                "[a][h]concat=n=2:v=1:a=0,trim=start_frame=0:end_frame=72,setpts=PTS-STARTPTS,"
+                "scale=1920:1080:flags=lanczos,unsharp=5:5:0.5:5:5:0.0"
+            ),
+            "filter_complex": True,
+            "audio_ss": "00:00:08.750",  # same window as the 4B video (f210 = 08.750s)
             "audio_t": "3.000000",
         },
     ]
@@ -239,9 +253,10 @@ def main() -> None:
     total_frames = 0
     for j in fin_jobs:
         if j["vf"] is not None:
+            filt = ["-filter_complex", f"[0:v]{j['vf']}[vout]", "-map", "[vout]"] if j.get("filter_complex") else ["-vf", j["vf"]]
             subprocess.run([
                 "ffmpeg", "-y", "-i", str(j["src"]),
-                "-vf", j["vf"], "-an",
+                *filt, "-an",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", "24",
                 str(j["out"])
             ], check=True, capture_output=True)
@@ -361,5 +376,51 @@ def main() -> None:
     print(f"VALIDATION COMPLETE: {total_frames} exact frames (25.083333s @ 24fps).")
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Finish and validate the Category B Cut A segments (602 frames) and extract "
+            "48kHz/24-bit guide WAVs. Guide WAVs are timing references only; raw AI audio is "
+            "muted on import and never enters a delivered mix."
+        )
+    )
+    parser.add_argument(
+        "--artifact-dir", type=Path, default=None,
+        help="Optional directory to copy QC proof images into "
+             "(default: $EUROBLEND_QC_ARTIFACT_DIR, else "
+             "pipeline/10-qc-evidence/extracted-frames/mission03_finishing/proof_copies)",
+    )
+    parser.add_argument(
+        "--check", action="store_true",
+        help="Only check that required tools and source media exist, then exit",
+    )
+    return parser.parse_args()
+
+
+def preflight() -> list[str]:
+    problems = []
+    for tool in ("ffmpeg", "ffprobe"):
+        if shutil.which(tool) is None:
+            problems.append(f"required tool not found on PATH: {tool}")
+    for name in ("rear-lock.mp4", "7Cs6X.mp4", "huracan-cockpit.mp4",
+                 "beat5b-hammock.mp4", "beat4-pour (2).mp4"):
+        if not (REPO / name).is_file():
+            problems.append(f"missing source media: {name}")
+    return problems
+
+
 if __name__ == "__main__":
+    args = parse_args()
+    problems = preflight()
+    if problems:
+        for msg in problems:
+            print(f"BLOCKED: {msg}", file=sys.stderr)
+        sys.exit(2)
+    if args.check:
+        print("PREFLIGHT OK: tools and source media present.")
+        sys.exit(0)
+    env_dir = os.environ.get("EUROBLEND_QC_ARTIFACT_DIR")
+    ART_QC = args.artifact_dir or (Path(env_dir) if env_dir else DEFAULT_ART_QC)
+    for d in (FIN_DIR, STEM_DIR, QC_DIR, ART_QC):
+        d.mkdir(parents=True, exist_ok=True)
     main()

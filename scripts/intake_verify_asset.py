@@ -8,6 +8,7 @@ Performs read-only byte-exact copy into the designated .gitignore-protected pipe
 verifies SHA-256, Git blob SHA, FFprobe codec/dimensions/frame-count, EBU R128 loudness (for video),
 and writes a provenance record without modifying original bytes.
 """
+import argparse
 import hashlib
 import json
 import shutil
@@ -87,7 +88,9 @@ def verify_and_stage(role: str, src_path: Path) -> int:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        print("Usage: python3 scripts/intake_verify_asset.py <2455|v13> <path-to-file>", file=sys.stderr)
-        sys.exit(2)
-    sys.exit(verify_and_stage(sys.argv[1], Path(sys.argv[2])))
+    import argparse
+    parser = argparse.ArgumentParser(description="Intake and provenance verification for external assets (2455 plate or Beat 0 v13 master).")
+    parser.add_argument("role", choices=("2455", "v13"), help="Asset role")
+    parser.add_argument("path", type=Path, help="Path to the supplied file")
+    ns = parser.parse_args()
+    sys.exit(verify_and_stage(ns.role, ns.path))

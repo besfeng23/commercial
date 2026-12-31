@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Audits EDL source SHAs, staged gitignored references/AI clips, and 674 finished frames against source-manifest.json."""
+"""Audits EDL source SHAs, staged gitignored references/AI clips, and the conformed finished segments
+(751 frames at commit 9779033) against source-manifest.json.
+
+Staged or finished media under pipeline/ is gitignored. When it is absent (for example in a fresh
+clone), the script reports it as NOT PRESENT and continues; it fails only on real mismatches.
+"""
+import argparse
 import csv
 import hashlib
 import json
@@ -58,7 +64,7 @@ LOCAL_STAGED_ASSETS = {
     },
 }
 
-EXPECTED_FINISHED_674 = [
+EXPECTED_FINISHED_SEGMENTS = [
     ("cutA_03_beat0B-fork_graded_72f_1080p24.mp4", 72),
     ("cutA_04_beat1-v10_graded_115f_1080p24.mp4", 115),
     ("cutA_05_beat2A-fallback_graded_96f_1080p24.mp4", 96),
@@ -135,6 +141,8 @@ def main() -> int:
 
     for name, spec in LOCAL_STAGED_ASSETS.items():
         p = spec["path"]
+        if not p.exists():
+            print(f"STAGED NOT PRESENT | {Path(name).name:38s} | gitignored; restore from external storage")
         if p.exists():
             raw = p.read_bytes()
             digest = hashlib.sha256(raw).hexdigest()
@@ -147,25 +155,34 @@ def main() -> int:
                 errors.append(f"SECURITY FAIL: {name} is NOT ignored by .gitignore!")
             print(f"STAGED PASS | {Path(name).name:38s} | {len(raw):9d}B | gitignored=YES")
 
-    if FIN_DIR.exists():
-        fin_sum = 0
-        for fname, exp_f in EXPECTED_FINISHED_674:
-            fp = FIN_DIR / fname
-            if not fp.exists():
-                errors.append(f"Missing finished segment: {fname}")
-                continue
-            pr = json.loads(subprocess.check_output([
-                "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
-                "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames",
-                "-of", "json", str(fp)
-            ]).decode())["streams"][0]
-            nf = int(pr["nb_read_frames"])
-            if (pr["width"], pr["height"], pr["r_frame_rate"], nf) != (1920, 1080, "24/1", exp_f):
-                errors.append(f"Finished segment spec mismatch on {fname}: {pr}")
-            fin_sum += nf
-        if fin_sum != 751:
-            errors.append(f"Finished frames sum {fin_sum} != 751")
-        print(f"FIN PASS | {len(EXPECTED_FINISHED_674)} finished 1080p24 segments verified ({fin_sum} exact frames = 62.8% of Cut A).")
+    if not FIN_DIR.exists():
+        print(f"FIN SKIP | {FIN_DIR.relative_to(REPO_ROOT)} not present (gitignored media not restored); finished-segment check skipped.")
+    else:
+            fin_sum = 0
+            verified_segments = 0
+            absent_segments = []
+            for fname, exp_f in EXPECTED_FINISHED_SEGMENTS:
+                fp = FIN_DIR / fname
+                if not fp.exists():
+                    absent_segments.append(fname)
+                    print(f"FIN NOT PRESENT | {fname} (gitignored; restore from external storage or rebuild)")
+                    continue
+                verified_segments += 1
+                pr = json.loads(subprocess.check_output([
+                    "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
+                    "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames",
+                    "-of", "json", str(fp)
+                ]).decode())["streams"][0]
+                nf = int(pr["nb_read_frames"])
+                if (pr["width"], pr["height"], pr["r_frame_rate"], nf) != (1920, 1080, "24/1", exp_f):
+                    errors.append(f"Finished segment spec mismatch on {fname}: {pr}")
+                fin_sum += nf
+            if not absent_segments and fin_sum != 751:
+                errors.append(f"Finished frames sum {fin_sum} != 751")
+            if absent_segments:
+                print(f"FIN PARTIAL | {verified_segments}/{len(EXPECTED_FINISHED_SEGMENTS)} finished segments present and checked ({fin_sum} frames); {len(absent_segments)} not present.")
+            else:
+                print(f"FIN PASS | {len(EXPECTED_FINISHED_SEGMENTS)} finished 1080p24 segments verified ({fin_sum} exact frames = 62.8% of Cut A).")
 
     hex64_re = re.compile(r"\b[0-9a-f]{64}\b")
     hex40_re = re.compile(r"\b[0-9a-f]{40}\b")
@@ -189,4 +206,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description="Audit EDL source hashes, staged references and conformed segments.").parse_args()
     sys.exit(main())
