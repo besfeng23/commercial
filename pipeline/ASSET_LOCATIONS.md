@@ -1,11 +1,13 @@
-# Private Google Drive Media Vault — Asset Locations & SHA-256 Manifest
+# Media Vault Asset Locations — Active Supabase Vault & Google Drive Cold-Backup Mirror
 
-> **Privacy & Access:** All binary media and personal reference photographs listed below are `.gitignore`-excluded from GitHub and backed up inside a **strictly private, owner-only** Google Drive folder (`shared = false`, zero link-public or external permissions).
-> **Authority:** Governed by [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) and [`TOOL_ROLES.md`](../TOOL_ROLES.md). Machine-audited on local disk and CI by `python3 scripts/verify_edl_integrity.py --ci`.
+> **Storage Architecture (`TOOL_ROLES.md` §3 & `CHIEF_OF_STAFF.md` §2):**
+> - **Active CoS Production Vault:** **Supabase Private Storage** (`6` private buckets, `public = false`), synced via `python3 scripts/sync_supabase_assets.py pull|push` (`--execute` for live transfers; dry-run by default).
+> - **Cold-Backup Mirror:** **Google Drive** private owner-only folder `'Euroblend Commercial - Media Vault (private)'` (`ID: 1nqnn5jxLl9NfnV6FpoPJeprsdR1qwPxk`, `shared = false`, zero link-public permissions), holding byte-verified cold backups of the `39` local gitignored workspace artifacts below.
+> - **Independent Hash Authority:** Every row below is cross-checked on CI by `python3 scripts/verify_edl_integrity.py --ci` against the independent committed manifest [`pipeline/01-original-footage/vault-manifest.json`](01-original-footage/vault-manifest.json) (this Markdown file never self-approves its own hashes).
 
 ---
 
-## Vault Root & Subfolder Hierarchy
+## Cold-Backup Mirror Hierarchy (Google Drive) & Active Supabase Bucket Mapping
 
 | Folder Path | Google Drive Folder ID | Sharing State |
 |---|---|---|
@@ -94,7 +96,12 @@
 ## Restore Procedure (Clean Clone / Fresh Workstation)
 
 ```bash
-# Example: restore any asset by Drive file ID and verify all SHA-256 digests
-# gdrive readonly download <DRIVE_FILE_ID> --out <PIPELINE_RELATIVE_PATH>
+# 1. Dry-run active CoS vault restore plan across all 6 private Supabase buckets:
+python3 scripts/sync_supabase_assets.py pull
+
+# 2. Execute live pull from active Supabase Private Storage (requires SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY):
+python3 scripts/sync_supabase_assets.py pull --execute
+
+# 3. Verify all restored hashes against source-manifest.json & vault-manifest.json:
 python3 scripts/verify_edl_integrity.py
 ```

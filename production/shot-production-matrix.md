@@ -1,26 +1,26 @@
 # Cut A — Shot Production and Verification Matrix
 
-> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity. Status synced on branch `chore/gemini-audit-broadcast-readiness`.
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Active delivery EDLs are `tv-hero-30s-720f-edl-template.csv` (`720 f`) and `directors-cut-45s-1080f-edl-template.csv` (`1080 f`); prompts live exclusively in [`pipeline/05-production-prompts/master-prompts-cut-a.md`](../pipeline/05-production-prompts/master-prompts-cut-a.md).
 
-**Status:** Synced to Mission 05 pipeline evidence. For the authoritative per-beat gate status use [`pipeline/02-approved-references/missing-references-and-shot-gates.md`](../pipeline/02-approved-references/missing-references-and-shot-gates.md). Conformed 751 / 1195 frames (62.8%); broadcast-usable 655 / 1195 (54.8%) because Beat 2A is a sub-1080p upscale.  
-**Master:** 1920×1080, 16:9, 24fps, approximately 49.8 seconds
+**Status:** Synced to CoS v2 + Gemini PR #3 audit fixes. For authoritative per-beat gate status use [`pipeline/02-approved-references/missing-references-and-shot-gates.md`](../pipeline/02-approved-references/missing-references-and-shot-gates.md). `7` broadcast-candidate segments (`655` frames) conformed in `finished_v2/` (quarantined `752×416` `7Cs6X.mp4` fallback dropped).  
+**Master:** `1920×1080`, `16:9`, `24/1 fps` (`30.0 s` / `720 f` TV Hero & `45.0 s` / `1080 f` Director's Cut)
 
 This matrix separates the creative requirement from what is actually verified in the repository. Filenames and prior planning labels are not proof of shot content or usable in/out points.
 
 | Beat | Required shot | Candidate source label | Repository evidence | Next verification |
 |---|---|---|---|---|
-| 0A | Three-vehicle launch-line staging plate | `2456_highres_c2f0bb6.png` (1672×941) | High-res plate verified in Mission 05; `2455.png` = `2456.png` (1024×576) is the same composition. Gitignored. | Queued. Gate 2 still first. Model per Mark's lock. |
-| 0 v13 | Aerial wet-canyon chase | Beat 0 v13 | Locked by owner; true master file still missing. The `c2f0bb6` upload was the wrong file and was rejected. | Ingest true v13; verify hash; never regenerate. |
-| 0B | Aerial fork split with Hilux taking shortcut | `0B_fork-split_omni-1.2-flash_v01.mp4` f72–f143 | Generated (Omni 1.2 Flash), conformed 72 f, director-locked with Conditions A and B. | Keep. Re-check upscale softness at full screen. |
-| 1 | Banked rear slipstream | `rear-lock.mp4` f48–f162 | Conformed 115 f. Condition B overtake bridge from 0B approved. | Keep. |
-| 2A | Porsche cockpit | ~~`7Cs6X.mp4` f24–f119~~ dropped | `7Cs6X.mp4` is 752×416; its 1080p version is a 2.6× upscale and fails the resolution floor. | Produce a true 1080p Beat 2A (prompt bible §4.3). |
-| 2B | Huracán cockpit | `huracan-cockpit.mp4` f60–f136 | Conformed 77 f; 1280×720 source. Younger rival driver, bare wrists. | Keep; check softness. |
-| 2C-ext | Hilux tire / wet stone attack | `2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4` f88–f164 | Generated (Omni 1.2 Flash), conformed 77 f, conditional pass. | Director sign-off. |
-| 2C-cab | Albert inside Hilux on shortcut | To generate | References `1857.jpg` + `1862.jpg` + hammock wardrobe staged (gitignored). | Gate 1, then Gate 2 stills. Face hold ≤ 3.0 s. Music rights gate. |
-| 3A | Three-vehicle summit reunion | To generate (`beat3-rear.mp4` rejected: Ford F-150) | Prompt in master prompt bible. | Next generation after model lock. Payoff turn proposed in creative brief. |
-| 3B | Albert hammock / awning lifestyle | `beat5b-hammock.mp4` f0–f119 | Selected in Mission 01; conformed 132 f. Existing conform used frame blending and a PIL smear decal paint-out. | Re-conform with motion-compensated interpolation; review decal clean-up; chronology reorder proposed. |
-| 4A | Hot ube pour | `beat4-pour (2).mp4` f60–f169 | Conformed 110 f. | Keep; move before 3B if chronology fix approved. |
-| 4B | Euroblend end card | `beat4-pour (2).mp4` f210–f240 | Conformed 72 f by cloning a 720p AI-rendered card (frozen). | Rebuild as official logo composite over a moving rain plate. |
+| 0A | Three-vehicle launch-line `0.5 s` hold & immediate roll-off | `2456_highres_c2f0bb6.png` (`1672×941`) | High-res plate verified (active in `commercial-refs-private` + Drive mirror). | Gate G2 still → `Veo 3.1` (`36 f` in `30 s`; `48 f` in `45 s`; gated on **HS-1** & **HS-3**). |
+| 0 v13 | Aerial wet-canyon chase | Beat 0 v13 | Creative content locked; true master file still missing (`owner_locked = false` until ingested). | Ingest true v13 into `commercial-refs-private`; verify hash; never regenerate. |
+| 0B | Aerial fork split with Hilux taking shortcut | `0B_fork-split_omni-1.2-flash_v01.mp4` `f72–f143` | Conformed `72 f` (`48 f` in `30 s`; `60 f` in `45 s`), director-locked with Conditions A & B. | Keep; verify unified `10-bit` grade + `35mm` post grain cohesion. |
+| 1_v10 | Banked rear slipstream | `rear-lock.mp4` `f48–f162` (`1280×704`) | Narrow single-clip legacy exception: center-crop to `16:9` (`1250×704`) before `1080p24` `BT.709` scale. | Requires Mark's `1x` **HS-5** approval before broadcast master lock. |
+| 2A_v2 | Porsche 992 simplified shallow-DOF cockpit OTS | ~~`7Cs6X.mp4`~~ quarantined (`752×416`) | Sub-`720p` upscales are banned (`CHIEF_OF_STAFF.md` §8 #2). | Generate native `1080p` `Veo 3.1` (`master-prompts-cut-a.md` §3.2; `≤ 2` refs). |
+| 2B_v3 | Huracán cockpit | `huracan-cockpit.mp4` `f60–f136` (`1280×720`) | Legacy `720p` source (`huracan-cockpit (1).mp4` duplicate quarantined). | Flagged `UPSCALED_720P_NEEDS_OWNER_1X_APPROVAL` (**HS-5**). |
+| 2C-ext_v2 | Hilux tire / wet stone attack | `2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4` `f88–f164` | Conformed `77 f` (`72 f` in `30 s`; `76 f` in `45 s`), conditional pass. | Awaits owner lock sign-off. |
+| 2C-cab-A / B | Albert Hilux cab face (`≤ 60 f`) + hands/stereo cutaway | `1857.jpg` + `1862_upright.jpg` + hammock wardrobe | Split into two explicit EDL rows (`48 f`+`24 f` in `30 s`; `60 f`+`70 f` in `45 s`); `≤ 3` Flow attachments. | Gate G1/G2 + **HS-4** `1x` face approval (`Veo 3.1`) + **HS-6** music license. |
+| 3A_v1 | Summit payoff: supercars halt steaming → dry Hilux camp reveal | `2456_highres_c2f0bb6.png` + `1798467263955.jpg` (`beat3-rear.mp4` quarantined: F-150) | Restored payoff prompt in `master-prompts-cut-a.md` §3.4 (`96 f` in `30 s`; `120 f` in `45 s`). | Gate G2 still → `Veo 3.1` (`≤ 3` refs; gated on **HS-1** & **HS-3**). |
+| 4A_v2 | Hot royal-purple ube pour + packshot cue (**BEFORE `3B`**) | `beat4-pour (2).mp4` `f60–f169` (`1280×720`) | Placed before `3B` in `30 s` (`60 f`) & `45 s` (`1080 f` → `108 f`). | Flagged for Mark's `1x` **HS-5** `720p` approval + official brand-kit packshot artwork. |
+| 3B_v3 | Albert dry in hammock holding steaming ube mug | `beat5b-hammock.mp4` (`1280×720`, native `1:1` frames `< 120 f`) | Native `1:1` pre-sip trim (`60 f` in `30 s`; `96 f` in `45 s`) eliminates retime warping! | Requires Mark's `1x` **HS-5** approval on `720p` upscale & `AM4X4` decal cleanup. |
+| 4B | Euro Blend 4-line vector end card over live moving rain | Official vector logo + moving rain plate | `tpad=stop_mode=clone` frozen end card banned (`CHIEF_OF_STAFF.md` §8 #3). | Composite 4-line lockup (`EURO BLEND` / `HOT UBE CRAFT LATTE` [PROPOSED] / `The art of ube.` / `drinkeuroblend.com`). |
 
 ## Candidate media inventory from the prior audit
 

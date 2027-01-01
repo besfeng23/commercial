@@ -56,18 +56,21 @@ All timestamps are recorded in UTC where available. This log captures decisions 
 - **Credit ledger:** 162 credits unaccounted for between the 0B balance (966) and the 2C-ext balance (780 after a 24-credit run). Open discrepancy.
 - **Delivery:** 49.7917 s is a working length. Proposed delivery structure is in `production/creative-brief-and-audience.md` (PROPOSED).
 
-## Open editorial gates
+## 2026-12-31 — Chief of Staff v2 Scaffolding & Gemini PR #3 Audit Fixes
 
-1. ~~Obtain the exact approved 2455.png source file and record its hashes.~~ Staged locally (gitignored) with hashes recorded. Still open: record the external storage location.
-2. ~~Decode and review all 12 MP4s~~ Done for all 13 MP4s in Mission 01.
-3. Confirm which Beat 5B hammock version is the master; preserve all three.
-4. ~~Identify the five opaque-named clips~~ Done in Mission 01.
-5. Reconcile the Cut A opening order with the authoritative edit timeline.
-6. Clear both master recording and composition/synchronization rights for any commercial music.
-7. Verify Albert identity and continuity against the primary reference and actual footage.
-8. Confirm the Euroblend product master, approved logo and end-card assets.
-9. Assemble, mix, frame-check and QC the final 1195-frame export before calling Cut A locked.
-10. Ingest the true locked Beat 0 v13 master.
-11. Produce a true 1080p Beat 2A to replace the `7Cs6X.mp4` upscale.
-12. Rebuild Beat 4B as the official logo composite over a moving rain plate.
-13. Mark's decisions: audience/brief approval, model lock, product cue, storage link, music rights, credit gap.
+- **Active vault vs. cold-backup mirror:** **Supabase Private Storage** (`6` private buckets, `scripts/sync_supabase_assets.py`) is the active CoS production vault; Mark's private owner-only **Google Drive** folder `'Euroblend Commercial - Media Vault (private)'` (`39` SHA-verified files in `pipeline/ASSET_LOCATIONS.md`, cross-checked against `pipeline/01-original-footage/vault-manifest.json`) is the cold-backup mirror.
+- **Model & prompt lock:** **`Veo 3.1`** is locked as the hero default in `TOOL_ROLES.md` and `pipeline/05-production-prompts/master-prompts-cut-a.md` (`≤ 3` attachments per run, zero finger-count traps, zero baked-in film grain, `1862_upright.jpg`).
+- **Resolution rule (`CHIEF_OF_STAFF.md` §8 #2):** Sub-`720p` upscales (`752×416` `7Cs6X.mp4`, `736×416` `Uo0vI.mp4`, etc.) are hard-banned, with **one narrow SHA-locked legacy exception** for `rear-lock.mp4` (`1280×704`, center-cropped to `16:9` before `1080p` Lanczos scale) pending Mark's `1x` **HS-5** approval. Every legacy `720p` Category B clip (`huracan-cockpit.mp4`, `beat4-pour (2).mp4`, `beat5b-hammock.mp4`) is flagged `UPSCALED_720P_NEEDS_OWNER_1X_APPROVAL`.
+- **Active `30 s` (`720 f`) & `45 s` (`1080 f`) EDLs + sound cue sheets:** `cut-a-1195f-edl-template.csv` moved to `pipeline/07-timeline-assets/archive/legacy-cut-a-1195f-workprint.csv` (`7Cs6X.mp4` unbound). Both active EDLs split `2C-cab-A` (`≤ 60 f` mechanical face cap) + `2C-cab-B` (cutaway), restore the `3A` summit arrival → dry Hilux camp reveal payoff (`96 f` in `30 s`; `120 f` in `45 s`), place `4A` hot ube pour (+ packshot cue) before `3B` hammock mug (`26.67%` / `27.78%` ube+brand), and pair with dedicated sound-spotting sheets (`tv-hero-30s-720f-sound-spotting.csv`, `directors-cut-45s-1080f-sound-spotting.csv`) mapped to `STEM_01_ENGINES_SFX`, `STEM_02_FOLEY_AMBIENCE`, `STEM_03_MUSIC`, `STEM_04_FULL_MIX`.
+- **Credit ledger & Gate HS-3 pre-spend block:** Google Flow displayed `716` credits on Dec 31, 2026 at `4:50 PM` Manila (`08:50 UTC`) vs `780` on Dec 29; recorded in `supabase/001_commercial_production_ledger.sql` strictly as an observed balance with open cause (`credits_delta = null`, zero invented timestamps), alongside the open Dec 29 `-162` gap (`966 → 804`). Both remain open and block the next Flow spend under **HS-3** until reconciled or waived by Mark in Pandora's Box.
+
+## Open editorial gates (Gated on Owner under `CHIEF_OF_STAFF.md` §3.2)
+
+1. ~~Obtain the exact approved 2455.png source file and record its hashes.~~ Staged locally (gitignored), backed up in private Drive mirror, and mapped to `commercial-refs-private` (`2456_highres_c2f0bb6.png` `1672×941` official plate).
+2. ~~Decode and review all 13 MP4s and identify the five opaque-named clips.~~ Completed in Mission 01.
+3. **HS-3 Credit reconciliation:** Reconcile the Dec 29 `162`-credit gap (`966 → 804`) and Dec 31 `08:50 UTC` observed `716` balance before next Flow spend.
+4. **HS-5 Creative brief, legacy sub-`1080p` `1x` check & brand kit:** Sign off on `26–48` audience, `30 s`/`45 s` cutdowns, `HOT UBE CRAFT LATTE` end-card line, `1x` playback of the four legacy sub-`1080p` Category B clips + Beat `3B` `AM4X4` decal cleanup, and supply official **EURO BLEND** vector logo + packshot artwork.
+5. **Beat `0 v13` master ingest:** Supply the true locked Beat `0 v13` aerial wet-canyon MP4 (`owner_locked = false` until SHA-verified).
+6. **HS-1 + HS-4 `Veo 3.1` hero generations:** Approve Gate G2 stills + Pandora durable plan for `0A`, `2A`, `2C-cab-A`/`B` (`1x` face check), and `3A`.
+7. **HS-6 Music clearance & Gate G5 4-stem mix:** Clear *"Bato sa Buhangin"* Master + Sync rights (or approve cleared fallback) and build `STEM_01_ENGINES_SFX` .. `STEM_04_FULL_MIX` to `tv` (`-24 LKFS`), `ebu` (`-23 LUFS`), and `web` (`-14 LUFS`) profiles.
+8. **Gate G6/G7 5-person blind test & final sign-off:** Clear all 4 blind-test thresholds (`≥ 4/5` Euro Blend, `5/5` hot ube, `0/5` AI spotted, `≥ 4/5` warmth/craving) before Pandora **HS-7** release sign-off.

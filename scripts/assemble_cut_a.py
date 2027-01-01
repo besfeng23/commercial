@@ -28,18 +28,17 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-DEFAULT_EDL = REPO / "pipeline" / "07-timeline-assets" / "cut-a-1195f-edl-template.csv"
+DEFAULT_EDL = REPO / "pipeline" / "07-timeline-assets" / "archive" / "legacy-cut-a-1195f-workprint.csv"
 DEFAULT_SEG_DIR = REPO / "pipeline" / "07-timeline-assets" / "finished_v2"
 DEFAULT_OUT_DIR = REPO / "pipeline" / "09-final-exports"
 
 FPS = 24
 WIDTH, HEIGHT = 1920, 1080
 
-# beat_id -> conformed segment file name (historical names kept as they exist on disk)
+# beat_id -> conformed segment file name (historical names kept as they exist on disk; quarantined 2A fallback excluded)
 SEGMENTS = {
     "0B": "cutA_03_beat0B-fork_graded_72f_1080p24.mp4",
     "1_v10": "cutA_04_beat1-v10_graded_115f_1080p24.mp4",
-    "2A_v2": "cutA_05_beat2A-fallback_graded_96f_1080p24.mp4",
     "2B_v3": "cutA_06_beat2B-v3_graded_77f_1080p24.mp4",
     "2C-ext_v2": "cutA_07_beat2C-ext_graded_77f_1080p24.mp4",
     "3B_v3": "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",

@@ -1,26 +1,28 @@
-# 08 — Audio Stems, Measured Source Loudness & Music Rights Gate
+# 08 — Audio Stems, Sound-Spotting Cue Sheets & Music Rights Gate
 
-> **Source of truth:** [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md). Loudness targets and the music-rights gate are governed by [`audio-production-brief.md`](audio-production-brief.md). The −15.0 to −14.5 LUFS target below is superseded by two profiles: Broadcast TV −24.0 LKFS ±1.0 / ≤ −2.0 dBTP, and Digital/Web −14.0 LUFS / ≤ −1.0 dBTP. All embedded MP4 audio listed below is raw AI/scratch audio and is muted on import.
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md) and [`audio-production-brief.md`](audio-production-brief.md). All embedded MP4 audio listed below is raw AI/scratch audio and is **muted on import (`-an` / `-inf dB`)**.
 
-**Standalone Audio Files in Baseline Repository:** `0` (no `.wav`, `.mp3`, `.flac`, or `.m4a` stems are committed in `main`).  
-**Embedded MP4 Audio Streams:** All 13 baseline `.mp4` files carry stereo AAC audio streams (`48000 Hz` or `32000 Hz`), measured via FFmpeg `volumedetect` and `ebur128=peak=true` during Mission 01:
+## 1. Active Sound-Spotting Cue Sheets & 4 Canonical Stems
+
+- **Active `30 s` (`720 f`) TV Hero Cue Sheet:** [`tv-hero-30s-720f-sound-spotting.csv`](tv-hero-30s-720f-sound-spotting.csv) (`4A` hot ube pour before `3B` hammock mug).
+- **Active `45 s` (`1080 f`) Director's Cut Cue Sheet:** [`directors-cut-45s-1080f-sound-spotting.csv`](directors-cut-45s-1080f-sound-spotting.csv) (`3A` `120 f` summit payoff, `4A` before `3B`).
+- **Historical Archive (`1195 f` workprint order):** [`cut-a-sound-spotting-and-mix-cue-sheet.csv`](cut-a-sound-spotting-and-mix-cue-sheet.csv) *(historical only — superseded by `30 s` and `45 s` cue sheets)*.
+- **4 Canonical `48 kHz / 24-bit` WAV Stems:** `STEM_01_ENGINES_SFX`, `STEM_02_FOLEY_AMBIENCE`, `STEM_03_MUSIC`, `STEM_04_FULL_MIX` (synced via `commercial-audio-stems` private Supabase bucket).
+- **3 Loudness Profiles (`qc_final_master.py`):** Broadcast TV (`--profile tv`: `-24.0 LKFS ± 1.0`, `≤ -2.0 dBTP`), EBU R128 (`--profile ebu`: `-23.0 LUFS ± 0.5`, `≤ -1.0 dBTP`), and Digital/Web (`--profile web`: `-14.0 LUFS ± 0.5`, `≤ -1.0 dBTP`).
+
+## 2. Baseline Source Clip Embedded Audio Telemetry (Mission 01 Audit — Muted on Conform)
 
 | Source Clip | Sample Rate | Integrated Loudness (`I`) | True Peak (`dBTP`) | Audio Assessment |
 |---|---:|---:|---:|---|
-| `rear-lock.mp4` | `32000 Hz` 2ch | `-15.8 LUFS` | `-0.6 dBFS` | Strong AI-generated wet-road + engine ambience; usable guide/layer, replace/augment w/ authentic flat-six + V10 stems. |
-| `huracan-cockpit.mp4` | `48000 Hz` 2ch | `-19.8 LUFS` | `-8.2 dBFS` | Clean cabin engine rumble; usable interior bed layer for Beat `2B`. |
-| `7Cs6X.mp4` | `48000 Hz` 2ch | `-18.5 LUFS` | `-7.0 dBFS` | Cabin rain/engine guide bed (`2A` fallback). |
-| `oZPcu.mp4` | `48000 Hz` 2ch | `-13.9 LUFS` | `-3.9 dBFS` | Alternate cabin engine guide bed. |
-| `9Tv0D.mp4` | `48000 Hz` 2ch | `-19.5 LUFS` | `-8.1 dBFS` | Rejected visual take. |
-| `Uo0vI.mp4` | `32000 Hz` 2ch | `-12.6 LUFS` | **`+3.5 dBFS`** | **CLIPPING (`max_volume: 0.0 dB`, `+3.5 dBTP`).** Do not use raw audio track. |
-| `m9p72.mp4` | `32000 Hz` 2ch | `-10.2 LUFS` | **`+0.2 dBFS`** | Hot/clipped (`+0.2 dBTP`); rejected visual take. |
-| `beat3-rear.mp4` | `32000 Hz` 2ch | `-19.2 LUFS` | `-3.4 dBFS` | Rejected F-150 visual take; rain/idle guide only. |
-| `beat5b-hammock.mp4` | `48000 Hz` 2ch | `-44.5 LUFS` | `-28.3 dBFS` | Near-silent ambient floor; requires full awning rain, hammock creak, mug foley, and gentle piano entry. |
-| `beat5b-hammock-v2.mp4` | `32000 Hz` 2ch | `-39.4 LUFS` | `-7.2 dBFS` | Near-silent floor w/ transient pop. |
-| `beat5b-hammock-v3.mp4` | `32000 Hz` 2ch | `-36.7 LUFS` | `-9.3 dBFS` | Near-silent floor. |
-| `beat4-pour (2).mp4` | `48000 Hz` 2ch | `-45.1 LUFS` | `-25.4 dBFS` | Near-silent ambient floor; requires dedicated kettle, hot liquid pour, micro-foam/steam foley, and piano/strings resolution. |
-
-## Master Mix & Rights Gates
-
-1. **Diegetic Hilux Music Gate (*"Bato sa Buhangin"*):** Unverified/uncleared. Do **not** include any commercial recording in exported masters unless both **master recording** and **musical composition synchronization** licenses are documented. Use an original commissioned cue or cleared royalty-free stem until signed documentation is staged.
-2. **Delivery Loudness Target:** Mix full 49.7917s (`1195-frame`) stem assembly to **`-15.0` to `-14.5 LUFS` integrated** and **`≤ -1.0 dBTP` true peak**, verified via `ffmpeg -i master.mp4 -af ebur128=peak=true -f null -`.
+| `rear-lock.mp4` | `32000 Hz` 2ch | `-15.8 LUFS` | `-0.6 dBFS` | Raw scratch audio; extracted to timing-only `guide_1_v10_48k24b.wav`, muted in picture conform. |
+| `huracan-cockpit.mp4` (`+ (1)`) | `48000 Hz` 2ch | `-19.8 LUFS` | `-8.2 dBFS` | Raw scratch audio (`huracan-cockpit (1).mp4` duplicate quarantined); timing-only guide extracted. |
+| `7Cs6X.mp4` | `48000 Hz` 2ch | `-18.5 LUFS` | `-7.0 dBFS` | Quarantined `752×416` clip. |
+| `oZPcu.mp4` | `48000 Hz` 2ch | `-13.9 LUFS` | `-3.9 dBFS` | Quarantined `752×416` clip. |
+| `9Tv0D.mp4` | `48000 Hz` 2ch | `-19.5 LUFS` | `-8.1 dBFS` | Quarantined `752×416` clip. |
+| `Uo0vI.mp4` | `32000 Hz` 2ch | `-12.6 LUFS` | **`+3.5 dBFS`** | **Quarantined `736×416` two-car wet-bend rear chase with `+3.5 dBTP` clipped audio.** |
+| `m9p72.mp4` | `32000 Hz` 2ch | `-10.2 LUFS` | **`+0.2 dBFS`** | Quarantined `736×416` clip (`EIVE` plate defect + `+0.2 dBTP` clipping). |
+| `beat3-rear.mp4` | `32000 Hz` 2ch | `-19.2 LUFS` | `-3.4 dBFS` | Quarantined `1280×704` Ford F-150 clip. |
+| `beat5b-hammock.mp4` | `48000 Hz` 2ch | `-44.5 LUFS` | `-28.3 dBFS` | Near-silent floor; replaced by `STEM_02_FOLEY_AMBIENCE` + `STEM_03_MUSIC`. |
+| `beat5b-hammock-v2.mp4` | `32000 Hz` 2ch | `-39.4 LUFS` | `-7.2 dBFS` | Quarantined alternate. |
+| `beat5b-hammock-v3.mp4` | `32000 Hz` 2ch | `-36.7 LUFS` | `-9.3 dBFS` | Quarantined alternate. |
+| `beat4-pour (2).mp4` | `48000 Hz` 2ch | `-45.1 LUFS` | `-25.4 dBFS` | Near-silent floor; replaced by tactile hot pour/steam foley & felt piano in `STEM_02` + `STEM_03`. |

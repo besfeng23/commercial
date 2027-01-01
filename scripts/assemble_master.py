@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Assemble any Euroblend EDL CSV (30s 720f TV Hero, 45s 1080f Director's Cut, or 1195f working EDL).
+"""Assemble any Euroblend EDL CSV (30s 720f TV Hero, 45s 1080f Director's Cut, or archived workprint).
 
-- Reads beat order, frame counts, and source bindings from `--edl`.
-- Locates conformed 1920x1080 24/1 fps segments in `--segments-dir` (`EUROBLEND_FINISHED_DIR`),
-  automatically sub-trimming longer conformed segments to exact EDL `timeline_frames` when assembling
-  shorter 30s / 45s cutdowns (`--auto-subtrim`, on by default).
+- Reads beat order, frame counts, and exact `source_frame_in`..`source_frame_out` windows from `--edl`.
+- Honors EDL `source_frame_in` / `source_frame_out` offsets without double-trimming:
+    * If a resolved segment's frame count already equals EDL `timeline_frames` (and matches `.conform.json`
+      `source_frame_in` when present), it is passed straight through with ZERO second trim.
+    * If a resolved segment is a longer working conform (e.g. `finished_v2/` segments with known parent
+      `source_frame_in` or `.conform.json` metadata) or a full-length source clip (`base_source_in = 0`),
+      cuts exact relative frames `[edl_source_in - base_source_in .. + timeline_frames)`.
+- Supports both delivery/archive container formats:
+    * `--format prores` (`.mov`): 10-bit Apple ProRes 422 HQ (`yuv422p10le`) + 48kHz/24-bit PCM (`pcm_s24le`)
+    * `--format mp4`    (`.mp4`): H.264 High@L4.1 CRF 16 (`yuv420p`) + 48kHz 320kbps stereo AAC
+- Writes explicit Rec.709 (`bt709`) color primaries, transfer, and matrix metadata tags.
+- Optional `--grain` applies one subtle unified post-production 35mm organic luma grain pass across the
+  concatenated program so mixed cameras/models bind cleanly (`CHIEF_OF_STAFF.md` §8 #10).
 - Strips 100% of raw clip audio (`-an`); optionally muxes a verified 48kHz/24-bit printmaster WAV
-  (`--printmaster-wav`) or mixes the 4 discrete stems (`--vo-stem`, `--foley-stem`, `--score-stem`,
-  `--ambience-stem`) into the output MP4/MOV.
-- Hard cuts throughout; optional clean fade-through-black into Beat `4B` performed **inside** the
-  exact EDL frame allocation (tail fade-out on preceding beat + 2-frame black hold & fade-in at head
-  of `4B`), preserving exact EDL frame count (`720`, `1080`, or `1195`) with zero added frames.
-- Flags quarantined sources (`7Cs6X.mp4`, Grok clips, etc.) and enforces `TEMP_ROUGH_` naming unless
-  `--owner-approved-release` is explicitly set.
-- Zero hardcoded workstation paths.
+  (`--printmaster-wav`, i.e. `STEM_04_FULL_MIX`).
+- Hard cuts throughout; optional in-budget fade-through-black into Beat `4B` adds zero extra frames.
+- Blocks quarantined sources (`7Cs6X.mp4`, Grok clips, etc.) and enforces `TEMP_ROUGH_` naming unless
+  `--owner-approved-release` is set. Zero hardcoded workstation paths.
 """
 from __future__ import annotations
 
@@ -21,6 +26,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -29,19 +35,31 @@ from pathlib import Path
 FPS = 24
 WIDTH, HEIGHT = 1920, 1080
 
+# Active broadcast-candidate segment map (quarantined beat2A-fallback intentionally excluded).
 DEFAULT_SEGMENT_MAP = {
     "0A": "cutA_01_beat0A-launch_graded_84f_1080p24.mp4",
     "0_v13": "cutA_02_beat0-v13_graded_108f_1080p24.mp4",
     "0B": "cutA_03_beat0B-fork_graded_72f_1080p24.mp4",
     "1_v10": "cutA_04_beat1-v10_graded_115f_1080p24.mp4",
-    "2A_v2": "cutA_05_beat2A-fallback_graded_96f_1080p24.mp4",
     "2B_v3": "cutA_06_beat2B-v3_graded_77f_1080p24.mp4",
     "2C-ext_v2": "cutA_07_beat2C-ext_graded_77f_1080p24.mp4",
-    "2C-cab_v3": "cutA_08_beat2C-cab_graded_120f_1080p24.mp4",
-    "3A_v1": "cutA_09_beat3A-summit_graded_132f_1080p24.mp4",
+    "2C-cab-A": "cutA_08a_beat2C-cab-A_graded_60f_1080p24.mp4",
+    "2C-cab-B": "cutA_08b_beat2C-cab-B_graded_70f_1080p24.mp4",
+    "3A_v1": "cutA_09_beat3A-summit_graded_120f_1080p24.mp4",
     "3B_v3": "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
     "4A_v2": "cutA_11_beat4A-v2_graded_110f_1080p24.mp4",
     "4B": "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
+}
+
+# Known parent source_frame_in offsets for the existing Mission 03-05 finished_v2 working segments.
+SEGMENT_BASE_SOURCE_IN = {
+    "cutA_03_beat0B-fork_graded_72f_1080p24.mp4": 72,
+    "cutA_04_beat1-v10_graded_115f_1080p24.mp4": 48,
+    "cutA_06_beat2B-v3_graded_77f_1080p24.mp4": 60,
+    "cutA_07_beat2C-ext_graded_77f_1080p24.mp4": 88,
+    "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4": 0,
+    "cutA_11_beat4A-v2_graded_110f_1080p24.mp4": 60,
+    "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4": 210,
 }
 
 QUARANTINED_SOURCES = {
@@ -53,7 +71,13 @@ QUARANTINED_SOURCES = {
     "beat3-rear.mp4",
     "beat5b-hammock-v2.mp4",
     "beat5b-hammock-v3.mp4",
+    "huracan-cockpit (1).mp4",
+    "1798467312544.jpg",
+    "1798467316716.jpg",
+    "1798467132590.jpg",
+    "1798467276312.jpg",
     "grok_video_2026-12-24-22-53-22.mp4",
+    "cutA_05_beat2A-fallback_graded_96f_1080p24.mp4",
 }
 
 
@@ -73,6 +97,9 @@ def probe_video(path: Path) -> dict:
         raise ValueError(f"No video stream in {path}")
     a = [s for s in data.get("streams", []) if s.get("codec_type") == "audio"]
     return {
+        "codec": v.get("codec_name"),
+        "pix_fmt": v.get("pix_fmt"),
+        "color_space": v.get("color_space"),
         "width": int(v["width"]),
         "height": int(v["height"]),
         "fps": v.get("r_frame_rate"),
@@ -83,6 +110,11 @@ def probe_video(path: Path) -> dict:
     }
 
 
+def normalize_beat_token(text: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9]+", "", text.lower())
+    return cleaned[4:] if cleaned.startswith("beat") else cleaned
+
+
 def parse_args() -> argparse.Namespace:
     repo = default_repo_root()
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -90,13 +122,13 @@ def parse_args() -> argparse.Namespace:
         "--edl",
         type=Path,
         default=repo / "pipeline" / "07-timeline-assets" / "tv-hero-30s-720f-edl-template.csv",
-        help="Path to EDL CSV (30s 720f, 45s 1080f, or working 1195f)",
+        help="Path to EDL CSV (30s 720f or 45s 1080f)",
     )
     p.add_argument(
         "--segments-dir",
         type=Path,
         default=Path(os.environ.get("EUROBLEND_FINISHED_DIR", str(repo / "pipeline" / "07-timeline-assets" / "finished_v2"))),
-        help="Directory containing conformed 1080p24 segments",
+        help="Directory containing conformed 1080p24 segments (or full-length 1080p24 clips)",
     )
     p.add_argument(
         "--out-dir",
@@ -104,10 +136,18 @@ def parse_args() -> argparse.Namespace:
         default=Path(os.environ.get("EUROBLEND_EXPORTS_DIR", str(repo / "pipeline" / "09-final-exports"))),
         help="Output directory for assembled cuts",
     )
-    p.add_argument("--name", default="", help="Output filename (defaults to TEMP_ROUGH_<edl-stem>.mp4)")
-    p.add_argument("--printmaster-wav", type=Path, default=None, help="Optional 48kHz/24-bit printmaster WAV to mux")
+    p.add_argument("--name", default="", help="Output filename (defaults to TEMP_ROUGH_<edl-stem>_assembly.<mp4|mov>)")
+    p.add_argument(
+        "--format",
+        choices=("auto", "mp4", "prores"),
+        default="auto",
+        help="Output container/codec: 'prores' (10-bit ProRes 422 HQ .mov + 24-bit PCM) or 'mp4' (H.264 High@L4.1 CRF 16 + 320k AAC)",
+    )
+    p.add_argument("--printmaster-wav", type=Path, default=None, help="Optional 48kHz/24-bit STEM_04_FULL_MIX WAV to mux")
+    p.add_argument("--grain", action="store_true", help="Apply one unified post-production 35mm organic luma grain pass")
+    p.add_argument("--grain-strength", type=int, default=4, help="Unified luma grain strength when --grain is enabled (default: 4)")
     p.add_argument("--allow-partial", action="store_true", help="Assemble available beats when PENDING beats lack segments")
-    p.add_argument("--allow-quarantined-rough", action="store_true", help="Allow quarantined fallback (e.g. 7Cs6X.mp4) in TEMP_ROUGH_ test")
+    p.add_argument("--allow-quarantined-rough", action="store_true", help="Allow quarantined source only in internal TEMP_ROUGH_ test")
     p.add_argument("--no-endcard-fade", action="store_true", help="Use hard cut into 4B instead of in-budget fade-through-black")
     p.add_argument("--owner-approved-release", action="store_true", help="Permit non-TEMP_ROUGH_ filename (Gate HS-7 owner sign-off only)")
     p.add_argument("--overwrite", action="store_true", help="Overwrite existing output file")
@@ -115,24 +155,126 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def resolve_segment(beat_id: str, seg_dir: Path, target_frames: int) -> Path | None:
-    exact_candidates = sorted(seg_dir.glob(f"*{beat_id}*{target_frames}f*1080p24.mp4"))
-    if exact_candidates:
-        return exact_candidates[0]
+def resolve_segment(beat_id: str, selected_source: str, seg_dir: Path, target_frames: int) -> Path | None:
+    if not seg_dir.is_dir():
+        return None
+    # 0. Direct filename match inside seg_dir (supports assembling directly from 1080p24 source clips)
+    src_candidate = seg_dir / Path(selected_source).name
+    if selected_source and not selected_source.startswith("PENDING") and src_candidate.is_file():
+        if src_candidate.name not in QUARANTINED_SOURCES:
+            return src_candidate
+
+    norm_beat = normalize_beat_token(beat_id)
+    norm_base = re.sub(r"v\d+$", "", norm_beat)
+    media_files = sorted(
+        p for p in seg_dir.iterdir()
+        if p.is_file() and p.suffix.lower() in {".mov", ".mp4"} and p.name not in QUARANTINED_SOURCES
+    )
+
+    def matches_beat(stem: str) -> bool:
+        # Check tokenized parts after 'TEMP_ROUGH_' / 'cutA_XX_' or raw stem
+        low = stem.lower()
+        stripped = re.sub(r"^(?:temp_rough_(?:partial_)?)+", "", low)
+        stripped = re.sub(r"^cuta_\d+[a-z]?_", "", stripped)
+        head = re.split(r"_graded|_\d+f(?:[_-]|$)", stripped)[0]
+        h_norm = normalize_beat_token(head)
+        if h_norm == norm_beat:
+            return True
+        if norm_base and h_norm == norm_base:
+            return True
+        return f"beat{norm_beat}" in re.sub(r"[^a-z0-9]+", "", low)
+
+    # 1. Exact frame-count conformed segment (.mov preferred over .mp4 when both exist)
+    exact = [
+        p for p in media_files
+        if matches_beat(p.stem) and re.search(rf"(?:^|[_-]){target_frames}f(?:[_-]|$)", p.stem.lower())
+    ]
+    if exact:
+        exact.sort(key=lambda p: (0 if p.suffix.lower() == ".mov" else 1, p.name))
+        return exact[0]
+
+    # 2. Explicit DEFAULT_SEGMENT_MAP entry
     mapped = DEFAULT_SEGMENT_MAP.get(beat_id)
     if mapped and (seg_dir / mapped).is_file():
         return seg_dir / mapped
-    any_candidates = sorted(seg_dir.glob(f"*{beat_id}*1080p24.mp4"))
-    return any_candidates[0] if any_candidates else None
+
+    # 3. Any matching 1080p24 segment (longer working conform to sub-trim by EDL source_frame_in/out)
+    broader = [p for p in media_files if matches_beat(p.stem)]
+    if broader:
+        broader.sort(key=lambda p: (0 if p.suffix.lower() == ".mov" else 1, p.name))
+        return broader[0]
+    return None
+
+
+def load_segment_base_in(seg_path: Path) -> tuple[int | None, bool]:
+    """Returns (recorded_source_frame_in, has_explicit_sidecar)."""
+    for candidate in (
+        seg_path.with_suffix(seg_path.suffix + ".conform.json"),
+        seg_path.with_suffix(".conform.json"),
+    ):
+        if candidate.is_file():
+            try:
+                meta = json.loads(candidate.read_text())
+                if "source_frame_in" in meta and meta["source_frame_in"] is not None:
+                    return int(meta["source_frame_in"]), True
+            except (json.JSONDecodeError, ValueError):
+                pass
+    if seg_path.name in SEGMENT_BASE_SOURCE_IN:
+        return SEGMENT_BASE_SOURCE_IN[seg_path.name], True
+    return None, False
+
+
+def compute_trim_window(item: dict, seg_frames: int) -> tuple[bool, int, int]:
+    """Compute (needs_trim, rel_start_frame, rel_end_frame_exclusive).
+
+    Guarantees an already-trimmed segment (seg_frames == target_frames) is NEVER trimmed twice,
+    while longer segments or raw source clips are cut at exact EDL source_frame_in..source_frame_out.
+    """
+    target_frames = item["frames"]
+    edl_src_in = item["source_frame_in"]
+    edl_src_out = item["source_frame_out"]
+    recorded_base_in, has_meta = load_segment_base_in(item["path"])
+
+    if edl_src_in is not None and edl_src_out is not None:
+        if (edl_src_out - edl_src_in + 1) != target_frames:
+            raise ValueError(
+                f"Beat {item['beat']}: EDL source window {edl_src_in}..{edl_src_out} "
+                f"({edl_src_out - edl_src_in + 1}f) != timeline_frames ({target_frames}f)"
+            )
+
+    # Case A: Segment on disk already has exact target_frames -> DO NOT TRIM TWICE.
+    if seg_frames == target_frames:
+        if has_meta and edl_src_in is not None and recorded_base_in != edl_src_in:
+            raise ValueError(
+                f"Beat {item['beat']}: segment '{item['path'].name}' has {seg_frames}f starting at "
+                f"source_frame_in={recorded_base_in}, but EDL requests source_frame_in={edl_src_in}. "
+                "Re-conform from the original source instead of reusing a mismatched trim."
+            )
+        return False, 0, target_frames
+
+    if seg_frames < target_frames:
+        raise ValueError(
+            f"Beat {item['beat']}: segment '{item['path'].name}' has {seg_frames}f, EDL needs {target_frames}f"
+        )
+
+    # Case B: Longer working segment or full source clip (seg_frames > target_frames) -> honor EDL offset.
+    base_in = recorded_base_in if recorded_base_in is not None else 0
+    if edl_src_in is not None:
+        rel_in = edl_src_in - base_in
+    else:
+        rel_in = 0
+    rel_out_excl = rel_in + target_frames
+    if rel_in < 0 or rel_out_excl > seg_frames:
+        raise ValueError(
+            f"Beat {item['beat']}: requested source frames {edl_src_in}..{edl_src_out} "
+            f"(relative {rel_in}..{rel_out_excl - 1} against base_in={base_in}) exceed "
+            f"'{item['path'].name}' length ({seg_frames}f)"
+        )
+    return True, rel_in, rel_out_excl
 
 
 def main() -> int:
     args = parse_args()
-    for tool in ("ffmpeg", "ffprobe"):
-        if shutil.which(tool) is None:
-            print(f"BLOCKED: required tool '{tool}' not found on PATH", file=sys.stderr)
-            return 2
-
     edl_path = args.edl.resolve()
     if not edl_path.is_file():
         print(f"BLOCKED: EDL CSV not found: {edl_path}", file=sys.stderr)
@@ -145,8 +287,24 @@ def main() -> int:
         return 2
     rows.sort(key=lambda r: int(r["timeline_frame_in"]))
 
+    if args.format == "auto":
+        if args.name.lower().endswith(".mov"):
+            out_fmt = "prores"
+        else:
+            out_fmt = "mp4"
+    else:
+        out_fmt = args.format
+
+    ext = ".mov" if out_fmt == "prores" else ".mp4"
     edl_total_frames = sum(int(r["timeline_frames"]) for r in rows)
-    out_name = args.name or f"TEMP_ROUGH_{edl_path.stem}_assembly.mp4"
+    out_name = args.name or f"TEMP_ROUGH_{edl_path.stem}_assembly{ext}"
+    if out_fmt == "prores" and not out_name.lower().endswith(".mov"):
+        print(f"BLOCKED: --format prores requires a .mov output filename (got '{out_name}')", file=sys.stderr)
+        return 2
+    if out_fmt == "mp4" and not out_name.lower().endswith(".mp4"):
+        print(f"BLOCKED: --format mp4 requires a .mp4 output filename (got '{out_name}')", file=sys.stderr)
+        return 2
+
     if not args.owner_approved_release and not out_name.startswith("TEMP_ROUGH_"):
         print(
             f"BLOCKED: output name '{out_name}' must start with TEMP_ROUGH_ unless --owner-approved-release is set.",
@@ -162,8 +320,13 @@ def main() -> int:
     for r in rows:
         beat = r["beat_id"]
         frames = int(r["timeline_frames"])
-        src_val = r["selected_source_file"]
+        src_val = r["selected_source_file"].strip()
         src_name = Path(src_val).name
+        src_in_raw = (r.get("source_frame_in") or "").strip()
+        src_out_raw = (r.get("source_frame_out") or "").strip()
+        src_in = int(src_in_raw) if src_in_raw != "" else None
+        src_out = int(src_out_raw) if src_out_raw != "" else None
+
         if (not src_val.startswith("PENDING")) and (src_name in QUARANTINED_SOURCES or src_val in QUARANTINED_SOURCES):
             quarantine_hits.append(f"{beat}: bound to quarantined source '{src_val}'")
 
@@ -171,15 +334,31 @@ def main() -> int:
             missing.append((beat, frames, r["gate_status"]))
             continue
 
-        seg = resolve_segment(beat, seg_dir, frames) if seg_dir.is_dir() else None
+        seg = resolve_segment(beat, src_val, seg_dir, frames)
         if seg is None or not seg.is_file():
             missing.append((beat, frames, f"segment not found in {seg_dir}"))
             continue
-        plan.append({"beat": beat, "frames": frames, "path": seg})
+        if seg.name in QUARANTINED_SOURCES:
+            quarantine_hits.append(f"{beat}: resolved segment '{seg.name}' is quarantined")
+        plan.append({
+            "beat": beat,
+            "frames": frames,
+            "path": seg,
+            "source_frame_in": src_in,
+            "source_frame_out": src_out,
+        })
 
-    print(f"EDL: {edl_path.name} ({len(rows)} beats, {edl_total_frames} exact frames = {edl_total_frames / FPS:.4f}s)")
+    print(
+        f"EDL: {edl_path.name} ({len(rows)} beats, {edl_total_frames} exact frames = "
+        f"{edl_total_frames / FPS:.4f}s | format={out_fmt.upper()} | grain={'ON' if args.grain else 'OFF'})"
+    )
     for item in plan:
-        print(f"  READY   {item['beat']:10s} {item['frames']:4d}f <- {item['path'].name}")
+        win = (
+            f"src[{item['source_frame_in']}..{item['source_frame_out']}]"
+            if item["source_frame_in"] is not None
+            else "exact-seg"
+        )
+        print(f"  READY   {item['beat']:10s} {item['frames']:4d}f ({win}) <- {item['path'].name}")
     for beat, frames, reason in missing:
         print(f"  MISSING {beat:10s} {frames:4d}f ({reason})")
     for q in quarantine_hits:
@@ -187,8 +366,7 @@ def main() -> int:
 
     if quarantine_hits and not args.allow_quarantined_rough:
         print(
-            "BLOCKED: EDL contains quarantined source(s). Replace Beat 2A with native 1080p Veo 3.1, "
-            "or pass --allow-quarantined-rough only for internal rough timing checks.",
+            "BLOCKED: EDL or resolved segment contains quarantined media. Replace Beat 2A with native 1080p Veo 3.1.",
             file=sys.stderr,
         )
         return 1
@@ -214,22 +392,37 @@ def main() -> int:
 
     expected_frames = sum(i["frames"] for i in plan)
     if args.dry_run:
+        if shutil.which("ffprobe"):
+            for item in plan:
+                info = probe_video(item["path"])
+                try:
+                    needs_trim, r_in, r_out = compute_trim_window(item, info["frames"])
+                except ValueError as exc:
+                    print(f"DRY RUN OFFSET FAIL: {exc}", file=sys.stderr)
+                    return 1
+                mode_note = f"trim[{r_in}:{r_out}]" if needs_trim else "1:1 pass-through (no second trim)"
+                print(f"  OFFSET  {item['beat']:10s} -> {mode_note}")
         print(f"DRY RUN OK: would assemble {len(plan)} segment(s) totaling {expected_frames} frames -> {out_name}")
         return 3 if partial else 0
 
+    for tool in ("ffmpeg", "ffprobe"):
+        if shutil.which(tool) is None:
+            print(f"BLOCKED: required tool '{tool}' not found on PATH", file=sys.stderr)
+            return 2
+
+    trim_plan: list[tuple[bool, int, int]] = []
     for item in plan:
         info = probe_video(item["path"])
         if (info["width"], info["height"]) != (WIDTH, HEIGHT):
-            print(f"SEGMENT QC FAIL: {item['beat']} is {info['width']}x{info['height']}", file=sys.stderr)
+            print(f"SEGMENT QC FAIL: {item['beat']} is {info['width']}x{info['height']} (expected 1920x1080)", file=sys.stderr)
             return 1
         if info["fps"] != "24/1":
-            print(f"SEGMENT QC FAIL: {item['beat']} fps is {info['fps']}", file=sys.stderr)
+            print(f"SEGMENT QC FAIL: {item['beat']} fps is {info['fps']} (expected 24/1)", file=sys.stderr)
             return 1
-        if info["frames"] < item["frames"]:
-            print(
-                f"SEGMENT QC FAIL: {item['beat']} has only {info['frames']}f on disk, EDL needs {item['frames']}f",
-                file=sys.stderr,
-            )
+        try:
+            trim_plan.append(compute_trim_window(item, info["frames"]))
+        except ValueError as exc:
+            print(f"SEGMENT OFFSET FAIL: {exc}", file=sys.stderr)
             return 1
 
     out_path = args.out_dir.resolve() / out_name
@@ -238,47 +431,87 @@ def main() -> int:
         return 2
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
+    work_pix_fmt = "yuv422p10le" if out_fmt == "prores" else "yuv420p"
     inputs: list[str] = []
     filters: list[str] = []
     labels: list[str] = []
     beats = [i["beat"] for i in plan]
     end_idx = beats.index("4B") if ("4B" in beats and beats.index("4B") > 0 and not args.no_endcard_fade) else None
 
-    for idx, item in enumerate(plan):
+    for idx, (item, (needs_trim, rel_in, rel_out_excl)) in enumerate(zip(plan, trim_plan)):
         inputs += ["-i", str(item["path"])]
         nf = item["frames"]
-        chain = f"[{idx}:v]trim=start_frame=0:end_frame={nf},setpts=PTS-STARTPTS,fps={FPS},format=yuv420p"
+        ops: list[str] = []
+        if needs_trim:
+            ops.append(f"trim=start_frame={rel_in}:end_frame={rel_out_excl}")
+        ops.append("setpts=PTS-STARTPTS")
+        ops.append(f"fps={FPS}")
+        ops.append(f"format={work_pix_fmt}")
         if end_idx is not None and idx == end_idx - 1 and nf > 6:
             st = (nf - 5) / FPS
-            chain += f",fade=t=out:st={st:.6f}:d={5 / FPS:.6f}"
+            ops.append(f"fade=t=out:st={st:.6f}:d={5 / FPS:.6f}")
         if end_idx is not None and idx == end_idx and nf > 8:
-            # 2-frame black hold + 5-frame fade-in inside 4B's own frame budget so total frames == EDL sum
-            chain += f",fade=t=in:st={2 / FPS:.6f}:d={5 / FPS:.6f}"
-        filters.append(f"{chain}[v{idx}]")
+            ops.append(f"fade=t=in:st={2 / FPS:.6f}:d={5 / FPS:.6f}")
+        filters.append(f"[{idx}:v]{','.join(ops)}[v{idx}]")
         labels.append(f"[v{idx}]")
 
-    filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[vout]")
-    cmd = ["ffmpeg", "-y", "-v", "error", *inputs]
+    if args.grain:
+        gs = max(1, min(args.grain_strength, 20))
+        filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[vcat]")
+        filters.append(f"[vcat]noise=c0s={gs}:c0f=t+u,format={work_pix_fmt}[vout]")
+    else:
+        filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[vout]")
 
+    bt709_flags = [
+        "-color_primaries", "bt709",
+        "-color_trc", "bt709",
+        "-colorspace", "bt709",
+        "-color_range", "tv",
+    ]
+    if out_fmt == "prores":
+        v_enc_flags = [
+            "-c:v", "prores_ks",
+            "-profile:v", "3",
+            "-vendor", "apl0",
+            "-pix_fmt", "yuv422p10le",
+            "-r", str(FPS),
+            *bt709_flags,
+        ]
+        a_enc_flags = ["-c:a", "pcm_s24le", "-ar", "48000", "-ac", "2"]
+    else:
+        v_enc_flags = [
+            "-c:v", "libx264",
+            "-profile:v", "high",
+            "-level:v", "4.1",
+            "-preset", "medium",
+            "-crf", "16",
+            "-pix_fmt", "yuv420p",
+            "-r", str(FPS),
+            *bt709_flags,
+            "-movflags", "+faststart",
+        ]
+        a_enc_flags = ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2"]
+
+    cmd = ["ffmpeg", "-y", "-v", "error", *inputs]
     if args.printmaster_wav:
         wav = args.printmaster_wav.resolve()
         if not wav.is_file():
             print(f"BLOCKED: printmaster WAV not found: {wav}", file=sys.stderr)
             return 2
         audio_idx = len(plan)
-        cmd += ["-i", str(wav)]
         cmd += [
+            "-i", str(wav),
             "-filter_complex", ";".join(filters),
             "-map", "[vout]", "-map", f"{audio_idx}:a:0",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS),
-            "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-ac", "2",
+            *v_enc_flags,
+            *a_enc_flags,
             "-shortest", str(out_path),
         ]
     else:
         cmd += [
             "-filter_complex", ";".join(filters),
             "-map", "[vout]", "-an",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS),
+            *v_enc_flags,
             str(out_path),
         ]
 
@@ -295,6 +528,11 @@ def main() -> int:
         json.dumps(
             {
                 "output": str(out_path),
+                "format": out_fmt,
+                "codec": out_info["codec"],
+                "pix_fmt": out_info["pix_fmt"],
+                "color_space": out_info["color_space"],
+                "unified_35mm_grain": args.grain,
                 "edl": edl_path.name,
                 "partial": partial,
                 "assembled_beats": len(plan),
@@ -302,9 +540,19 @@ def main() -> int:
                 "expected_frames": expected_frames,
                 "fps": out_info["fps"],
                 "audio_streams": out_info["audio_streams"],
-                "note": "Silent engineering cut; pair with 4-stem printmaster before Gate G7 review."
+                "trim_windows": [
+                    {
+                        "beat": it["beat"],
+                        "segment": it["path"].name,
+                        "trimmed_in_assembly": tr[0],
+                        "rel_frame_in": tr[1],
+                        "rel_frame_out_excl": tr[2],
+                    }
+                    for it, tr in zip(plan, trim_plan)
+                ],
+                "note": "Silent engineering cut; pair with STEM_04_FULL_MIX before Gate G7 review."
                 if out_info["audio_streams"] == 0
-                else "Muxed with supplied printmaster WAV; run scripts/qc_final_master.py next.",
+                else "Muxed with supplied STEM_04_FULL_MIX printmaster WAV; run scripts/qc_final_master.py next.",
             },
             indent=2,
         )

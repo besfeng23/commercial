@@ -32,31 +32,31 @@ Before commercial use, obtain and document:
 
 A supplied or purchased stem does not by itself establish all required commercial synchronization rights. Until clearance is documented, use a licensed placeholder or original commissioned music; do not publish the uncleared recording.
 
-## 3. Mix and loudness
+## 3. Canonical 4-Stem Mix and Loudness Profiles
 
-- Treat proposed -15.0 to -14.5 LUFS integrated and -1.0 dBTP as a delivery starting point, not as measured results or a universal platform requirement.
-- Measure integrated loudness and true peak on the final full mix after limiting.
-- Use track automation and side-chain/dynamic ducking to preserve dialogue-free engine detail and music intelligibility.
-- Track fader values in dBFS are not loudness measurements in LUFS.
+- **4 Canonical `48 kHz / 24-bit` Stereo PCM Stems (`0%` raw AI audio, zero VO):** `STEM_01_ENGINES_SFX`, `STEM_02_FOLEY_AMBIENCE`, `STEM_03_MUSIC`, `STEM_04_FULL_MIX` (see [`pipeline/08-audio/audio-production-brief.md`](../pipeline/08-audio/audio-production-brief.md) and active spotting sheets [`tv-hero-30s-720f-sound-spotting.csv`](../pipeline/08-audio/tv-hero-30s-720f-sound-spotting.csv) & [`directors-cut-45s-1080f-sound-spotting.csv`](../pipeline/08-audio/directors-cut-45s-1080f-sound-spotting.csv)).
+- **3 Delivery Loudness Profiles (`scripts/qc_final_master.py` with `-vn`):**
+  - **Broadcast TV (`--profile tv`):** **`-24.0 LKFS ± 1.0`** / **`≤ -2.0 dBTP`**
+  - **EBU Broadcast (`--profile ebu`):** **`-23.0 LUFS ± 0.5`** / **`≤ -1.0 dBTP`**
+  - **Digital / Web (`--profile web`):** **`-14.0 LUFS ± 0.5`** / **`≤ -1.0 dBTP`**
 - Check mono compatibility, left/right perspective translation, phone-speaker intelligibility and headphone balance.
-- Avoid engine SFX that sound like unrelated vehicle models or contradict the visible vehicle.
+- Match engine SFX strictly to the visible car (992 flat-six, Huracán V10, Hilux turbo-diesel).
 
-## 4. Brand transition
+## 4. Brand transition (`4A` pour before `3B` mug)
 
-The transition should be motivated by the story:
+Motivated story progression in the active `30 s` (`720 f`) and `45 s` (`1080 f`) cuts:
 
-Adventure → shortcut → summit → shelter → hammock → warm ube → Euroblend.
+Adventure → shortcut → summit arrival (`3A`: supercars halt steaming & reveal Hilux awning + kettle already dry) → **`4A` hot royal-purple ube pour (+ approved Euro Blend packshot beside mug)** → **`3B` Albert dry in hammock holding that steaming mug** → **`4B` Euro Blend end card**.
 
-The product should feel like a natural part of Albert's outdoor lifestyle, not a separate unrelated advertisement inserted after the car footage.
+## 5. Product and 4-line end-card direction
 
-## 5. Product and end-card direction
+- Preserve a believable royal-purple ube tone; no neon or oversaturated artificial color; hot preparation only (zero ice/cold-cup cues).
+- Stage real approved Euro Blend carton/sachet artwork beside the speckled stoneware mug in Beat `4A` once supplied in `commercial-brand-kit` (never AI-invented).
+- **4-Line Official Vector End-Card Lockup (`Beat 4B` over live moving rain plate):**
+  - **`EURO BLEND`**
+  - **`HOT UBE CRAFT LATTE`** *(PROPOSED category line — pending Mark's **HS-5** approval)*
+  - **`The art of ube.`**
+  - **`drinkeuroblend.com`**
+- Verify typography inside SMPTE `80%` title-safe / `90%` action-safe overlays and at `360 px` mobile width (`qc_final_master.py --proofs-dir`).
 
-- Preserve a believable royal-purple ube tone; no neon or oversaturated artificial color.
-- Show credible liquid behavior, pour rate, steam and foam.
-- Keep the speckled mug and preparation details consistent within the pour shot.
-- End-card lockup: **EURO BLEND** / *The art of ube.* / **drinkeuroblend.com**.
-- Confirm official logo/wordmark files and URL spelling before final export.
-- Keep typography sharp at 1920×1080 and legible on a mobile screen.
-- No unapproved claims, prices, certifications or product benefits.
-
-**Current status:** Sound direction documented. Music clearance, final mix measurements, product master and end-card asset remain open gates.
+**Current status:** Sound cue sheets spotted for `30 s` (`720 f`) and `45 s` (`1080 f`). Music clearance (**HS-6**), final 4-stem mix measurements, brand-kit vector/packshot artwork, and **HS-5** category-line approval remain open owner gates.
