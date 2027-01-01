@@ -64,6 +64,7 @@ REJECTED_LEGACY_SEGMENTS = {
     "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
     "cutA_10_beat3B-v3_132f_1080p24.mp4",
     "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
+    "cutA_12_beat4B-endcard_72f_1080p24.mp4",
 }
 
 # Beats that must fail closed unless backed by a native 1:1 .conform.json sidecar (zero retiming / zero freeze).
