@@ -35,7 +35,8 @@ from pathlib import Path
 FPS = 24
 WIDTH, HEIGHT = 1920, 1080
 
-# Active broadcast-candidate segment map (quarantined beat2A-fallback intentionally excluded).
+# Active broadcast-candidate segment map (quarantined beat2A-fallback, retimed/PIL-blurred 3B,
+# and frozen 4B end card intentionally excluded; 3B_v3 and 4B fail closed without native 1:1 .conform.json).
 DEFAULT_SEGMENT_MAP = {
     "0A": "cutA_01_beat0A-launch_graded_84f_1080p24.mp4",
     "0_v13": "cutA_02_beat0-v13_graded_108f_1080p24.mp4",
@@ -46,21 +47,28 @@ DEFAULT_SEGMENT_MAP = {
     "2C-cab-A": "cutA_08a_beat2C-cab-A_graded_60f_1080p24.mp4",
     "2C-cab-B": "cutA_08b_beat2C-cab-B_graded_70f_1080p24.mp4",
     "3A_v1": "cutA_09_beat3A-summit_graded_120f_1080p24.mp4",
-    "3B_v3": "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
     "4A_v2": "cutA_11_beat4A-v2_graded_110f_1080p24.mp4",
-    "4B": "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
 }
 
-# Known parent source_frame_in offsets for the existing Mission 03-05 finished_v2 working segments.
+# Known parent source_frame_in offsets for valid 1:1 Mission 03-05 finished_v2 working segments.
 SEGMENT_BASE_SOURCE_IN = {
     "cutA_03_beat0B-fork_graded_72f_1080p24.mp4": 72,
     "cutA_04_beat1-v10_graded_115f_1080p24.mp4": 48,
     "cutA_06_beat2B-v3_graded_77f_1080p24.mp4": 60,
     "cutA_07_beat2C-ext_graded_77f_1080p24.mp4": 88,
-    "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4": 0,
     "cutA_11_beat4A-v2_graded_110f_1080p24.mp4": 60,
-    "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4": 210,
 }
+
+# Legacy retimed/PIL-blurred 3B (1.10x 120f->132f) and frozen 4B (tpad/loop) files banned from assembly.
+REJECTED_LEGACY_SEGMENTS = {
+    "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
+    "cutA_10_beat3B-v3_132f_1080p24.mp4",
+    "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
+    "cutA_12_beat4B-endcard_72f_1080p24.mp4",
+}
+
+# Beats that must fail closed unless backed by a native 1:1 .conform.json sidecar (zero retiming / zero freeze).
+NATIVE_SIDECAR_REQUIRED_NORM_BEATS = {"3b", "3bv3", "4b"}
 
 QUARANTINED_SOURCES = {
     "7Cs6X.mp4",
@@ -155,20 +163,93 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
+def requires_native_conform_sidecar(beat_id: str) -> bool:
+    norm = normalize_beat_token(beat_id)
+    base = re.sub(r"v\d+$", "", norm)
+    return norm in NATIVE_SIDECAR_REQUIRED_NORM_BEATS or base in NATIVE_SIDECAR_REQUIRED_NORM_BEATS
+
+
+def load_conform_sidecar(seg_path: Path) -> dict | None:
+    for candidate in (
+        seg_path.with_suffix(seg_path.suffix + ".conform.json"),
+        seg_path.with_suffix(".conform.json"),
+    ):
+        if candidate.is_file():
+            try:
+                meta = json.loads(candidate.read_text())
+                if isinstance(meta, dict):
+                    return meta
+            except json.JSONDecodeError:
+                return None
+    return None
+
+
+def validate_native_1to1_sidecar(
+    beat_id: str, seg_path: Path, actual_frames: int | None = None
+) -> tuple[bool, str]:
+    if seg_path.name in REJECTED_LEGACY_SEGMENTS:
+        return (
+            False,
+            f"Beat {beat_id}: legacy retimed/frozen segment '{seg_path.name}' is banned; "
+            "conform a native 1:1 segment via scripts/conform_beat.py",
+        )
+    meta = load_conform_sidecar(seg_path)
+    if meta is None:
+        return (
+            False,
+            f"Beat {beat_id}: segment '{seg_path.name}' lacks a required .conform.json sidecar "
+            "(3B_v3 and 4B fail closed without native 1:1 .conform.json)",
+        )
+    try:
+        frames_val = int(meta["frames"])
+        src_extracted = int(meta["source_frames_extracted"])
+        src_in_val = int(meta["source_frame_in"])
+        src_out_val = int(meta["source_frame_out"])
+    except (KeyError, TypeError, ValueError) as exc:
+        return (
+            False,
+            f"Beat {beat_id}: segment '{seg_path.name}' .conform.json missing required 1:1 frame fields ({exc})",
+        )
+    if frames_val <= 0 or src_extracted != frames_val or (src_out_val - src_in_val + 1) != frames_val:
+        return (
+            False,
+            f"Beat {beat_id}: segment '{seg_path.name}' is NOT native 1:1 "
+            f"(frames={frames_val}, source_frames_extracted={src_extracted}, source_window={src_in_val}..{src_out_val}); "
+            "retimed 3B must never be sub-trimmed or assembled with 1:1 EDL offsets",
+        )
+    if meta.get("frame_blending_used") is not False or meta.get("tpad_clone_used") is not False:
+        return (
+            False,
+            f"Beat {beat_id}: segment '{seg_path.name}' .conform.json failed "
+            "frame_blending_used=false / tpad_clone_used=false check",
+        )
+    if actual_frames is not None and actual_frames != frames_val:
+        return (
+            False,
+            f"Beat {beat_id}: segment '{seg_path.name}' decoded frames ({actual_frames}) "
+            f"!= .conform.json frames ({frames_val})",
+        )
+    return True, ""
+
+
 def resolve_segment(beat_id: str, selected_source: str, seg_dir: Path, target_frames: int) -> Path | None:
     if not seg_dir.is_dir():
         return None
+    banned_names = QUARANTINED_SOURCES | REJECTED_LEGACY_SEGMENTS
+    need_sidecar = requires_native_conform_sidecar(beat_id)
+
     # 0. Direct filename match inside seg_dir (supports assembling directly from 1080p24 source clips)
     src_candidate = seg_dir / Path(selected_source).name
     if selected_source and not selected_source.startswith("PENDING") and src_candidate.is_file():
-        if src_candidate.name not in QUARANTINED_SOURCES:
-            return src_candidate
+        if src_candidate.name not in banned_names:
+            if (not need_sidecar) or (load_conform_sidecar(src_candidate) is not None):
+                return src_candidate
 
     norm_beat = normalize_beat_token(beat_id)
     norm_base = re.sub(r"v\d+$", "", norm_beat)
     media_files = sorted(
         p for p in seg_dir.iterdir()
-        if p.is_file() and p.suffix.lower() in {".mov", ".mp4"} and p.name not in QUARANTINED_SOURCES
+        if p.is_file() and p.suffix.lower() in {".mov", ".mp4"} and p.name not in banned_names
     )
 
     def matches_beat(stem: str) -> bool:
@@ -184,41 +265,41 @@ def resolve_segment(beat_id: str, selected_source: str, seg_dir: Path, target_fr
             return True
         return f"beat{norm_beat}" in re.sub(r"[^a-z0-9]+", "", low)
 
-    # 1. Exact frame-count conformed segment (.mov preferred over .mp4 when both exist)
+    def sort_key(p: Path) -> tuple[int, int, str]:
+        has_sc = 0 if (not need_sidecar or load_conform_sidecar(p) is not None) else 1
+        is_mov = 0 if p.suffix.lower() == ".mov" else 1
+        return (has_sc, is_mov, p.name)
+
+    # 1. Exact frame-count conformed segment (.mov and .conform.json preferred when multiple exist)
     exact = [
         p for p in media_files
         if matches_beat(p.stem) and re.search(rf"(?:^|[_-]){target_frames}f(?:[_-]|$)", p.stem.lower())
     ]
     if exact:
-        exact.sort(key=lambda p: (0 if p.suffix.lower() == ".mov" else 1, p.name))
+        exact.sort(key=sort_key)
         return exact[0]
 
     # 2. Explicit DEFAULT_SEGMENT_MAP entry
     mapped = DEFAULT_SEGMENT_MAP.get(beat_id)
-    if mapped and (seg_dir / mapped).is_file():
+    if mapped and mapped not in banned_names and (seg_dir / mapped).is_file():
         return seg_dir / mapped
 
     # 3. Any matching 1080p24 segment (longer working conform to sub-trim by EDL source_frame_in/out)
     broader = [p for p in media_files if matches_beat(p.stem)]
     if broader:
-        broader.sort(key=lambda p: (0 if p.suffix.lower() == ".mov" else 1, p.name))
+        broader.sort(key=sort_key)
         return broader[0]
     return None
 
 
 def load_segment_base_in(seg_path: Path) -> tuple[int | None, bool]:
     """Returns (recorded_source_frame_in, has_explicit_sidecar)."""
-    for candidate in (
-        seg_path.with_suffix(seg_path.suffix + ".conform.json"),
-        seg_path.with_suffix(".conform.json"),
-    ):
-        if candidate.is_file():
-            try:
-                meta = json.loads(candidate.read_text())
-                if "source_frame_in" in meta and meta["source_frame_in"] is not None:
-                    return int(meta["source_frame_in"]), True
-            except (json.JSONDecodeError, ValueError):
-                pass
+    meta = load_conform_sidecar(seg_path)
+    if meta is not None and "source_frame_in" in meta and meta["source_frame_in"] is not None:
+        try:
+            return int(meta["source_frame_in"]), True
+        except ValueError:
+            pass
     if seg_path.name in SEGMENT_BASE_SOURCE_IN:
         return SEGMENT_BASE_SOURCE_IN[seg_path.name], True
     return None, False
@@ -316,6 +397,7 @@ def main() -> int:
     plan: list[dict] = []
     missing: list[tuple[str, int, str]] = []
     quarantine_hits: list[str] = []
+    fail_closed_errors: list[str] = []
 
     for r in rows:
         beat = r["beat_id"]
@@ -336,10 +418,21 @@ def main() -> int:
 
         seg = resolve_segment(beat, src_val, seg_dir, frames)
         if seg is None or not seg.is_file():
-            missing.append((beat, frames, f"segment not found in {seg_dir}"))
+            if requires_native_conform_sidecar(beat):
+                fail_closed_errors.append(
+                    f"Beat {beat} ({frames}f): missing required native 1:1 .conform.json-backed conform segment "
+                    f"in {seg_dir} (legacy retimed 3B and frozen 4B segments are rejected)"
+                )
+            else:
+                missing.append((beat, frames, f"segment not found in {seg_dir}"))
             continue
         if seg.name in QUARANTINED_SOURCES:
             quarantine_hits.append(f"{beat}: resolved segment '{seg.name}' is quarantined")
+        if requires_native_conform_sidecar(beat):
+            ok_sc, sc_err = validate_native_1to1_sidecar(beat, seg)
+            if not ok_sc:
+                fail_closed_errors.append(sc_err)
+                continue
         plan.append({
             "beat": beat,
             "frames": frames,
@@ -363,6 +456,16 @@ def main() -> int:
         print(f"  MISSING {beat:10s} {frames:4d}f ({reason})")
     for q in quarantine_hits:
         print(f"  WARN [QUARANTINED] {q}", file=sys.stderr)
+    for fc_err in fail_closed_errors:
+        print(f"  ERROR [FAIL-CLOSED] {fc_err}", file=sys.stderr)
+
+    if fail_closed_errors:
+        print(
+            "BLOCKED [FAIL-CLOSED]: 3B_v3 and 4B require native 1:1 .conform.json-backed segments; "
+            "retimed 3B and frozen 4B files are banned.",
+            file=sys.stderr,
+        )
+        return 1
 
     if quarantine_hits and not args.allow_quarantined_rough:
         print(
@@ -395,6 +498,11 @@ def main() -> int:
         if shutil.which("ffprobe"):
             for item in plan:
                 info = probe_video(item["path"])
+                if requires_native_conform_sidecar(item["beat"]):
+                    ok_sc, sc_err = validate_native_1to1_sidecar(item["beat"], item["path"], actual_frames=info["frames"])
+                    if not ok_sc:
+                        print(f"DRY RUN FAIL-CLOSED: {sc_err}", file=sys.stderr)
+                        return 1
                 try:
                     needs_trim, r_in, r_out = compute_trim_window(item, info["frames"])
                 except ValueError as exc:
@@ -419,6 +527,11 @@ def main() -> int:
         if info["fps"] != "24/1":
             print(f"SEGMENT QC FAIL: {item['beat']} fps is {info['fps']} (expected 24/1)", file=sys.stderr)
             return 1
+        if requires_native_conform_sidecar(item["beat"]):
+            ok_sc, sc_err = validate_native_1to1_sidecar(item["beat"], item["path"], actual_frames=info["frames"])
+            if not ok_sc:
+                print(f"SEGMENT FAIL-CLOSED: {sc_err}", file=sys.stderr)
+                return 1
         try:
             trim_plan.append(compute_trim_window(item, info["frames"]))
         except ValueError as exc:

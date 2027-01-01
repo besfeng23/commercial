@@ -291,9 +291,14 @@ def main() -> int:
         failures.append(f"Container duration {dur:.4f}s drifts >50ms from {edl_frames / 24.0:.4f}s")
 
     # Codec & 10-bit / BT.709 checks
-    if args.require_prores or (is_release_master and args.profile in {"tv", "ebu"} and is_mov):
-        if v_codec != "prores" or pix_fmt != "yuv422p10le":
-            failures.append(f"Broadcast ProRes check failed: codec={v_codec} pix_fmt={pix_fmt} (expected prores yuv422p10le)")
+    must_be_prores = args.require_prores or (is_release_master and args.profile in {"tv", "ebu"})
+    if must_be_prores:
+        if (not is_mov) or v_codec != "prores" or pix_fmt != "yuv422p10le":
+            failures.append(
+                f"Broadcast ProRes 422 HQ .mov check failed for profile '{args.profile}': "
+                f"container='{vid_path.suffix.lower()}' codec={v_codec} pix_fmt={pix_fmt} "
+                "(expected .mov prores yuv422p10le)"
+            )
     elif is_mov:
         if v_codec != "prores" or pix_fmt != "yuv422p10le":
             failures.append(f"MOV master codec={v_codec} pix_fmt={pix_fmt} (expected 10-bit prores yuv422p10le)")
@@ -345,9 +350,9 @@ def main() -> int:
         ch = int(aud_s.get("channels") or 0)
         if sr != 48000 or ch != 2:
             failures.append(f"Audio stream is {sr}Hz {ch}ch (expected 48000Hz 2ch stereo)")
-        if is_mov and a_codec != "pcm_s24le":
+        if (must_be_prores or is_mov) and a_codec != "pcm_s24le":
             failures.append(f"ProRes MOV audio codec is '{a_codec}' (expected 24-bit PCM pcm_s24le)")
-        elif (not is_mov) and a_codec != "aac":
+        elif (not must_be_prores) and (not is_mov) and a_codec != "aac":
             warnings.append(f"MP4 audio codec is '{a_codec}' (expected 320k AAC)")
         loudness = measure_loudness(vid_path)
         i_lufs = loudness["integrated_lufs"]
