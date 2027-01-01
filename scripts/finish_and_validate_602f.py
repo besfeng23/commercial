@@ -18,7 +18,12 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from PIL import Image, ImageFilter
+
+try:
+    from PIL import Image, ImageFilter
+except ImportError:
+    Image = None  # type: ignore[assignment]
+    ImageFilter = None  # type: ignore[assignment]
 
 REPO = Path(__file__).resolve().parent.parent
 FIN_DIR = REPO / "pipeline" / "07-timeline-assets" / "finished_v2"
@@ -399,6 +404,8 @@ def parse_args() -> argparse.Namespace:
 
 def preflight() -> list[str]:
     problems = []
+    if Image is None:
+        problems.append("required Python package not installed: Pillow (PIL)")
     for tool in ("ffmpeg", "ffprobe"):
         if shutil.which(tool) is None:
             problems.append(f"required tool not found on PATH: {tool}")

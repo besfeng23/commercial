@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "active_vault": "Supabase Private Storage (6 private buckets via scripts/sync_supabase_assets.py)",
+  "backup_mirror": {
+    "provider": "Google Drive (owner-only private mirror)",
+    "folder_name": "Euroblend Commercial - Media Vault (private)",
+    "root_folder_id": "1nqnn5jxLl9NfnV6FpoPJeprsdR1qwPxk"
+  },
+  "total_files": 39,
+  "total_bytes": 86857742,
+  "assets": [
+    {
+      "relative_path": "pipeline/02-approved-references/1857.jpg",
+      "filename": "1857.jpg",
+      "size_bytes": 137590,
+      "sha256": "fee89d2df9b34c329380ba85649aab98e55773951efb54023dc389041966052f",
+      "active_supabase_bucket": "commercial-refs-private",
+      "backup_drive_file_id": "142E-qGP3mZa4llqB9Fv0nM1f_vti15Lj",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/02-approved-references/1862.jpg",
+      "filename": "1862.jpg",
+      "size_bytes": 131626,
+      "sha256": "f4a7e5a7227293724b9251ca6697c045d3b81414fc796a3ea6741a53e824f9ec",
+      "active_supabase_bucket": "commercial-refs-private",
+      "backup_drive_file_id": "1ihCsrJgwjcn9MX6BVhUiyg_AS6xlXu5C",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/02-approved-references/2455.png",
+      "filename": "2455.png",
+      "size_bytes": 1012046,
+      "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9",
+      "active_supabase_bucket": "commercial-refs-private",
+      "backup_drive_file_id": "1CZZLkJu1IXUE_96e0YxbwLsUlBM4lcXv",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/02-approved-references/2456.png",
+      "filename": "2456.png",
+      "size_bytes": 1012046,
+      "sha256": "75a311b46c4a798217791e526beb85093d7fc573e27e8e8b8b45041f1f1c84e9",
+      "active_supabase_bucket": "commercial-refs-private",
+      "backup_drive_file_id": "1zCuA9zemltEudenVnNVsov_kvxG7x5hs",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/02-approved-references/2456_highres_c2f0bb6.png",
+      "filename": "2456_highres_c2f0bb6.png",
+      "size_bytes": 2688569,
+      "sha256": "d288a93b39ad35443cdd132f74217af930e53d6511151ef882a6a8c84bc7f8c4",
+      "active_supabase_bucket": "commercial-refs-private",
+      "backup_drive_file_id": "1SO-tnEUVftXvEB9lfAXHbXfTX6ZRv-w2",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/03-ai-generated-footage/0B_fork-split_omni-1.2-flash_v01.mp4",
+      "filename": "0B_fork-split_omni-1.2-flash_v01.mp4",
+      "size_bytes": 12866233,
+      "sha256": "30dfd4f10e1e2b3ad65c7a76d38ff54b3c57728d1b7180b4f6275172ddbcdd82",
+      "active_supabase_bucket": "commercial-raw-ai-takes",
+      "backup_drive_file_id": "1LS7l8fYU4EPp8x4BSIu5xrFgYlKNqR4H",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/03-ai-generated-footage/2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4",
+      "filename": "2C-ext_hilux-stone-attack_omni-1.2-flash_v01.mp4",
+      "size_bytes": 11679959,
+      "sha256": "1b78094ab252e85c2d7ff5aee309feadb66c7afa767a19ef1c6ab5d1aa672f94",
+      "active_supabase_bucket": "commercial-raw-ai-takes",
+      "backup_drive_file_id": "1N7YJFeQxsDO25m9y7L5Agtb-TNdfNa0F",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_03_beat0B-fork_graded_72f_1080p24.mp4",
+      "filename": "cutA_03_beat0B-fork_graded_72f_1080p24.mp4",
+      "size_bytes": 6538325,
+      "sha256": "52dd6c0e6b8a146083130205f9b0b8012c055af8d74c55da92019d6dae10970f",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "1QdLSO7KJt6BfIyuenk49MMGV8dYqceM2",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_04_beat1-v10_graded_115f_1080p24.mp4",
+      "filename": "cutA_04_beat1-v10_graded_115f_1080p24.mp4",
+      "size_bytes": 6441706,
+      "sha256": "cd62f0ba6f64da4ce9a6bc392c249d1736d567e6606e4e78c040109c383db8a2",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "1Ylju0Zw9UhhC6iQ4RPnnQWKGfTimMb1y",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_05_beat2A-fallback_graded_96f_1080p24.mp4",
+      "filename": "cutA_05_beat2A-fallback_graded_96f_1080p24.mp4",
+      "size_bytes": 5030626,
+      "sha256": "75cce8fcdbf303c32d9690b6954fa4e6523845e7f6db383a397f4962565a496b",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1Ac8vSJOn2PjHpP2RlbKOUMt6M0XITbYx",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_06_beat2B-v3_graded_77f_1080p24.mp4",
+      "filename": "cutA_06_beat2B-v3_graded_77f_1080p24.mp4",
+      "size_bytes": 3706772,
+      "sha256": "47a5ea1a2419473fd82085e1941fbc24a8bb7f01376a50148e2bfacdb9dae59b",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "11FVbkxec6jRQ3X9RhiojqxDf74pXdhC1",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_07_beat2C-ext_graded_77f_1080p24.mp4",
+      "filename": "cutA_07_beat2C-ext_graded_77f_1080p24.mp4",
+      "size_bytes": 5991453,
+      "sha256": "bc2253f6c3d90549eaeaf77f5f504ae390bb3fcc3737f3e367f56dd7b74cb32a",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "1KjHuPqrSw1-o4ZPqpdVRpG1z7uQ50qDC",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
+      "filename": "cutA_10_beat3B-v3_decal-cleaned_graded_132f_1080p24.mp4",
+      "size_bytes": 6937238,
+      "sha256": "f105b5be0af951c2da04d0318f0a5c5431123047a5d34e533254595a9b208b08",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "1-4gJ-tN_ciIG3rEokEzmVgGydM7HBEER",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_11_beat4A-v2_graded_110f_1080p24.mp4",
+      "filename": "cutA_11_beat4A-v2_graded_110f_1080p24.mp4",
+      "size_bytes": 4909775,
+      "sha256": "8a4fe7938d0824e0049c82a17b0a8b6c6aac8641308bf7e85eeab04c512848c9",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "1yfi60uBJePSYTF4e8Z9EKZpC3NiOK-he",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/07-timeline-assets/finished_v2/cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
+      "filename": "cutA_12_beat4B-endcard_graded_72f_1080p24.mp4",
+      "size_bytes": 2508383,
+      "sha256": "4e019625d9000158c2517214a1c8b730c008dc4f78663da0255dafa783f4b78a",
+      "active_supabase_bucket": "commercial-finished-1080p24",
+      "backup_drive_file_id": "13EIvbqO4urXxRRceYuQlmN0FI8_mtYuZ",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_0B_fork_48k24b.wav",
+      "filename": "guide_0B_fork_48k24b.wav",
+      "size_bytes": 864102,
+      "sha256": "18e5cd776a07a24528e807b9f2b058526fa28feb82992acb9a0b0108b27bc024",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1ul-pZfEcyG3Jx4ZxhXJvnr3N8AyusCHl",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_1_v10_48k24b.wav",
+      "filename": "guide_1_v10_48k24b.wav",
+      "size_bytes": 1380102,
+      "sha256": "a3fee3cb09296f4021960ac96534f2a6ffebdce2d0c3e6b90757b9d8817459b9",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1WhgzABBn2Ur7IFf3cIq3qjvIbXhjP0zw",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_2A_v2_fallback_48k24b.wav",
+      "filename": "guide_2A_v2_fallback_48k24b.wav",
+      "size_bytes": 1152230,
+      "sha256": "4960e1073445e0e5438445435f4a5cd1a034c9fa31e58e5fa8e55df4a34d511b",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1iBkXf_pplId8ph_WhdXtS-HCHCM7GKCo",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_2B_v3_48k24b.wav",
+      "filename": "guide_2B_v3_48k24b.wav",
+      "size_bytes": 924102,
+      "sha256": "2d9219f86b3511bb20066acc1fb86f40517251ef77d7ff3ae0bdcae43ef62988",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1zHUVV874g4D2Rc9XdGlvN9VxzBPsHh9-",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_2C_ext_48k24b.wav",
+      "filename": "guide_2C_ext_48k24b.wav",
+      "size_bytes": 924102,
+      "sha256": "3e07d552a9fb63080f3f2de989ff63851e590cdfea0606269a15c41e694f531a",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1zqniwmEgtwq9mKkLLE9hMF-gyLsAYTiD",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_3B_v3_cleaned_48k24b.wav",
+      "filename": "guide_3B_v3_cleaned_48k24b.wav",
+      "size_bytes": 1584102,
+      "sha256": "ef08084c751a4e51a1aee093799347abef71cff329bd51770f22aee6852c3460",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1RXnx3ZQWxM9rGZ_8nY_1CKqF4XqUWrze",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_4A_v2_48k24b.wav",
+      "filename": "guide_4A_v2_48k24b.wav",
+      "size_bytes": 1320102,
+      "sha256": "786140ce088ff4fc8fcb7c8d007796785ec2b8aff1b8c6fb3eb7e9079cecb021",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1FWgGnJFZYz2QGLaNmA9zJXjJVel1seCc",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/08-audio/stems_48k24b/guide_4B_endcard_48k24b.wav",
+      "filename": "guide_4B_endcard_48k24b.wav",
+      "size_bytes": 864102,
+      "sha256": "42001b7585f2c9131be34daa810fb3863d4730808dd4b2f37516d5e615481a17",
+      "active_supabase_bucket": "commercial-audio-stems",
+      "backup_drive_file_id": "1_Px-HePlLXzWW_67Rx1OwnOkfhHqinTm",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_0B_fork-split_omni-1.2-flash_v01_4x4.jpg",
+      "filename": "cs_0B_fork-split_omni-1.2-flash_v01_4x4.jpg",
+      "size_bytes": 590624,
+      "sha256": "732b869180634be5d476e228de0527376dc3dfbe6c8cf2509410b6c958c5c590",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1a_-sVfMTuwy-Djx1xdO08V5YWYwaDOV-",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_2C-ext_hilux-stone-attack_omni-1.2-flash_v01_4x4.jpg",
+      "filename": "cs_2C-ext_hilux-stone-attack_omni-1.2-flash_v01_4x4.jpg",
+      "size_bytes": 651185,
+      "sha256": "627544c88ecb25bd5c08df1172dfa81268c72a071d5700b287f25dd0ecbdb78d",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "10cSCsHXQHxlU5u5XvDJlaBlzWmsc5-r2",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_7Cs6X.jpg",
+      "filename": "cs_7Cs6X.jpg",
+      "size_bytes": 351680,
+      "sha256": "c10d81e00d2eda014146438b7e51df6a8bd3059a8777977c6d60a36a7990ffd0",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1LW46RMzJmHPfirnYvPUkkAyc6FVbAHz6",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_9Tv0D.jpg",
+      "filename": "cs_9Tv0D.jpg",
+      "size_bytes": 341928,
+      "sha256": "a387d304e9361bd39af4ed7019366ffb2a852a9847be29a965eba3ecc98f1320",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "15vgWmimoxFAiKhQX-j5CjWLoBzkM0ncC",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_Uo0vI.jpg",
+      "filename": "cs_Uo0vI.jpg",
+      "size_bytes": 270588,
+      "sha256": "de4735ed1c4a0554133e489a84794f45690a3c65b1d273336752f9d4bd3e7c00",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1uv6Bb6XuAdTVg-eHDsvUxS2sjq6vTeTX",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_all_13_stills.jpg",
+      "filename": "cs_all_13_stills.jpg",
+      "size_bytes": 465531,
+      "sha256": "9cad5406c738cfa0fc9e5acea7bc2e612614a49f6c228b34fa243d0927f8b4a2",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1i20HQyutuNQghXdmUe_-pQPRxPO_dJkC",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_beat3-rear.jpg",
+      "filename": "cs_beat3-rear.jpg",
+      "size_bytes": 313880,
+      "sha256": "8524a951fafccba921fe6ce4152d169791d0c9ed9435c8d8d308e2a9b7f51ea9",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1rThk65YrZheUdZnHY0HK2QQyjWNBaOm5",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_beat4-pour_2.jpg",
+      "filename": "cs_beat4-pour_2.jpg",
+      "size_bytes": 327895,
+      "sha256": "11e5b9f34cd679d88a5e76aca53af3c854b1b29fd80ef47f2c2535448d65818c",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1L75XVSw-50KPQlzsIOjhNv-uL4RwJAFC",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_beat5b-hammock-v2.jpg",
+      "filename": "cs_beat5b-hammock-v2.jpg",
+      "size_bytes": 406275,
+      "sha256": "b10ae34507febc42639ce91519a4e84ec8a4b33d3c221a36861543f0fc96460a",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1N2lywTfJGseBxjBUVgRFITN0HSaimC0e",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_beat5b-hammock-v3.jpg",
+      "filename": "cs_beat5b-hammock-v3.jpg",
+      "size_bytes": 384116,
+      "sha256": "1af38d22927374cda0cad02bb6f2cc00a8475d7797ffb272b79da74f62544d72",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1fgwzwNQycadaT1cEFRA49uFj2EMYYtAK",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_beat5b-hammock.jpg",
+      "filename": "cs_beat5b-hammock.jpg",
+      "size_bytes": 407123,
+      "sha256": "ab0e7958c8541c6d8abdf628890e9b675b7c78632a32c18a04f29ba16ad39fa5",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1VlSkFGwV2g-yVdQ5LOSIphogikPe564X",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_huracan-cockpit.jpg",
+      "filename": "cs_huracan-cockpit.jpg",
+      "size_bytes": 447809,
+      "sha256": "5bf76cb1bae0efef7b476de7272405e502bbc0da9b605ddea562c4f7afa2f6aa",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1p0oTEOLN7eu4XgPu5RlPUOfzfhuf85j_",
+      "quarantined_from_active_sync": false
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_huracan-cockpit_1.jpg",
+      "filename": "cs_huracan-cockpit_1.jpg",
+      "size_bytes": 447809,
+      "sha256": "5bf76cb1bae0efef7b476de7272405e502bbc0da9b605ddea562c4f7afa2f6aa",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1bX5xTjGnGIDYWbXBvoSk6OAyEocXu98c",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_m9p72.jpg",
+      "filename": "cs_m9p72.jpg",
+      "size_bytes": 229190,
+      "sha256": "50a3a81890e3eba68e2bfdb79eb362b43de59672da7c0892fb143e6d0a8f8ed5",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1hNoznvtfi3hPhKuY6Bxckyj_j2-Bl0p4",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_oZPcu.jpg",
+      "filename": "cs_oZPcu.jpg",
+      "size_bytes": 347321,
+      "sha256": "54fe6a8fbf421b0b706a9e5fcb4519802ddccd74140a7e5df82af23da4197078",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "1bmqp_0yYz70AZ_qhC8NutwWkaSzmYdiX",
+      "quarantined_from_active_sync": true
+    },
+    {
+      "relative_path": "pipeline/04-contact-sheets/cs_rear-lock.jpg",
+      "filename": "cs_rear-lock.jpg",
+      "size_bytes": 269497,
+      "sha256": "be537999b0603d80e7729a49f7288a357e244b9376918ea3e8ac89a923c4dd51",
+      "active_supabase_bucket": null,
+      "backup_drive_file_id": "10262yBR6zFzeWB2__BEdntfasz94Qgq0",
+      "quarantined_from_active_sync": false
+    }
+  ]
+}

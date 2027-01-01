@@ -11,7 +11,7 @@
 
 | Beat | Timeline (`24fps`) | Frames / Dur | Authoritative Status | Repository Evidence & Action |
 |---|---|---:|---|---|
-| **`0 v13`** | `f84–f191` (`03.500–08.000s`) | `108f` (`4.5000s`) | **LOCKED** | Owner locked `Beat 0 v13` aerial wet-canyon chase. **Exact binary is not yet present/verified in repository** (`m9p72.mp4` is `736×416` treeless moorland with a prohibited white `EIVE` plate on the Huracán and must NOT be claimed as `v13`). **Action:** Ingest exact locked `v13` master file into `pipeline/01-original-footage/`, verify hash, trim/conform 108 frames. **Do NOT regenerate.** |
+| **`0 v13`** | `f84–f191` (`03.500–08.000s`) | `108f` (`4.5000s`) | **LOCKED** | Owner locked `Beat 0 v13` aerial wet-canyon chase. **Exact binary is not yet present/verified in repository** (`m9p72.mp4` is `736×416` treeless moorland with a prohibited white `EIVE` plate on the Huracán and must NOT be claimed as `v13`). **Action:** Ingest exact locked `v13` master file into `pipeline/02-approved-references/` (`commercial-refs-private`) via `scripts/intake_verify_asset.py v13`, verify hash, trim/conform 108 frames. **Do NOT regenerate.** |
 
 ---
 

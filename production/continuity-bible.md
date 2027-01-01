@@ -40,36 +40,33 @@ For two-car moving road shots, the Porsche and Huracán are the paired lead vehi
 ## Albert character continuity
 
 - Albert is the recognizable real person shown in the owner's candid outdoor selfie near the overlanding setup. That image is the primary identity anchor for any future Albert-led generation.
-- The secondary identity reference is `1862.jpg`, a candid outdoor photograph (stored rotated 90° counter-clockwise; orient before upload). Use it for facial cross-angle only; its bright orange jacket is not the commercial wardrobe. This replaces the earlier description of a social-media advertisement screenshot.
+- The secondary identity reference is `1862.jpg`, a candid outdoor photograph (stored rotated 90° counter-clockwise; generate gitignored upright derivative `1862_upright.jpg` before upload). Use it for facial cross-angle only; its bright orange jacket is not the commercial wardrobe. This replaces the earlier description of a social-media advertisement screenshot.
 - Preserve Albert's recognizable facial structure, complexion, age presentation, hair and natural smile. Do not de-age, beautify, reshape or replace him with a generic lookalike.
 - Actual selected footage takes precedence over generated interpretations for expression, wardrobe, posture, watch, driving position and gestures.
 - Keep wardrobe consistent within continuous scenes. Do not impose a wardrobe based solely on a still reference if actual footage shows otherwise.
 - Preserve a watch only where verified source footage shows it; do not invent or move it between wrists.
 - Do not manufacture a nod, smile, sip or hand gesture. Retain only what is present in the selected take or explicitly directed and approved.
-- Albert's role is the Hilux driver / overlanding protagonist. Do not assign him to Porsche or Huracán cockpit scenes without source evidence.
-- The reference photographs `1857.jpg` and `1862.jpg` are staged locally in `pipeline/02-approved-references/` and excluded from git; do not redistribute them without a separate asset-inclusion decision. Gate 1 (`CHIEF_OF_STAFF.md` §6.1) applies.
+- Albert's role is the Hilux driver / overlanding protagonist (`2C-cab-A` face hold mechanically capped at `≤ 60 f` / `2.50 s` + `2C-cab-B` hands/stereo cutaway). Do not assign him to Porsche or Huracán cockpit scenes without source evidence.
+- The reference photographs `1857.jpg`, `1862.jpg`, and `1862_upright.jpg` are staged locally in `pipeline/02-approved-references/` (gitignored), synced via active private Supabase bucket `commercial-refs-private` (`TOOL_ROLES.md` §3), and cold-mirrored in private Google Drive (`pipeline/ASSET_LOCATIONS.md`). Gate G1 / **HS-4** (`CHIEF_OF_STAFF.md` §3.2) applies.
 
 See [Albert character continuity](albert-character-continuity.md) for the full identity hierarchy and performance checklist.
 
 ## Locked and approved sequence decisions
 
 ### Beat 0 v13 — locked source footage
-**Status: LOCKED.** Preserve the exact source footage. Do not regenerate, replace or silently reinterpret it.
+**Status: LOCKED CREATIVE SOURCE (`HARD_BLOCKED` pending master file ingest).** Preserve the exact source footage (`owner_locked = false` in ledger until the missing MP4 is ingested into `commercial-refs-private` and SHA-verified). Do not regenerate, replace or silently reinterpret it.
 
-Cut A places the 0A staging hold before the existing v13 aerial chase, then proceeds to the 0B fork. This is a proposed editorial placement of the unchanged locked source, not authorization to alter its contents. If the approved edit timeline requires v13 to remain literally first, reconcile before assembly.
+Cut A places the 0A launch hold & roll-off before the existing v13 aerial chase, then proceeds to the 0B fork.
 
-### Beat 0A — launch-line staging
-**Status: CONDITIONALLY APPROVED / NEAR-LOCK.** The owner accepted the clean 2455.png three-vehicle lineup plate as the strongest staging candidate, with a light local grade check only. Composition: Porsche/EVE LEFT, white Huracán CENTER, charcoal-green topo-wrapped Hilux pop-up camper RIGHT. It is a tense pre-launch hold, not a moving launch shot.
+### Beat 0A — launch-line staging & immediate roll-off
+**Status: CONDITIONALLY APPROVED / NEAR-LOCK.** The owner accepted the clean three-vehicle lineup plate (`2456_highres_c2f0bb6.png`, `1672×941`) as the official staging master: Porsche/EVE LEFT, white Huracán CENTER, charcoal-green topo-wrapped Hilux pop-up camper RIGHT.
 
-- Preserve 2455.png as the reference master.
-- Do not perform a full re-roll.
-- Do not treat an alternate generated grade as an automatic replacement.
-- Veo image-to-video is intended to create the roll-off / initial acceleration after the staging hold.
-- Filename note resolved: the Flow-library `2456.png` is byte-identical to `2455.png` (SHA-256 `75a311b4…`, 1024×576). The official plate for new generation is the higher-resolution `2456_highres_c2f0bb6.png` (SHA-256 `d288a93b…`, 1672×941), the same approved composition.
-- The plate files are staged locally and gitignored, not committed. Their external storage location is not yet recorded (`CHIEF_OF_STAFF.md` §3).
+- Preserve `2455.png` (`= 2456.png`, `1024×576`) and official high-res `2456_highres_c2f0bb6.png` (`1672×941`).
+- In [`master-prompts-cut-a.md`](../pipeline/05-production-prompts/master-prompts-cut-a.md), `Veo 3.1` (`Frames to Video`) performs a brief `0.5 s` (`12 f`) pressurized rain/exhaust hold followed immediately (`0.5–0.9 s`) by staggered forward roll-off so motion lands cleanly inside the `1.50 s` (`36 f`) `30 s` TV Hero opening.
+- The plate files are gitignored locally, active in private Supabase bucket `commercial-refs-private`, and cold-mirrored in private Google Drive (`pipeline/ASSET_LOCATIONS.md`).
 
-### Beat 3A staging
-The owner identified Beat 0A / 3A staging as the intended use after a light local grade check. Confirm exact edit placement against the timeline before relabeling or moving any source assets.
+### Beat 3A — summit payoff (`96 f` in `30 s` / `120 f` in `45 s`)
+At the wet summit overlook, the Porsche (`EVE`, LEFT) and white Huracán (blank mount, CENTER) roll to a halt steaming and ticking after pushing hard on tarmac as the camera reveals the topo-wrapped Hilux pop-up camper (RIGHT) **already parked dry with its side canvas awning pitched and camp kettle steaming**—motivating the direct cut to `4A` hot ube pour + `3B` Albert already dry in the hammock.
 
 ## Screen-geography bridge: Condition B (0B → 1 v10)
 

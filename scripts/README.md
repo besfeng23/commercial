@@ -1,44 +1,36 @@
-# Scripts — Finishing, QC and Assembly
+# Scripts — Finishing, QC, Storage Sync & Assembly
 
-> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md). All outputs are unapproved until Mark approves them and must keep the `TEMP_ROUGH_` prefix when they are edits.
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) and [`TOOL_ROLES.md`](../TOOL_ROLES.md). All outputs remain prefixed `TEMP_ROUGH_` until Mark approves them under **Gate HS-7**.
 
-All scripts resolve paths relative to the repository root (`Path(__file__)`), so they run from any clone. None depends on the old cloud-VM paths. Optional QC proof copies can be redirected with `--artifact-dir` or the `EUROBLEND_QC_ARTIFACT_DIR` environment variable.
+All scripts resolve paths relative to the repository root (`Path(__file__).resolve().parent.parent`) and accept `EUROBLEND_*` environment variable overrides—zero hardcoded `/home` paths.
 
-Requirements: Python 3.10+, FFmpeg/FFprobe (tested with 7.1), Pillow, and `git` on PATH.
+Requirements: Python 3.10+, FFmpeg/FFprobe (7.x for local media encoding/probing; `--help`, `--dry-run`, and `--ci` work on bare Python CI runners without FFmpeg), optional Pillow (`finish_and_validate_602f.py`), and `git`.
 
-## Media availability
+## Media availability & storage hierarchy
 
-The 26 baseline files in the repository root are tracked. Everything under `pipeline/` that is an image, video or audio file is gitignored, including approved references, generated clips, conformed segments and guide WAVs. When those files are absent, the scripts stop with a `BLOCKED:` message (exit code 2) or report `NOT PRESENT`, rather than a stack trace. Restore them from external storage; the storage location is still to be recorded in `CHIEF_OF_STAFF.md` §3.
+The `26` baseline files (`13 JPG + 13 MP4`) in the repository root are tracked and immutable. Binary media and personal reference photographs under `pipeline/` are `.gitignore`-protected (and guarded in CI by `git ls-files pipeline/`):
 
-## Scripts
+- **Active CoS Production Vault:** **Supabase Private Storage** (`6` private buckets), synced via `python3 scripts/sync_supabase_assets.py pull|push` (dry-run by default; pass `--execute` with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`).
+- **Cold-Backup Mirror:** Private owner-only Google Drive folder (`39` SHA-verified files cataloged in [`pipeline/ASSET_LOCATIONS.md`](../pipeline/ASSET_LOCATIONS.md) and cross-verified against [`pipeline/01-original-footage/vault-manifest.json`](../pipeline/01-original-footage/vault-manifest.json)).
 
-| Script | Purpose | Notes |
+## Active Pipeline Scripts
+
+| Script | Purpose | Key Guarantees |
 |---|---|---|
-| `assemble_cut_a.py` | Builds the Cut A working timeline from `pipeline/07-timeline-assets/cut-a-1195f-edl-template.csv` using the conformed segments in `pipeline/07-timeline-assets/finished_v2/`. | Strips all source audio (`-an`). Hard cuts only, plus a fade-through-black into the 4B end card (5 frames out, 2 black frames inserted, 5 frames in). Output name must start with `TEMP_ROUGH_`; partial assemblies are named `TEMP_ROUGH_PARTIAL_…`. QC checks resolution, fps, frame count, duration and absence of audio. Reports known defects (Beat 2A sub-1080p upscale, Beat 3B, Beat 4B). `--dry-run`, `--allow-partial`, `--no-endcard-fade`, `--overwrite`. Exit codes: 0 ok, 1 QC fail, 2 blocked, 3 partial. The output is silent; add the 4-stem mix before any review. |
-| `finish_and_validate_602f.py` | Finishes the six Category B segments (602 frames): grade match, Beat 3B decal paint-out and retime, 4B end card, guide WAVs, QC proofs. | Beat 3B retime now uses `minterpolate mi_mode=mci` (motion-compensated) instead of `mi_mode=blend` (frame blending ghosted rain and faces). Beat 4B guide audio now starts at 08.750 s, the same window as the 4B video (it previously started at 07.000 s). The 4B hold now uses split/loop/concat because `tpad=stop_mode=clone` left the output at 31 frames on FFmpeg 7.1. `--check` runs preflight only. Guide WAVs are timing references only; raw AI audio never enters a delivered mix. It still writes the Beat 2A fallback from `7Cs6X.mp4` (752×416); that segment is dropped from the plan and is reported as a resolution-floor failure by `assemble_cut_a.py`. |
-| `conform_test01_0B.py` | Conforms Beat 0B source frames 72–143 to 72 frames at 1080p24. | Needs the gitignored generated clip. |
-| `conform_beat2C_ext.py` | Conforms a chosen 77-frame Beat 2C-ext window. | `--start-frame` required. Needs the gitignored generated clip. |
-| `verify_edl_integrity.py` | Checks EDL source hashes, staged reference hashes and conformed segment specs. | Reports gitignored files that are not present instead of failing. The finished-segment list was renamed from `EXPECTED_FINISHED_674` to `EXPECTED_FINISHED_SEGMENTS` (it checks 751 frames). |
-| `generate_media_qc.py` | Inventory, hashes, loudness, contact sheets. | Optional target directory argument. Running it on the repo root rewrites `source-manifest.json`. |
-| `intake_verify_asset.py` | Intake check for the 2455 plate or the Beat 0 v13 master. | `python3 scripts/intake_verify_asset.py <2455|v13> <file>` |
-| `qc_test01_0B_fork.py`, `qc_beat2C_ext.py` | Per-shot technical QC and provenance sidecars. | Need the generated clips. |
-| `archive/conform_existing_beats.py` | **Archived.** Duplicate of the finishing script that wrote ungraded copies and used frame blending on Beat 3B. | Refuses to run unless `--run-archived` is passed. Kept for history only. |
+| [`qc_clip.py`](qc_clip.py) | Per-shot technical & Anti-AI pre-QC inspector. | `--dry-run` works without FFmpeg; checks quarantine blocklist, resolution floor (`--allow-legacy-sub1080p` flags legacy `720p` + narrow `rear-lock.mp4` `1280×704` exception for Owner `1x` approval), `24/1 fps`, `YDIF` jump cuts, frozen frames, black frames, true source frame numbers (`drawtext` before `select`), `4×4` contact sheet, optional `--smpte-proof`, and `.meta.json` sidecar. |
+| [`conform_beat.py`](conform_beat.py) | Non-destructive `1080p24` `BT.709` beat conformer. | **Hard-bans `mi_mode=blend` and `tpad=stop_mode=clone`**. Center-crops to `16:9` before Lanczos `1920×1080` scale (zero vertical stretch on `1280×704` `rear-lock.mp4`), bans sub-`720p` upscales outside the single SHA-locked `rear-lock.mp4` exception, flags all legacy `720p` upscales for Owner `1x` approval, writes `BT.709` tags + `.conform.json` offsets, supports `--format {mp4,prores}`, and extracts exact `src_frames/24.0` guide WAVs (`check=True`). |
+| [`assemble_master.py`](assemble_master.py) | EDL-driven timeline & printmaster assembler (`30 s` `720 f` or `45 s` `1080 f`). | Honors EDL `source_frame_in..source_frame_out` offsets while **never double-trimming** an already-trimmed segment; excludes quarantined `beat2A-fallback`; supports **`10-bit` ProRes 422 HQ `.mov` + `24-bit` PCM (`--format prores`)** and `H.264 High@L4.1` `.mp4`; writes `BT.709` tags; optional **`--grain`** unified post-production `35mm` luma grain pass; optional in-budget `4B` fade (`0` extra frames). |
+| [`qc_final_master.py`](qc_final_master.py) | Broadcast TV, EBU R128 & Web master QC gate. | Audio-only `-vn` `ebur128=peak=true` measurement across `--profile tv` (`-24.0 LKFS ± 1.0`, `≤ -2.0 dBTP`), `--profile ebu` (`-23.0 LUFS ± 0.5`, `≤ -1.0 dBTP`), and `--profile web` (`-14.0 LUFS ± 0.5`, `≤ -1.0 dBTP`); checks frame count vs EDL, ProRes/H.264 codecs & `BT.709`, `freezedetect` & `blackdetect`, canonical stems `STEM_01_ENGINES_SFX`..`STEM_04_FULL_MIX`, and `--proofs-dir` SMPTE `80%/90%` + `360 px` mobile proofs. |
+| [`sync_supabase_assets.py`](sync_supabase_assets.py) | Active 6-bucket private Supabase Storage sync (`pull` \| `push`). | **Dry-run by default**; allows `.mp4`/`.mov` in `commercial-refs-private` (for Beat `0 v13`), `.jpg`/`.jpeg` + recursive folder traversal in `commercial-brand-kit`, `1862_upright.jpg`, and full §6.2 quarantine filtering. |
+| [`verify_edl_integrity.py`](verify_edl_integrity.py) | Master CI & local integrity verifier (`--ci`). | Fails CI (`exit 1`) on quarantined bindings in active `30 s` / `45 s` EDLs, cross-checks `ASSET_LOCATIONS.md` against independent `vault-manifest.json`, enforces `≤ 60 f` `2C-cab-A` face cap & `30 s`/`45 s` sound-cue alignment, detects `five-finger` / baked-grain prompt traps, and detects committed binaries via `git ls-files pipeline/`. |
+| [`generate_media_qc.py`](generate_media_qc.py), [`intake_verify_asset.py`](intake_verify_asset.py) | Baseline media manifest generator & `2455` / `v13` intake checker. | Full `argparse` `--help` CLI support verified in CI. |
+| `assemble_cut_a.py`, `finish_and_validate_602f.py`, `conform_test01_0B.py`, `conform_beat2C_ext.py`, `qc_test01_0B_fork.py`, `qc_beat2C_ext.py` | Legacy Missions 03–05 scripts. | Preserved for reproducibility (`assemble_cut_a.py` points to `archive/legacy-cut-a-1195f-workprint.csv` without `beat2A-fallback`). |
+| [`archive/conform_existing_beats.py`](archive/conform_existing_beats.py) | Archived historical script. | Refuses to run unless `--run-archived` is passed. |
 
-## Known production tasks not solved by these scripts
-
-1. **Beat 4B end card:** replace the frozen 720p AI-rendered card with the official Euro Blend logo (vector) composited over a moving rain plate. Needs the official logo file. Not faked here.
-2. **Beat 2A:** produce a true 1080p Porsche cockpit shot to replace the `7Cs6X.mp4` upscale.
-3. **Beat 3B decal paint-out:** the PIL vertical-smear clean-up should be replaced by proper roto/clean-plate work if the decal area is visible.
-4. **Unified grain/grade pass** across all shots to reduce mixed-model texture differences, after each shot passes.
-5. **Audio:** the 4-stem mix is not built by these scripts.
-6. **Motion-compensated retime check:** `mi_mode=mci` can still produce warping around fast motion; inspect Beat 3B frame by frame after re-conform. If artifacts appear, use the trim alternative (shorten the beat) instead of blending.
-
-## Quick checks
+## Quick Verification Suite
 
 ```bash
 python3 -m py_compile scripts/*.py scripts/archive/*.py
-for s in scripts/*.py scripts/archive/*.py; do python3 "$s" --help >/dev/null || echo "help failed: $s"; done
-python3 scripts/verify_edl_integrity.py
-python3 scripts/finish_and_validate_602f.py --check
-python3 scripts/assemble_cut_a.py --dry-run --allow-partial
+for s in scripts/*.py scripts/archive/*.py; do python3 "$s" --help >/dev/null; done
+python3 scripts/verify_edl_integrity.py --ci
 ```

@@ -1,10 +1,10 @@
 # Euroblend Automotive Lifestyle Commercial — Cut A
 
-> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Newer `pipeline/` evidence wins over this file on asset status, hashes, frame counts and reference identity.
+> **Source of truth:** [`CHIEF_OF_STAFF.md`](../CHIEF_OF_STAFF.md) wins on authority, gates and rules. Active delivery timelines are [`pipeline/07-timeline-assets/tv-hero-30s-720f-edl-template.csv`](../pipeline/07-timeline-assets/tv-hero-30s-720f-edl-template.csv) (`30.0 s` / `720 f`) and [`pipeline/07-timeline-assets/directors-cut-45s-1080f-edl-template.csv`](../pipeline/07-timeline-assets/directors-cut-45s-1080f-edl-template.csv) (`45.0 s` / `1080 f`), governed by [`creative-brief-and-audience.md`](creative-brief-and-audience.md) and [`master-prompts-cut-a.md`](../pipeline/05-production-prompts/master-prompts-cut-a.md). The `1195`-frame (`49.7917 s`) table below is preserved as foundational narrative history (archived workprint at [`pipeline/07-timeline-assets/archive/legacy-cut-a-1195f-workprint.csv`](../pipeline/07-timeline-assets/archive/legacy-cut-a-1195f-workprint.csv)).
 
-**Status:** Creative direction approved; edit not locked  
-**Target runtime:** approximately 49.8 seconds (working assembly length; proposed delivery cuts are in [`creative-brief-and-audience.md`](creative-brief-and-audience.md))  
-**Master format:** 1920×1080, 16:9, 24fps  
+**Status:** Foundational narrative plan (`30 s` / `45 s` delivery cutdowns & chronology reorder PROPOSED under **HS-5**)  
+**Active delivery runtimes:** `30.0 s` (`720 f` TV Hero) & `45.0 s` (`1080 f` Director's Cut); `49.7917 s` (`1195 f`) archived workprint  
+**Master format:** `1920×1080`, `16:9`, `24/1 fps` (`10-bit` ProRes 422 HQ `BT.709` + unified `35mm` post grain)  
 **Project:** Euroblend — The art of ube  
 **Repository:** `besfeng23/commercial`
 

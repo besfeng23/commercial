@@ -46,10 +46,10 @@ Whenever the locked `Beat 0 v13` MP4 (or a higher-resolution desktop copy of `24
    ```
 2. **Generate Contact Sheet & Loudness QC (Video Only):**
    ```bash
-   python3 scripts/generate_media_qc.py pipeline/01-original-footage
+   python3 scripts/qc_clip.py --file pipeline/02-approved-references/<beat0-v13.mp4> --beat 0_v13
    ```
 3. **Mandatory 5-Point Verification Checklist for `Beat 0 v13` Before Timeline Assembly:**
-   - [ ] Byte-exact copy confirmed in `.gitignore`-protected `pipeline/01-original-footage/` (`git status` shows zero binary staged).
+   - [ ] Byte-exact copy confirmed in `.gitignore`-protected `pipeline/02-approved-references/` (`commercial-refs-private`; `git status` shows zero binary staged).
    - [ ] Full `SHA-256` and unfiltered Git blob SHA recorded in [`cut-a-1195f-edl-template.csv`](../07-timeline-assets/cut-a-1195f-edl-template.csv) row `0_v13`.
    - [ ] Decoded frame count `≥ 108 frames` (`4.5000s` @ `24fps`) verified via `ffprobe -count_frames`.
    - [ ] Visual playback confirms aerial wet-canyon two-car chase, clean Miami Blue Porsche 992 + white Huracán Performante identities, and zero UI/watermark overlays.

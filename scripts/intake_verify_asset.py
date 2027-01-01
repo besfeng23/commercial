@@ -11,13 +11,14 @@ and writes a provenance record without modifying original bytes.
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(os.environ["EUROBLEND_REPO_ROOT"]).resolve() if os.environ.get("EUROBLEND_REPO_ROOT") else Path(__file__).resolve().parent.parent
 
 
 def verify_and_stage(role: str, src_path: Path) -> int:
@@ -28,7 +29,7 @@ def verify_and_stage(role: str, src_path: Path) -> int:
     if role == "2455":
         dest = REPO_ROOT / "pipeline" / "02-approved-references" / "2455.png"
     elif role == "v13":
-        dest = REPO_ROOT / "pipeline" / "01-original-footage" / src_path.name
+        dest = REPO_ROOT / "pipeline" / "02-approved-references" / src_path.name
     else:
         print("ERROR: role must be '2455' or 'v13'", file=sys.stderr)
         return 1

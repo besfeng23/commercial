@@ -1,9 +1,10 @@
-# Master Prompt Bible — Euroblend Cut A (Google Flow)
+# [SUPERSEDED] Legacy Flow Prompt Pack — Euroblend Cut A
 
-> **Source of truth:** [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md) wins on authority, gates, model policy and kill rules. [`production/creative-brief-and-audience.md`](../../production/creative-brief-and-audience.md) wins on story, hook, payoff and chronology once approved. This file is the **only** source of generation prompts for Cut A.
+> **SUPERSEDED — DO NOT GENERATE FROM THIS FILE.**  
+> This document is retained strictly as historical audit context and has been superseded by the single active prompt bible: **[`master-prompts-cut-a.md`](master-prompts-cut-a.md)** (governed by [`CHIEF_OF_STAFF.md`](../../CHIEF_OF_STAFF.md) §2 & §5 and [`TOOL_ROLES.md`](../../TOOL_ROLES.md) Lane 2).
 
-**Status:** Rewritten after the Gemini Neon audit of commit `9779033`. Prompts use physical camera, lens, light and motion description. Style filler words and negative phrasing ("no X", "zero X", "without X") are removed from prompt text, because naming an unwanted object can pull it into the shot.
-**Historical prompt files (do not generate from them):** [`test-01-controlled-hilux-fork-0B.md`](test-01-controlled-hilux-fork-0B.md), [`mission-05-beat-2C-ext-hilux-stone.md`](mission-05-beat-2C-ext-hilux-stone.md), [`mission-06-beat-3A-summit-reunion.md`](mission-06-beat-3A-summit-reunion.md).
+**Historical Status:** Earlier rewrite following commit `9779033`. Replaced by [`master-prompts-cut-a.md`](master-prompts-cut-a.md), which locks `Veo 3.1` per hero shot and enforces strict `Continuous single-take live-action shot...` prompt laws.  
+**Other historical prompt logs (do not generate from them):** [`test-01-controlled-hilux-fork-0B.md`](test-01-controlled-hilux-fork-0B.md), [`mission-05-beat-2C-ext-hilux-stone.md`](mission-05-beat-2C-ext-hilux-stone.md), [`mission-06-beat-3A-summit-reunion.md`](mission-06-beat-3A-summit-reunion.md).
 
 ---
 
